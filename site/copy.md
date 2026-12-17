@@ -1,0 +1,109 @@
+# How the landing is written
+
+Read this file before you change a line of the landing's copy, in either language. The copy stands in `src/i18n/ui.ts`, one object per language. This file states the one thing the landing says, which sections say it and in what order, what stays in the specification, and the patterns the copy does not use.
+
+## The message
+
+The landing says one thing:
+
+> Hand over an issue, and get back a pull request you do not have to reread, because an AI that built none of it checked it at one commit.
+
+Every section serves this sentence. A section, a line or a picture that does not serve it leaves the landing, and the specification keeps what it said.
+
+## The copy is written from the specification, and never copied from it
+
+The specification is the source of what the landing says. It is written so that an agent reads each of its sentences one way, and that makes it stiff for a person, whoever writes it. So the landing's copy is written from the specification in plain words for a person on a first visit. The copy neither copies nor renders a sentence of `spec/iadd.md` or `spec/iadd.ko.md`. Where a reader wants the exact rule, the landing links the section of the specification that states it.
+
+`test/no-copied-sentence.test.ts` fails where a text file under `site/` holds a sentence of either specification file, this file included. So this file quotes no sentence of the specification either.
+
+The build may read two things from the specification, and no other:
+
+- **The method's name, from the specification's title.** Every place the landing names the method takes the name from there: the logo, the page's title where it names the method, and each line of copy that names it, in either language. No string of `ui.ts` writes the name or its acronym, so a renamed method needs no edit of the copy.
+- **The headings the landing links**, so that each link lands on the anchor GitHub draws for its heading.
+
+## The sections, in order
+
+The landing holds these sections in this order, and each says one thing. The navigation above them holds the logo, the language switch, the repository link and the specification button.
+
+| # | Section | What it says | Its picture | Written from | The specification link it carries |
+|---|---|---|---|---|---|
+| 1 | The hero | The message, and what the method is. Its primary button reads "Read the specification" in English and "명세 읽기" in Korean. A line under the buttons names the products that run the method. | The pull request mock | §1 | The whole specification file of the page's language, from the primary button, with no anchor |
+| 2 | The problem | Someone still rereads every pull request an agent opens, and asking the same agent to review its work does not help, because it judges the result with the reasoning that produced it. | The side-by-side of one session against separate sessions | §2 and §3 | §3, *How IADD differs* |
+| 3 | How it works | Three steps: the person answers once, at the start; one AI builds and others check; an AI that built none of the change checks it at one commit. | None | §1 *The parts, in order*, §4 and §5 | §4, *The principles*, and §5, *The invariants of every workflow* |
+| 4 | What a cleared inspection means at one commit | The inspection's result names the commit it read, and a later change makes it lapse, so a green check refers to the code in front of the reader. A note says what the result does not promise. | The commit timeline | §5, its invariant on one commit and its sub-section on what a cleared inspection promises, and the names table of §7 | *What a cleared inspection promises*, from the note; and the heading the names row stands under, for the definitions of the states the timeline shows |
+| 5 | Your part | The person still decides what ships: a clear issue and the project's rules at the start, the merge at the end. | None | §2 *What IADD asks of the person*, principle 1 and invariant 7 | *What IADD asks of the person* |
+| 6 | The products | Which products run the method, each in one line of what it is and what it does for the reader, and that each product decides its own details. | None | §8 | None |
+| 7 | A short FAQ | The few questions a first visit asks, each answered in two or three sentences. | None | The sections each answer restates | None |
+| 8 | The footer | The repository, the specification in each language, and each product's repository. | None | None | The whole specification file of each language |
+
+The Korean file's heading over the names row has the same title as another heading of that file. So the build finds that heading through the row's first cell, and not by its title, in both languages.
+
+## What stays in the specification
+
+The landing shows none of these. Where the table above gives a link, the landing links the section that holds them.
+
+- The invariants (§5) and the principles (§4), linked from How it works.
+- The comparison table and the paragraph before it (§3), linked from the problem.
+- The definitions of an inspection's states, linked from the section on one commit.
+- The reasons under §2 *Why*, the parties (§6), and the names and the rules they follow (§7).
+- What each product's harness, workflow and records are (§8). The products section describes each product in its own words.
+- A count of any list of the specification. The landing states no number of invariants, principles or products.
+
+## Each fact is said once
+
+A fact the landing states stands in the text of one section, the section this table gives it, and no other section's text states it again. A name may stand in more than one place, as a product's name stands in the hero's line and in the products section, but a fact about it is stated in one. A picture shows its own section's fact and states no other.
+
+| Fact | Section |
+|---|---|
+| An agent that reviews its own work misses its own mistakes | The problem |
+| What only the person can answer is asked once, together, before any code is written, and a later call is written down with its reason for the person to overturn | How it works, step 1 |
+| Separate agents plan, build and review, each from the notes the step before it left, and none approves its own work | How it works, step 2 |
+| An AI that built none of the change checks it at one commit, and its result shows as a check on the pull request | How it works, step 3 |
+| The result names one commit, and a later change makes it lapse | What a cleared inspection means at one commit |
+| What a cleared inspection does not promise | What a cleared inspection means at one commit, in its note |
+| The person decides what ships and merges, and a release always waits for the person | Your part |
+| Which products run the method, and what each does | The products |
+| Whether the agents need different models | The FAQ |
+
+A fact said in several places is one the reader meets again and again until it reads as filler. The copy at commit `b3088b9` said that the release merge is the person's in six sections.
+
+## A coined word appears once, where the reader needs it
+
+A word the method coined, or a word the specification uses in a sense of its own, appears only where a reader needs it to follow a section. It appears there once, and the same sentence says what the thing it names does. Everywhere else the copy uses the plain words: "an agent that reviews the change", not the name of that agent's role.
+
+## Patterns the copy does not use
+
+Each pattern reads as machine-written. Each example is quoted from `src/i18n/ui.ts` as it stood at commit `b3088b9`.
+
+1. **A clipped slogan of three beats.** "Issue in. PR out. No session checks its own step." Write one whole sentence that says what happens.
+2. **The "not X, it's Y" turn.** "The fix isn’t a smarter model. It’s a second session that never saw the first one’s reasoning." Others at the same commit: "A method, not a tool.", "An AI has the last word. Just not the one that wrote the code.", "Nothing stops. One kind of action waits.", and "No “it passed last week”." Say what the thing is. Name what it is not only where the reader already believes that.
+3. **An inverted pair.** "AI takes what it does better. You get better at handing it over." Say the point once, in the order a reader thinks it.
+4. **A row of numbers styled as metrics that measure nothing.** The hero's stat row: "0 self-approvals", "1 batch of questions", "1 commit per inspection", and the count of invariants beside them. A number stands on the page only where it measures something the reader can check.
+5. **A coined word with no explanation.** The hero's card named framer, crafter, proofer and inspector, and said nothing of what each does. Elsewhere the copy wrote "The thread’s records", "the closing records only", "commits + claims", "the tree @" a hash, "checks each agent’s hand-back" and "its own harness" with no explanation. The section above gives the rule.
+6. **An edge case a first visit does not need.** "pushing to a branch you merge", and "an integration branch you named up front". The specification states each such case, and the landing leaves it there.
+7. **The specification's way of describing a product.** "Each picks its own harness, workflow and records, and writes them down in its own documents." The products' harness cells in the table of §8 of the specification, which the landing rendered under each product, read the same way. Describe a product as its user would: what it is, and what it does for them.
+
+## The Korean edition is written, not translated
+
+The Korean page is written for Korean readers, from the specification and this file. It is not a translation of the English page. The two pages say the same message, in the same sections, with the same facts in each, and each language writes its own sentences.
+
+- Take the meaning of an English line and leave its structure. A Korean line is written as a Korean writer would put the point.
+- Address the reader without a pronoun, or as 사람, and never as 당신. `test/spec.test.ts` *the Korean copy* holds that.
+- Write in the 합니다 style throughout.
+- Keep an English word only where it is a name the reader sees or types, such as a product's name. Say any other term in Korean, or say what it is where it first appears.
+- The Korean copy at commit `b3088b9` held lines that read as translated: "이 모든 것을 받치는 규칙 하나" in the hero, "검수가 묶이는 커밋" in the stat row, and "AI에게는 더 잘하는 일을, 사람은 더 잘 맡기는 법을." as the heading of Your part. It also left terms such as "thread의 기록" unexplained.
+- A particle after the method's name, such as 는, 가 or 를, is written for the name of the day, because the name comes from the specification's title. Whoever changes the method's name in the title rereads each Korean line that holds the name, and changes a particle where the new name ends in another sound.
+
+## How a change to the specification reaches the landing
+
+A change to the specification reaches the landing in one of two ways.
+
+**A change to what the build reads fails the build.** The build reads the method's name from the title, finds each heading the landing links by its text, and finds the heading over the names row by the row's first cell. The build fails, with a message that names the specification file and what it missed, where one of these holds:
+
+- a heading the landing links is renamed, or a second heading takes its title;
+- the first cell of the names row changes, or a second row reads the same;
+- the title is no longer the acronym, a colon and the name, with the name's initials spelling the acronym.
+
+`src/content/page.ts` then changes to match, and the copy does not. Cloudflare Pages keeps serving the last deployment until a build passes. A title that renames the method, with its acronym and its name agreeing, renames it everywhere on the landing with no edit of the copy.
+
+**A change of meaning fails nothing.** A sentence the specification rewrites, such as one on who merges, changes no line of the landing, and no build or test notices. Whoever changes the specification rereads, in the same pull request, each section of the landing written from the changed part, by the *Written from* column of the table of sections. They reread it against this file, and rewrite its lines in both languages. A product the specification adds reaches the landing only when that person adds it to `src/content/products.ts` and writes its line in `ui.ts`.

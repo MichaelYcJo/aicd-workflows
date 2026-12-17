@@ -2,6 +2,8 @@
 
 The site served at `iadd.akmaios.com`. It is an Astro project with static output: one landing page in English at `/` and in Korean at `/ko/`. The build reads `spec/iadd.md` and `spec/iadd.ko.md` and renders the parts of them each page shows, so the site holds no copy of the specification's sentences. The only text of the specification in the site's source is what `src/content/page.ts` names to find it: the headings the parts read, the words where a two-tone line's second tone begins, the first cell of the row One commit reads, and the diagram's steps the stations of How it works stand for. Around those parts the site writes its own copy, in `src/i18n/ui.ts`.
 
+Whoever changes the landing's copy reads [`copy.md`](copy.md) first. It states the one thing the landing says, its sections in order, what stays in the specification, and the patterns the copy does not use.
+
 ## Commands
 
 Run every command through `pnpm`, from this directory or from the repository's top level with `--dir site`. The Node version is stated once, in `devEngines.runtime` in `package.json`. pnpm runs every script under that version and downloads it where the machine has another, so the machine's own Node may be older. Inside this directory `npm` and `npx` refuse to run, with `EBADDEVENGINES`, when the machine's Node does not match.
