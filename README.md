@@ -22,7 +22,7 @@ Each product takes what serves it from the specification and defines its own wor
 | Document | Read it when |
 |---|---|
 | [The specification](spec/aicd.md) | you want to know what AICD is, and its principles, invariants and names |
-| [명세 (한국어)](spec/aicd.ko.md) | the same, in Korean |
+| [스펙 (한국어)](spec/aicd.ko.md) | the same, in Korean |
 
 ## Repository layout
 

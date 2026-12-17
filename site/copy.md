@@ -27,7 +27,7 @@ The landing holds these sections in this order, and each says one thing. The nav
 
 | # | Section | What it says | Its picture | Written from | The specification link it carries |
 |---|---|---|---|---|---|
-| 1 | The hero | Its heading is the method's acronym with the method's name under it, both from the specification's title. Its text says the message, opening from the reader's situation. Its primary button reads "Read the specification" in English and "명세 읽기" in Korean. A line under the buttons names the products that run the method. | The pull request mock | §1 | The whole specification file of the page's language, from the primary button, with no anchor |
+| 1 | The hero | Its heading is the method's acronym with the method's name under it, both from the specification's title. Its text says the message, opening from the reader's situation. Its primary button reads "Learn more" in English and "더 알아보기" in Korean, and opens the specification. A line under the buttons names the products that run the method. | The pull request mock | §1 | The whole specification file of the page's language, from the primary button, with no anchor |
 | 2 | The problem | An agent asked to review its own code reads it with the assumptions it wrote it with, so it misses in review the bug it missed while writing. | The side-by-side of one session against separate sessions | §2 and §3 | §3, *How AICD differs* |
 | 3 | How it works | Three steps: the person writes the issue, and is asked up front, at once, what only the person can decide; different agents plan, build and review, each from the notes before it; an agent that took no part checks the last commit. | None | §1 *The parts, in order*, §4 and §5 | §4, *The principles*, and §5, *The invariants of every workflow* |
 | 4 | What a cleared inspection means at one commit | The check's result names the commit it read, and anything pushed after it turns the check red again, so a green check is about the code the reader is about to merge. A note says what the result does not promise. | The commit timeline | §5, its invariant on one commit and its sub-section on what a cleared inspection promises, and the names table of §7 | *What a cleared inspection promises*, from the note; and the heading the names row stands under, for the definitions of the states the timeline shows |
@@ -72,7 +72,7 @@ A fact said in several places is one the reader meets again and again until it r
 
 A word the method coined, or a word the specification uses in a sense of its own, appears only where a reader needs it to follow a section. It appears there once, and the same sentence says what the thing it names does. Everywhere else the copy uses the plain words: "an agent that reviews the change", not the name of that agent's role.
 
-The page's word for the result of the last agent's work is a check that passes, or goes red again, or does not pass, in Korean 확인 and 통과, in every section and in the hero's mock. The page writes no other word for it, such as a certificate.
+The page's word for the result of the last agent's work is a check that passes, or goes red again, or does not pass, in Korean 확인, 통과, 다시 실패 and 체크, in every section and in the hero's mock. The page writes no other word for it, such as a certificate.
 
 ## Patterns the copy does not use
 
@@ -87,6 +87,11 @@ Each pattern reads as machine-written. The examples of patterns 1 to 7 are quote
 7. **The specification's way of describing a product.** "Each picks its own harness, workflow and records, and writes them down in its own documents." The products' harness cells in the table of §8 of the specification, which the landing rendered under each product, read the same way. Describe a product as its user would: what it is, and what it does for them.
 8. **A promise headline of the form "do X, and get back Y".** The hero's heading: "Hand over an issue. Get back a pull request you don’t have to reread.", and "이슈를 맡기면, 다시 읽지 않아도 되는 PR이 돌아옵니다." A heading names the thing, as the hero's heading names the method, and the text says what happens.
 9. **A text that opens by defining the method.** The hero's text opened "IADD (Independent AI-Driven Development) is a way of running AI coding agents.", and "IADD(Independent AI-Driven Development)는 AI 코딩 에이전트를 운영하는 방법입니다." Open from the reader's situation, and let the method come in where it changes that situation.
+10. **The voice of a product page.** The Korean page at commit `f6ca9ee` wrote 해요체 in every line ("어려워요", "통과시키지 않아요", "잘 맡기는 것도 실력이에요"), and the English page addressed the reader with contractions in most lines ("Write it the way you’d write it for a colleague."). Write in the register of a method page, as the two sections on each edition state.
+
+## The English edition's register
+
+The English page writes plain declaratives, as method pages do. It addresses the reader as "you" only where a sentence is about what the reader does, and names the reader "the person" where it states what the method gives the person to do. It uses no contraction in its text. `test/spec.test.ts` *the English copy* refuses the contractions of not, are, have, will, would and am, and a pronoun's 's (it, that, there, what, here, where, how, who, he, she, let), and lets a possessive pass; a contraction outside that list is the reader's to catch.
 
 ## The Korean edition is written, not translated
 
@@ -94,8 +99,9 @@ The Korean page is written for Korean readers, from the specification and this f
 
 - Take the meaning of an English line and leave its structure. A Korean line is written as a Korean writer would put the point.
 - Address the reader without a pronoun, or as 사람, and never as 당신. `test/spec.test.ts` *the Korean copy* holds that. The hero's mock labels the reader's own row 나, as the reader's own pull request would show it.
-- Write in 해요체 throughout, in short sentences, and leave the subject out where the reader already knows it. `test/spec.test.ts` *the Korean copy* holds that no line ends in a 합니다체 ending, the hero's pull request mock included. A line of the mock may be a noun phrase, as a pull request page writes its rows.
-- Keep an English word only where it is a name the reader sees or types, such as a product's name. Say any other term in Korean, or say what it is where it first appears.
+- Write in 합니다체 throughout, as method pages in Korean write: the Korean introduction of AI-DLC writes 합니다체, 12factor and semver write 한다체, and Conventional Commits writes 합니다체 with 해요체 only in its FAQ (read 2026-12-17). 해요체 is the voice of a product page, and on a method page it reads as AI-written. A question may end in -나요. A section's heading is a noun phrase or a short question, as the Korean introduction of AI-DLC heads its sections, and the cases hold that none ends in a full stop or a sentence ending. A line inside a picture may be a noun phrase, as a pull request page writes its rows. `test/spec.test.ts` *the Korean copy* holds that no line ends in a 해요체 ending, the hero's pull request mock included.
+- Use the word Korean developers use for a development term, not its dictionary translation: 스펙 and not 명세, 컨텍스트 and not 맥락, 리셋 and not 초기화, 인박스 and not 받은편지함, 체크 for a pull request's checks. A dictionary word such as 명세 or 맥락 reads as translated. Conventional Commits' Korean edition calls itself 스펙.
+- Write such a word in Hangul inside a sentence. Keep a word in Latin letters only where it is a name the reader sees or types, such as a product's name. Say any term a developer would not know where it first appears.
 - The Korean copy at commit `b3088b9` held lines that read as translated: "이 모든 것을 받치는 규칙 하나" in the hero, "검수가 묶이는 커밋" in the stat row, and "AI에게는 더 잘하는 일을, 사람은 더 잘 맡기는 법을." as the heading of Your part. It also left terms such as "thread의 기록" unexplained.
 - A particle after the method's name, such as 는, 가 or 를, is written for the name of the day, because the name comes from the specification's title. Whoever changes the method's name in the title rereads each Korean line that holds the name, and changes a particle where the new name ends in another sound.
 

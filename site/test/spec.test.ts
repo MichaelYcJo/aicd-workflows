@@ -315,6 +315,17 @@ describe('the timeline', () => {
   }
 });
 
+describe('the English copy', () => {
+  // The English page writes plain declaratives with no contraction, as method
+  // pages do (`copy.md`). The case refuses the contractions of not, are, have, will, would and am, and a pronoun's 's (it, that, there, what, here, where, how, who, he, she, let);
+  // a possessive such as "the person’s" passes.
+  it('uses no contraction', () => {
+    const strings = stringsOf(ui.en);
+    expect(strings.length).toBeGreaterThan(100);
+    expect(strings.filter((s) => /\w[’'](t|re|ve|ll|d|m)\b|\b(it|that|there|what|here|where|how|who|he|she|let)[’']s\b/i.test(s))).toEqual([]);
+  });
+});
+
 describe('the Korean copy', () => {
   // The Korean page addresses the reader without a pronoun, or as 사람, as
   // the specification writes, and never as 당신 (`copy.md`).
@@ -324,12 +335,21 @@ describe('the Korean copy', () => {
     expect(strings.filter((s) => s.includes('당신'))).toEqual([]);
   });
 
-  // The Korean page is written in 해요체, so no sentence of it ends in a
-  // 합니다체 ending (`copy.md`), the hero's pull request mock included.
-  it('writes in 해요체, with no 합니다체 ending, the hero’s mock included', () => {
+  // The Korean page is written in 합니다체, as method pages in Korean are
+  // (`copy.md`), so no sentence of it ends in a 해요체 ending; a question may
+  // end in -나요, and a label inside a picture may be a noun phrase.
+  // A section's heading is a noun phrase or a short question, as method pages
+  // in Korean head their sections, so none ends in a full stop.
+  it('heads each section with a noun phrase or a question', () => {
+    const k = ui.ko;
+    const headings = [k.problem.heading, k.how.heading, k.commit.heading, k.yourPart.heading, k.products.heading, k.faq.heading];
+    expect(headings.filter((h) => /[.다요]$/.test(h))).toEqual([]);
+  });
+
+  it('writes in 합니다체, with no 해요체 ending, the hero’s mock included', () => {
     const strings = stringsOf(ui.ko);
     expect(stringsOf(ui.ko.hero.card).every((s) => strings.includes(s))).toBe(true);
-    expect(strings.filter((s) => /니(다|까)(?=[.?\s”]|$)/.test(s))).toEqual([]);
-    expect(strings.filter((s) => /요(?=[.?\s]|$)/.test(s)).length).toBeGreaterThan(20);
+    expect(strings.filter((s) => /(?<!나)요(?=[.,?!\s”')]|$)/.test(s))).toEqual([]);
+    expect(strings.filter((s) => /니다(?=[.\s”]|$)/.test(s)).length).toBeGreaterThan(20);
   });
 });

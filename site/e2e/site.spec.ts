@@ -222,7 +222,7 @@ for (const p of pages) {
     await page.goto(p.path);
     const button = page.locator('.hero .cta .btn-primary');
     await expect(button).toHaveCount(1);
-    await expect(button).toHaveText(p.lang === 'ko' ? '명세 읽기' : 'Read the specification');
+    await expect(button).toHaveText(p.lang === 'ko' ? '더 알아보기' : 'Learn more');
     await expect(button).toHaveAttribute('href', `https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/${p.spec}`);
   });
 
