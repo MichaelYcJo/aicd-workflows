@@ -54,3 +54,12 @@ KO:
 
 ## Not in the draft
 The page's title and description, the footer's line, the section eyebrows and headings the draft does not give, the timeline's lines and the products' and the FAQ's section headings are rewritten in the same voice, by `site/copy.md` as this change leaves it. The Korean page is written in 해요체.
+
+## Added by the owner after the build at ed353e7: Your part says the person keeps learning
+
+The owner asked that Your part keep what the page before #20 said and the specification's *What IADD asks of the person* holds: handing work over well asks the person to keep learning. Round 1 had removed the old heading as an inverted pair, and the point went with it. Your part now reads:
+
+- EN heading: Handing work over well is a skill too.
+- EN text: Handing work over doesn't leave you with nothing to do. You still write the issue and the project's rules at the start, and read the result and merge at the end. The agents' work is only as good as what you give them, so it pays to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to decide a merge. Releases always wait for you.
+- KO heading: 잘 맡기는 것도 실력이에요.
+- KO text: 일을 맡긴다고 사람이 할 일이 없어지지는 않아요. 처음에 이슈와 프로젝트 규칙을 쓰고, 끝에 결과를 보고 머지하는 건 여전히 사람이에요. 에이전트가 내놓는 결과는 사람이 건넨 것만큼 좋아져요. 그래서 이슈를 더 분명하게 쓰는 법, 에이전트가 따를 수 있게 규칙을 다듬는 법, 실행이 남긴 기록을 읽고 머지를 판단하는 눈을 계속 익혀야 해요. 릴리스는 늘 사람이 내보내요.
