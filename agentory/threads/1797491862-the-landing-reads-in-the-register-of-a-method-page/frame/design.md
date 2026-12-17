@@ -24,13 +24,13 @@ The repository keeps no policy root: `docs/` does not exist at `098b6fc`, and `a
 
 In:
 
-1. **The Korean page writes 합니다체.** Every sentence of `ui.ts` *ko* ends in 합니다체; a question may end in -나요; a label inside a picture is a noun phrase.
+1. **The Korean page writes 합니다체.** Every sentence of `ui.ts` *ko* ends in 합니다체; a question may end in -나요; a section's heading is a noun phrase or a short question; a label inside a picture is a noun phrase.
 2. **The English page writes plain declaratives with no contraction**, and names the reader "the person" where a line states what the method leaves to the person.
 3. **`site/copy.md` states both registers with why**, as a section for the English edition and the Korean edition's register bullet, and adds a pattern for the voice of a product page.
 4. **The tests follow.** `site/test/spec.test.ts` *the Korean copy* holds that no Korean line ends in a 해요체 ending and that more than twenty end in 합니다체; a case *the English copy* holds that no English line holds a contraction.
 5. **The facts and the sections stay.** No line adds or drops a fact, and no section moves.
 6. **스펙 for 명세** in the Korean page and in `README.ko.md`, and `site/copy.md` says why.
-7. **The primary button reads "더 알아보기" and "Learn more"**, and the links inside the sections read as a "자세히 보기" in Korean and drop "in the specification" in English. `site/e2e/site.spec.ts` and `site/copy.md`'s line on the button follow.
+7. **The primary button reads "더 알아보기" and "Learn more"**, and the links inside the sections that named the specification read as a "자세히 보기" in Korean and drop "in the specification" in English. The header's button reads as the hero's. `site/e2e/site.spec.ts` and `site/copy.md`'s line on the button follow.
 8. **The heads are centred beside their text**: `.head` sets `align-items: center`.
 9. **The developers' word for a development term** in the Korean page: 컨텍스트, 리셋, 인박스, 체크, and 지적 for a review's finding; the problem section's text says the agent that wrote the code reviews it with the context it wrote it in. `site/copy.md` states the rule with these pairs.
 
