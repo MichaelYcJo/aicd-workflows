@@ -69,6 +69,11 @@ a case *the English copy* holds that no English line holds a contraction of not,
 … that no Korean heading is a sentence and that no English line holds a contraction of not, are, have, will, would or am, or an 's after a pronoun.
 ```
 
+```iadd
+verdict: fixed a72e37f
+answer: At a72e37f the English case also refuses a 's after where, how, he and she, and the Korean case refuses 요 before a comma, so "Where’s", "How’s", "She’s" and "이슈를 써요, 그다음 기다립니다." fail it; `pnpm --dir site run test` passed 75 cases over ui.ts. site/copy.md, the case's comment, frame/design.md Scope item 4 and its scenario row, and changelog.md now say what the English case refuses, the contractions of not, are, have, will, would and am and a pronoun's 's, and that a possessive passes; site/copy.md adds that a contraction outside that list is the reader's to catch. changelog.md also limits the "자세히 보기" links to those that named the specification, the round's first Nit.
+```
+
 ## Confirmations
 
 ```iadd
