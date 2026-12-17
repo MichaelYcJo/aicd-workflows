@@ -36,7 +36,7 @@ The landing holds these sections in this order, and each says one thing. The nav
 | 7 | A short FAQ | The few questions a first visit asks, each answered in two or three sentences. | None | The sections each answer restates | None |
 | 8 | The footer | The repository, the specification in each language, and each product's repository. | None | None | The whole specification file of each language |
 
-The Korean file's heading over the names row has the same title as another heading of that file. So the build finds that heading through the row's first cell, and not by its title, in both languages.
+The build finds the heading over the names row through the row's first cell, and not by its title, in both languages. In the Korean file at commit `b3088b9`, that heading's title belonged to two headings, so a lookup by title could not find it once.
 
 ## What stays in the specification
 
