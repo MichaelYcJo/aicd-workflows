@@ -124,8 +124,11 @@ describe('the title', () => {
 
   it('reads every letter of a word of two or more capitals, and the first letter of any other word', () => {
     expect(titleOf(fixture('# ABCD: Another BC Discipline\n')).acronym).toBe('ABCD');
-    // A capital inside a word that is not all capitals gives no letter.
+    // A word that holds a lower-case letter gives its first letter alone,
+    // wherever its capitals stand.
     expect(titleOf(fixture('# GW: GitHub Workflow\n')).acronym).toBe('GW');
+    expect(titleOf(fixture('# MPS: Many PCs Sold\n')).acronym).toBe('MPS');
+    expect(titleOf(fixture('# AiS: An iOS Store\n')).acronym).toBe('AiS');
   });
 
   it('throws where the file holds no depth-1 heading, or more than one, naming the file', () => {
