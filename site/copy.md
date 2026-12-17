@@ -72,7 +72,7 @@ A fact said in several places is one the reader meets again and again until it r
 
 A word the method coined, or a word the specification uses in a sense of its own, appears only where a reader needs it to follow a section. It appears there once, and the same sentence says what the thing it names does. Everywhere else the copy uses the plain words: "an agent that reviews the change", not the name of that agent's role.
 
-The page's word for the result of the last agent's work is a check that passes, or goes red again, or does not pass, in Korean 확인 and 통과, in every section and in the hero's mock. The page writes no other word for it, such as a certificate.
+The page's word for the result of the last agent's work is a check that passes, or goes red again, or does not pass, in Korean 확인, 통과, 다시 실패 and 체크, in every section and in the hero's mock. The page writes no other word for it, such as a certificate.
 
 ## Patterns the copy does not use
 
@@ -99,7 +99,7 @@ The Korean page is written for Korean readers, from the specification and this f
 
 - Take the meaning of an English line and leave its structure. A Korean line is written as a Korean writer would put the point.
 - Address the reader without a pronoun, or as 사람, and never as 당신. `test/spec.test.ts` *the Korean copy* holds that. The hero's mock labels the reader's own row 나, as the reader's own pull request would show it.
-- Write in 합니다체 throughout, as method pages in Korean write: the Korean introduction of AI-DLC writes 합니다체, 12factor and semver write 한다체, and Conventional Commits writes 합니다체 with 해요체 only in its FAQ (read 2026-12-17). 해요체 is the voice of a product page, and on a method page it reads as AI-written. A question may end in -나요. A line inside a picture may be a noun phrase, as a pull request page writes its rows. `test/spec.test.ts` *the Korean copy* holds that no line ends in a 해요체 ending, the hero's pull request mock included.
+- Write in 합니다체 throughout, as method pages in Korean write: the Korean introduction of AI-DLC writes 합니다체, 12factor and semver write 한다체, and Conventional Commits writes 합니다체 with 해요체 only in its FAQ (read 2026-12-17). 해요체 is the voice of a product page, and on a method page it reads as AI-written. A question may end in -나요. A section's heading is a noun phrase or a short question, as the Korean introduction of AI-DLC heads its sections, and the cases hold that none ends in a full stop or a sentence ending. A line inside a picture may be a noun phrase, as a pull request page writes its rows. `test/spec.test.ts` *the Korean copy* holds that no line ends in a 해요체 ending, the hero's pull request mock included.
 - Use the word Korean developers use for a development term, not its dictionary translation: 스펙 and not 명세, 컨텍스트 and not 맥락, 리셋 and not 초기화, 인박스 and not 받은편지함, 체크 for a pull request's checks. A dictionary word such as 명세 or 맥락 reads as translated. Conventional Commits' Korean edition calls itself 스펙.
 - Write such a word in Hangul inside a sentence. Keep a word in Latin letters only where it is a name the reader sees or types, such as a product's name. Say any term a developer would not know where it first appears.
 - The Korean copy at commit `b3088b9` held lines that read as translated: "이 모든 것을 받치는 규칙 하나" in the hero, "검수가 묶이는 커밋" in the stat row, and "AI에게는 더 잘하는 일을, 사람은 더 잘 맡기는 법을." as the heading of Your part. It also left terms such as "thread의 기록" unexplained.

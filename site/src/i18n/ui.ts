@@ -12,7 +12,7 @@
 // title and each product's link from `products.ts`. No string names the
 // method or states a version. The hero's heading is the method's name, which
 // `Hero.astro` takes from the title, so it stands nowhere here.
-// The Korean object is written as Korean is written, in 해요체, and keeps
+// The Korean object is written as Korean is written, in 합니다체, and keeps
 // commands and commit hashes as the English object has them. It addresses
 // the reader without a pronoun, or as 사람 as the specification does, and
 // never as 당신. The hero's pull request mock names the reader 나, as the
@@ -399,7 +399,7 @@ export const ui: Record<Lang, Strings> = {
       nav: 'Your part',
       eyebrow: 'Your part',
       heading: 'Handing work over well is a skill.',
-      text: 'Handing work to agents does not leave the person with nothing to do. The person still writes the issue and the project’s rules at the start, and reads the result and merges at the end. The agents’ work is only as good as what they are given, so the skill keeps growing: clearer issues, rules the agents can follow, and reading what a run left behind well enough to decide a merge. Releases always wait for the person.',
+      text: 'Handing work to agents does not leave the person with nothing to do. The person still writes the issue and the project’s rules at the start, and reads the result and merges at the end. The agents’ work is only as good as what they are given, so the person has to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to decide a merge. Releases always wait for the person.',
       specLink: 'More on the person’s part',
     },
     products: {
@@ -487,7 +487,7 @@ export const ui: Record<Lang, Strings> = {
     },
     problem: {
       eyebrow: '문제',
-      heading: '에이전트는 자기 실수를 잘 보지 못합니다.',
+      heading: '스스로 하는 리뷰의 한계',
       text: '코드를 쓴 에이전트는 리뷰할 때도 코드를 쓰던 컨텍스트를 그대로 가지고 판단합니다. 그래서 쓰면서 놓친 버그는 리뷰에서도 놓칩니다.',
       specLink: '다른 방식과 무엇이 다른지 자세히 보기',
       one: {
@@ -555,7 +555,7 @@ export const ui: Record<Lang, Strings> = {
     commit: {
       nav: '커밋 하나',
       eyebrow: '커밋 하나',
-      heading: '확인은 커밋 하나에만 유효합니다.',
+      heading: '커밋 하나에만 유효한 확인',
       text: '결과에는 확인한 커밋이 적힙니다. 그 뒤에 커밋이 하나라도 올라오면 체크는 다시 실패합니다. 따라서 통과한 체크는 언제나 지금 머지하려는 코드에 대한 것입니다.',
       note: {
         before: '버그가 없다는 뜻은 아닙니다. 테스트는 테스트한 것만 잡아내며, 확인이 다루지 않는 범위는 ',
@@ -613,7 +613,7 @@ export const ui: Record<Lang, Strings> = {
     yourPart: {
       nav: '사람의 몫',
       eyebrow: '사람의 몫',
-      heading: '잘 맡기는 것도 실력입니다.',
+      heading: '잘 맡기는 것도 실력',
       text: '일을 맡긴다고 사람이 할 일이 없어지지는 않습니다. 처음에 이슈와 프로젝트 규칙을 쓰고, 끝에 결과를 읽고 머지하는 것은 여전히 사람입니다. 에이전트의 결과는 사람이 건넨 것만큼만 좋아집니다. 그래서 이슈를 더 분명하게 쓰는 법, 에이전트가 따를 수 있는 규칙을 다듬는 법, 실행이 남긴 기록을 읽고 머지를 판단하는 법을 계속 익혀야 합니다. 릴리스는 언제나 사람이 내보냅니다.',
       specLink: '사람의 몫 자세히 보기',
     },

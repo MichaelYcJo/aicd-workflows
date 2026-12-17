@@ -321,7 +321,7 @@ describe('the English copy', () => {
   it('uses no contraction', () => {
     const strings = stringsOf(ui.en);
     expect(strings.length).toBeGreaterThan(100);
-    expect(strings.filter((s) => /\w[’'](t|re|ve|ll|d|m)\b/.test(s))).toEqual([]);
+    expect(strings.filter((s) => /\w[’'](t|re|ve|ll|d|m)\b|\b(it|that|there|what|here|who|let)[’']s\b/i.test(s))).toEqual([]);
   });
 });
 
@@ -337,10 +337,18 @@ describe('the Korean copy', () => {
   // The Korean page is written in 합니다체, as method pages in Korean are
   // (`copy.md`), so no sentence of it ends in a 해요체 ending; a question may
   // end in -나요, and a label inside a picture may be a noun phrase.
+  // A section's heading is a noun phrase or a short question, as method pages
+  // in Korean head their sections, so none ends in a full stop.
+  it('heads each section with a noun phrase or a question', () => {
+    const k = ui.ko;
+    const headings = [k.problem.heading, k.how.heading, k.commit.heading, k.yourPart.heading, k.products.heading, k.faq.heading];
+    expect(headings.filter((h) => /[.다요]$/.test(h))).toEqual([]);
+  });
+
   it('writes in 합니다체, with no 해요체 ending, the hero’s mock included', () => {
     const strings = stringsOf(ui.ko);
     expect(stringsOf(ui.ko.hero.card).every((s) => strings.includes(s))).toBe(true);
-    expect(strings.filter((s) => /요(?=[.\s”']|$)/.test(s))).toEqual([]);
+    expect(strings.filter((s) => /(?<!나)요(?=[.?!\s”')]|$)/.test(s))).toEqual([]);
     expect(strings.filter((s) => /니다(?=[.\s”]|$)/.test(s)).length).toBeGreaterThan(20);
   });
 });
