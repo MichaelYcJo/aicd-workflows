@@ -15,8 +15,8 @@
 // The Korean object is written as Korean is written, in 해요체, and keeps
 // commands and commit hashes as the English object has them. It addresses
 // the reader without a pronoun, or as 사람 as the specification does, and
-// never as 당신. The hero's pull request mock keeps its own lines, which
-// issue #21 decides.
+// never as 당신. The hero's pull request mock names the reader 나, as the
+// reader's own pull request would.
 import type { ProductName } from '../content/products';
 import type { Lang } from '../lib/spec';
 
@@ -244,7 +244,7 @@ export const ui: Record<Lang, Strings> = {
       ],
       under: ['Used today in ', { product: 'agentic' }, ' and ', { product: 'Owlery' }, '.'],
       card: {
-        alt: `A pull request at the end of a run. You handed over issue #42. Four agents that share no context planned, built, reviewed and checked the change. The check certifies commit ${hash}.`,
+        alt: `A pull request at the end of a run. Four agents, each starting fresh, planned, built, reviewed and checked issue #42, and the last check passed at commit ${hash}.`,
         top: 'pull request #43',
         branch: 'feat/42-add-rate-limit → main',
         title: 'feat: rate-limit the public API per key',
@@ -252,22 +252,22 @@ export const ui: Record<Lang, Strings> = {
         sub: 'Closes #42 · 2 review rounds',
         outsetHead: 'At the start',
         you: 'you',
-        outset: 'Handed over issue #42',
-        outsetAfter: 'one request, in plain words',
-        sessionsHead: 'Four agents, no shared context',
+        outset: 'Wrote issue #42',
+        outsetAfter: 'answered 2 questions up front',
+        sessionsHead: 'Four agents, each starting fresh',
         sessions: [
-          { role: 'plans', did: 'Planned the change', not: 'built none of it', id: 'agent 1' },
-          { role: 'builds', did: 'Built to the plan', not: 'approved none of it', id: 'agent 2' },
-          { role: 'reviews', did: 'Reviewed the diff, 2 rounds', not: 'edited none of it', id: 'agent 3' },
-          { role: 'certifies', did: 'Checked one commit', not: 'built none of it', id: 'agent 4' },
+          { role: 'plan', did: 'Planned the change', not: 'wrote no code', id: 'agent 1' },
+          { role: 'build', did: 'Wrote the code', not: 'reviewed none of it', id: 'agent 2' },
+          { role: 'review', did: 'Reviewed the diff twice', not: 'changed no code', id: 'agent 3' },
+          { role: 'check', did: 'Checked the last commit', not: 'took no part in the work', id: 'agent 4' },
         ],
         checksHead: 'Checks',
         checks: [
-          { name: 'test & build', state: `passed at ${hash}` },
-          { name: 'independent check', state: `certified at ${hash}`, key: true },
+          { name: 'tests & build', state: `passed at ${hash}` },
+          { name: 'independent check', state: `passed at ${hash}`, key: true },
         ],
         merge: 'Merge pull request',
-        mine: 'Nothing to reread.',
+        mine: 'Ready for you to merge.',
       },
     },
     problem: {
@@ -459,30 +459,30 @@ export const ui: Record<Lang, Strings> = {
       ],
       under: ['지금 ', { product: 'agentic' }, '과 ', { product: 'Owlery' }, '에서 쓸 수 있어요.'],
       card: {
-        alt: `작업이 끝나고 열린 PR입니다. 사람은 이슈 #42를 맡겼고, 맥락을 나누지 않는 에이전트 넷이 설계, 구현, 리뷰, 확인을 나눠 맡았습니다. 확인 검사가 커밋 ${hash}를 인증했습니다.`,
+        alt: `작업이 끝난 PR이에요. 에이전트 4개가 각자 새로 시작해서 이슈 #42를 설계, 구현, 리뷰, 확인했고, 마지막 확인은 커밋 ${hash}에서 통과했어요.`,
         top: 'pull request #43',
         branch: 'feat/42-add-rate-limit → main',
         title: 'feat: rate-limit the public API per key',
         number: '#43',
-        sub: 'Closes #42 · 리뷰 2라운드',
+        sub: 'Closes #42 · 리뷰 2번',
         outsetHead: '시작할 때',
-        you: '사람',
-        outset: '이슈 #42를 맡김',
-        outsetAfter: '요청 하나, 평범한 말로',
-        sessionsHead: '에이전트 넷, 맥락은 각자',
+        you: '나',
+        outset: '이슈 #42 작성',
+        outsetAfter: '시작 전에 질문 2개에 답함',
+        sessionsHead: '에이전트 4개, 각자 새로 시작',
         sessions: [
-          { role: '설계', did: '변경을 설계함', not: '구현은 안 함', id: '에이전트 1' },
-          { role: '구현', did: '설계대로 구현함', not: '통과시킨 것 없음', id: '에이전트 2' },
-          { role: '리뷰', did: 'diff 리뷰 2라운드', not: '코드는 안 고침', id: '에이전트 3' },
-          { role: '인증', did: '커밋 하나를 확인함', not: '만든 코드 없음', id: '에이전트 4' },
+          { role: '설계', did: '변경 설계', not: '코드는 안 씀', id: '에이전트 1' },
+          { role: '구현', did: '코드 작성', not: '리뷰는 안 함', id: '에이전트 2' },
+          { role: '리뷰', did: 'diff 리뷰 2번', not: '코드는 안 고침', id: '에이전트 3' },
+          { role: '확인', did: '마지막 커밋 확인', not: '작업엔 안 낌', id: '에이전트 4' },
         ],
         checksHead: '검사',
         checks: [
-          { name: 'test & build', state: `${hash}에서 통과` },
-          { name: '독립 확인', state: `${hash}에서 인증`, key: true },
+          { name: '테스트·빌드', state: `${hash}에서 통과` },
+          { name: '독립 확인', state: `${hash}에서 통과`, key: true },
         ],
         merge: 'Merge pull request',
-        mine: '다시 읽지 않아도 됩니다.',
+        mine: '머지만 남았어요.',
       },
     },
     problem: {

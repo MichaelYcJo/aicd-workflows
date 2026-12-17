@@ -51,7 +51,7 @@ The landing shows none of these. Where the table above gives a link, the landing
 
 ## Each fact is said once
 
-A fact the landing states stands in the text of one section, the section this table gives it, and no other section's text states it again. A name may stand in more than one place, as a product's name stands in the hero's line and in the products section, but a fact about it is stated in one. A picture shows its own section's fact and states no other.
+A fact the landing states stands in the text of one section, the section this table gives it, and no other section's text states it again. A name may stand in more than one place, as a product's name stands in the hero's line and in the products section, but a fact about it is stated in one. A picture shows its own section's fact and states no other, with one exception: the hero's pull request mock pictures the whole run the hero's text names, as a reader sees it on a pull request, from the issue the reader wrote to the check that passed and the merge left to the reader. The sections below say each step of it in words, and the mock states no fact that no section states.
 
 | Fact | Section |
 |---|---|
@@ -72,6 +72,8 @@ A fact said in several places is one the reader meets again and again until it r
 
 A word the method coined, or a word the specification uses in a sense of its own, appears only where a reader needs it to follow a section. It appears there once, and the same sentence says what the thing it names does. Everywhere else the copy uses the plain words: "an agent that reviews the change", not the name of that agent's role.
 
+The page's word for the result of the last agent's work is a check that passes, or goes red again, or does not pass, in Korean 확인 and 통과, in every section and in the hero's mock. The page writes no other word for it, such as a certificate.
+
 ## Patterns the copy does not use
 
 Each pattern reads as machine-written. The examples of patterns 1 to 7 are quoted from `src/i18n/ui.ts` as it stood at commit `b3088b9`, and those of patterns 8 and 9 as it stood at commit `beb450b`.
@@ -91,8 +93,8 @@ Each pattern reads as machine-written. The examples of patterns 1 to 7 are quote
 The Korean page is written for Korean readers, from the specification and this file. It is not a translation of the English page. The two pages say the same message, in the same sections, with the same facts in each, and each language writes its own sentences.
 
 - Take the meaning of an English line and leave its structure. A Korean line is written as a Korean writer would put the point.
-- Address the reader without a pronoun, or as 사람, and never as 당신. `test/spec.test.ts` *the Korean copy* holds that.
-- Write in 해요체 throughout, in short sentences, and leave the subject out where the reader already knows it. `test/spec.test.ts` *the Korean copy* holds that no line ends in a 합니다체 ending. The hero's pull request mock is left out of that case, because issue #21 decides its lines.
+- Address the reader without a pronoun, or as 사람, and never as 당신. `test/spec.test.ts` *the Korean copy* holds that. The hero's mock labels the reader's own row 나, as the reader's own pull request would show it.
+- Write in 해요체 throughout, in short sentences, and leave the subject out where the reader already knows it. `test/spec.test.ts` *the Korean copy* holds that no line ends in a 합니다체 ending, the hero's pull request mock included. A line of the mock may be a noun phrase, as a pull request page writes its rows.
 - Keep an English word only where it is a name the reader sees or types, such as a product's name. Say any other term in Korean, or say what it is where it first appears.
 - The Korean copy at commit `b3088b9` held lines that read as translated: "이 모든 것을 받치는 규칙 하나" in the hero, "검수가 묶이는 커밋" in the stat row, and "AI에게는 더 잘하는 일을, 사람은 더 잘 맡기는 법을." as the heading of Your part. It also left terms such as "thread의 기록" unexplained.
 - A particle after the method's name, such as 는, 가 or 를, is written for the name of the day, because the name comes from the specification's title. Whoever changes the method's name in the title rereads each Korean line that holds the name, and changes a particle where the new name ends in another sound.

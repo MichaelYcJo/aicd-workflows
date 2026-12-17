@@ -325,12 +325,10 @@ describe('the Korean copy', () => {
   });
 
   // The Korean page is written in 해요체, so no sentence of it ends in a
-  // 합니다체 ending (`copy.md`). The hero's pull request mock keeps its own
-  // lines, which issue #21 decides, and is left out.
-  it('writes in 해요체, with no 합니다체 ending outside the hero’s mock', () => {
-    const { card, ...hero } = ui.ko.hero;
-    const strings = stringsOf({ ...ui.ko, hero });
-    expect(stringsOf(card).length).toBeGreaterThan(0);
+  // 합니다체 ending (`copy.md`), the hero's pull request mock included.
+  it('writes in 해요체, with no 합니다체 ending, the hero’s mock included', () => {
+    const strings = stringsOf(ui.ko);
+    expect(stringsOf(ui.ko.hero.card).every((s) => strings.includes(s))).toBe(true);
     expect(strings.filter((s) => /니(다|까)(?=[.?\s”]|$)/.test(s))).toEqual([]);
     expect(strings.filter((s) => /요(?=[.?\s]|$)/.test(s)).length).toBeGreaterThan(20);
   });

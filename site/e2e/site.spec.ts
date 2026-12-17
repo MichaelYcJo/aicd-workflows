@@ -327,12 +327,21 @@ for (const p of pages) {
   }
 
   // At phone width the hero's card keeps its title, its sessions in one row,
-  // its checks and its merge row, and leaves out its row for the outset.
-  test(`the hero's card on ${p.path} is shortened at 390px and whole at 1280px`, async ({ page }) => {
+  // its checks and its merge row, and leaves out its row for the outset. The
+  // card draws the mock's lines `ui.ts` gives: its alt text, the outset row,
+  // each session's role and what it did and did not do, each check's state
+  // and the merge line.
+  test(`the hero's card on ${p.path} is shortened at 390px and whole at 1280px, and draws the mock's lines`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 720 });
     await page.goto(p.path);
+    const c = ui[p.lang as Lang].hero.card;
     const card = page.locator('.hero .pr');
-    await expect(page.getByRole('img', { name: await card.getAttribute('aria-label') ?? '' })).toHaveCount(1);
+    await expect(page.getByRole('img', { name: c.alt })).toHaveCount(1);
+    await expect(card.locator('.you-row')).toHaveText(`${c.you}${c.outset}${c.outsetAfter}`);
+    await expect(card.locator('.chain .who')).toHaveText(c.sessions.map((s) => s.role));
+    await expect(card.locator('.chain .did')).toHaveText(c.sessions.map((s) => s.did + s.not));
+    await expect(card.locator('.checks .ck .r')).toHaveText(c.checks.map((k) => k.state));
+    await expect(card.locator('.merge .mine')).toHaveText(c.mine);
     for (const part of ['.pr-title', '.checks', '.merge .mbtn', '.merge .mine']) await expect(card.locator(part)).toBeVisible();
     const sessions = card.locator('.chain li');
     await expect(sessions).toHaveCount(4);
