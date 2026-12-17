@@ -60,6 +60,11 @@ The fix below cuts the restatements from the copy. If the owner keeps the draft'
         },
 ```
 
+```iadd
+verdict: fixed e9ab5e5
+answer: Applied the paste-ready fix in both languages, by the correction row of `frame/plan.md` *Judgments of the run* committed at 86b2474: the hero's text drops its last sentence on the merge, the hero's line under the buttons names agentic and Owlery without saying what each is, the FAQ drops its question on a wrong call made while the person is away, whose answer stated no fact of its own once step 1's was cut, and the FAQ's answer on installing names no product; `site/copy.md` stands as it was, and `gaps.md` *Not verified*, the row on the certified section to the footer, now names each draft line the fix rewrote. My own reading of each section against the table of `site/copy.md` *Each fact is said once* found no fifth fact stated twice; the hero still states the message and the pull request mock still pictures it, which the table of sections gives the hero. The evidence commands, rerun at e9ab5e5, still print: `with its reason` and `이유와 함께` at How it works' step 1 alone (`ui.ts:325`, `ui.ts:542`); plugin and desktop app only in the products' lines (`ui.ts:409-410`, `ui.ts:626-627`); merge in the `Strings` type, the mock's alt text and button, the certified section's verdict and gate, Your part, and the page's meta description in both languages (`ui.ts:234`, `ui.ts:451`). The description stands because it is the page's summary for a search result and not the text of a section, which is what *Each fact is said once* governs. The unit, check, build, link and end-to-end runs passed at e9ab5e5, the copied-sentence guard among them. These records state the old lines at their own commits and stay as history: `trail/phases/phase-1.md` on the merge being Your part's alone, `trail/phases/phase-2.md` on the hero's line under the buttons reading "a plugin for Claude Code" and "Claude Code용 플러그인", and `trail/phases/phase-3.md` on the copy keeping the draft's FAQ answers and Your part's clause. HEAD holds the rewritten lines above.
+```
+
 ### 2. Your part keeps the edge case of merging into a working branch, which pattern 6 of `site/copy.md` names as one the landing leaves out
 
 ```iadd
@@ -76,6 +81,11 @@ Why it matters: issue #20 item 3 lists "an integration branch you named up front
       text: 'Your work moves to the two ends of the run. At the start, you write a clear issue and the project rules the agents follow. At the end, you read the result and merge, and a release always waits for you.',
 // site/src/i18n/ui.ts, Korean yourPart.text
       text: '사람의 일은 작업의 양 끝으로 옮겨 갑니다. 처음에는 분명한 이슈와 에이전트가 따를 프로젝트 규칙을 쓰고, 끝에서는 결과를 읽고 머지합니다. 릴리스는 언제나 사람이 직접 내보냅니다.',
+```
+
+```iadd
+verdict: fixed e9ab5e5
+answer: Applied the paste-ready fix in both languages: Your part now says the person reads the result and merges and that a release always waits for the person, with no clause on merging into a working branch (`ui.ts:401`, `ui.ts:618`); pattern 6 of `site/copy.md` stands as it was, by the correction row at 86b2474. The evidence command `git grep -n -e 'working branch' -e '작업용 브랜치' -- site/src/i18n/ui.ts site/copy.md`, rerun at e9ab5e5, prints nothing. `trail/phases/phase-3.md`, which says Your part keeps the clause, stays as history of 644612f.
 ```
 
 ### 3. No case fails where the logo writes the method's acronym as a literal, so the logo's half of H3 is unheld
@@ -121,6 +131,11 @@ import { fileURLToPath } from 'node:url';
     });
 ```
 
+```iadd
+verdict: fixed e9ab5e5
+answer: Added the round's case to `site/test/spec.test.ts` beside H3's case on `ui.ts`, as written, plus one assertion that the walk reached `Logo.astro`, so the case cannot pass by reading no file. Before applying it I checked its precondition at HEAD: `grep -rn "IADD\|Independent AI-Driven" src/components src/layouts src/pages` printed one line, a `//` comment in `Problem.astro`. Seen red: `agentic mutate site/src/components/Logo.astro --replace '</svg>{acronym}</a' '</svg>IADD</a' --tests "pnpm --dir site exec vitest run test/spec.test.ts -t 'no line of the markup'"` printed `red: the cases failed against the mutation (exit 1) (1.2s)`, failing on both languages' cases. `Logo.astro` is unchanged.
+```
+
 ### 4. The new case on a renamed heading in *the links the landing carries* holds nothing its group's case does not
 
 ```iadd
@@ -141,6 +156,11 @@ Why it matters: the diff adds *fails a link whose heading is renamed, naming the
       `spec/iadd.md: the heading "${heading}" matched 0 headings, and exactly one must match`,
     );
   });
+```
+
+```iadd
+verdict: fixed e9ab5e5
+answer: Deleted *fails a link whose heading is renamed, naming the file and the heading*. The group's *throws on a renamed heading, naming the file and the heading* still holds the seam: `agentic mutate site/src/content/page.ts --replace "  return specHref(lang, findSection(spec, headings[part as keyof typeof headings][lang]).anchor);" "  return specHref(lang, findSection(specOf(lang), headings[part as keyof typeof headings][lang]).anchor);" --tests "pnpm --dir site exec vitest run test/spec.test.ts -t 'throws on a renamed heading'"` printed `red: the cases failed against the mutation (exit 1) (0.9s)`.
 ```
 
 ## Confirmations
