@@ -6,9 +6,9 @@ Read this file before you change a line of the landing's copy, in either languag
 
 The landing says one thing:
 
-> Hand over an issue, and get back a pull request you do not have to reread, because an AI that built none of it checked it at one commit.
+> The agent that writes a change never signs off on it: a separate agent checks it against the issue before the pull request reaches the person.
 
-Every section serves this sentence. A section, a line or a picture that does not serve it leaves the landing, and the specification keeps what it said.
+The hero says it under the method's name, and opens from the reader's situation, that coding agents write code faster than anyone can review it. It makes no promise and does not define the method. Every section serves this sentence. A section, a line or a picture that does not serve it leaves the landing, and the specification keeps what it said.
 
 ## The copy is written from the specification, and never copied from it
 
@@ -18,7 +18,7 @@ The specification is the source of what the landing says. It is written so that 
 
 The build may read two things from the specification, and no other:
 
-- **The method's name, from the specification's title.** Every place the landing names the method takes the name from there: the logo, the page's title where it names the method, and each line of copy that names it, in either language. No string of `ui.ts` writes the name or its acronym, so a renamed method needs no edit of the copy.
+- **The method's name, from the specification's title.** Every place the landing names the method takes the name from there: the hero's heading, the logo, the page's title, and each line of copy that names it, in either language. No string of `ui.ts` writes the name or its acronym, so a renamed method needs no edit of the copy.
 - **The headings the landing links**, so that each link lands on the anchor GitHub draws for its heading.
 
 ## The sections, in order
@@ -27,11 +27,11 @@ The landing holds these sections in this order, and each says one thing. The nav
 
 | # | Section | What it says | Its picture | Written from | The specification link it carries |
 |---|---|---|---|---|---|
-| 1 | The hero | The message, and what the method is. Its primary button reads "Read the specification" in English and "명세 읽기" in Korean. A line under the buttons names the products that run the method. | The pull request mock | §1 | The whole specification file of the page's language, from the primary button, with no anchor |
-| 2 | The problem | Someone still rereads every pull request an agent opens, and asking the same agent to review its work does not help, because it judges the result with the reasoning that produced it. | The side-by-side of one session against separate sessions | §2 and §3 | §3, *How IADD differs* |
-| 3 | How it works | Three steps: the person answers once, at the start; one AI builds and others check; an AI that built none of the change checks it at one commit. | None | §1 *The parts, in order*, §4 and §5 | §4, *The principles*, and §5, *The invariants of every workflow* |
-| 4 | What a cleared inspection means at one commit | The inspection's result names the commit it read, and a later change makes it lapse, so a green check refers to the code in front of the reader. A note says what the result does not promise. | The commit timeline | §5, its invariant on one commit and its sub-section on what a cleared inspection promises, and the names table of §7 | *What a cleared inspection promises*, from the note; and the heading the names row stands under, for the definitions of the states the timeline shows |
-| 5 | Your part | The person still decides what ships: a clear issue and the project's rules at the start, the merge at the end. | None | §2 *What IADD asks of the person*, principle 1 and invariant 7 | *What IADD asks of the person* |
+| 1 | The hero | Its heading is the method's acronym with the method's name under it, both from the specification's title. Its text says the message, opening from the reader's situation. Its primary button reads "Read the specification" in English and "명세 읽기" in Korean. A line under the buttons names the products that run the method. | The pull request mock | §1 | The whole specification file of the page's language, from the primary button, with no anchor |
+| 2 | The problem | An agent asked to review its own code reads it with the assumptions it wrote it with, so it misses in review the bug it missed while writing. | The side-by-side of one session against separate sessions | §2 and §3 | §3, *How IADD differs* |
+| 3 | How it works | Three steps: the person writes the issue, and is asked up front, at once, what only the person can decide; different agents plan, build and review, each from the notes before it; an agent that took no part checks the last commit. | None | §1 *The parts, in order*, §4 and §5 | §4, *The principles*, and §5, *The invariants of every workflow* |
+| 4 | What a cleared inspection means at one commit | The check's result names the commit it read, and anything pushed after it turns the check red again, so a green check is about the code the reader is about to merge. A note says what the result does not promise. | The commit timeline | §5, its invariant on one commit and its sub-section on what a cleared inspection promises, and the names table of §7 | *What a cleared inspection promises*, from the note; and the heading the names row stands under, for the definitions of the states the timeline shows |
+| 5 | Your part | The person still merges: the issue and the project's rules at the start, the result read and merged at the end. | None | §2 *What IADD asks of the person*, principle 1 and invariant 7 | *What IADD asks of the person* |
 | 6 | The products | Which products run the method, each in one line of what it is and what it does for the reader, and that each product decides its own details. | None | §8 | None |
 | 7 | A short FAQ | The few questions a first visit asks, each answered in two or three sentences. | None | The sections each answer restates | None |
 | 8 | The footer | The repository, the specification in each language, and each product's repository. | None | None | The whole specification file of each language |
@@ -59,9 +59,9 @@ A fact the landing states stands in the text of one section, the section this ta
 | What only the person can answer is asked once, together, before any code is written, and a later call is written down with its reason for the person to overturn | How it works, step 1 |
 | Separate agents plan, build and review, each from the notes the step before it left, and none approves its own work | How it works, step 2 |
 | An AI that built none of the change checks it at one commit, and its result shows as a check on the pull request | How it works, step 3 |
-| The result names one commit, and a later change makes it lapse | What a cleared inspection means at one commit |
+| The result names one commit, and anything pushed after it turns the check red again | What a cleared inspection means at one commit |
 | What a cleared inspection does not promise | What a cleared inspection means at one commit, in its note |
-| The person decides what ships and merges, and a release always waits for the person | Your part |
+| The person merges, and a release always waits for the person | Your part |
 | Which products run the method, and what each does | The products |
 | Whether the agents need different models | The FAQ |
 
@@ -73,7 +73,7 @@ A word the method coined, or a word the specification uses in a sense of its own
 
 ## Patterns the copy does not use
 
-Each pattern reads as machine-written. Each example is quoted from `src/i18n/ui.ts` as it stood at commit `b3088b9`.
+Each pattern reads as machine-written. The examples of patterns 1 to 7 are quoted from `src/i18n/ui.ts` as it stood at commit `b3088b9`, and those of patterns 8 and 9 as it stood at commit `beb450b`.
 
 1. **A clipped slogan of three beats.** "Issue in. PR out. No session checks its own step." Write one whole sentence that says what happens.
 2. **The "not X, it's Y" turn.** "The fix isn’t a smarter model. It’s a second session that never saw the first one’s reasoning." Others at the same commit: "A method, not a tool.", "An AI has the last word. Just not the one that wrote the code.", "Nothing stops. One kind of action waits.", and "No “it passed last week”." Say what the thing is. Name what it is not only where the reader already believes that.
@@ -82,6 +82,8 @@ Each pattern reads as machine-written. Each example is quoted from `src/i18n/ui.
 5. **A coined word with no explanation.** The hero's card named framer, crafter, proofer and inspector, and said nothing of what each does. Elsewhere the copy wrote "The thread’s records", "the closing records only", "commits + claims", "the tree @" a hash, "checks each agent’s hand-back" and "its own harness" with no explanation. The section above gives the rule.
 6. **An edge case a first visit does not need.** "pushing to a branch you merge", and "an integration branch you named up front". The specification states each such case, and the landing leaves it there.
 7. **The specification's way of describing a product.** "Each picks its own harness, workflow and records, and writes them down in its own documents." The products' harness cells in the table of §8 of the specification, which the landing rendered under each product, read the same way. Describe a product as its user would: what it is, and what it does for them.
+8. **A promise headline of the form "do X, and get back Y".** The hero's heading: "Hand over an issue. Get back a pull request you don’t have to reread.", and "이슈를 맡기면, 다시 읽지 않아도 되는 PR이 돌아옵니다." A heading names the thing, as the hero's heading names the method, and the text says what happens.
+9. **A text that opens by defining the method.** The hero's text opened "IADD (Independent AI-Driven Development) is a way of running AI coding agents.", and "IADD(Independent AI-Driven Development)는 AI 코딩 에이전트를 운영하는 방법입니다." Open from the reader's situation, and let the method come in where it changes that situation.
 
 ## The Korean edition is written, not translated
 
@@ -89,7 +91,7 @@ The Korean page is written for Korean readers, from the specification and this f
 
 - Take the meaning of an English line and leave its structure. A Korean line is written as a Korean writer would put the point.
 - Address the reader without a pronoun, or as 사람, and never as 당신. `test/spec.test.ts` *the Korean copy* holds that.
-- Write in the 합니다 style throughout.
+- Write in 해요체 throughout, in short sentences, and leave the subject out where the reader already knows it. `test/spec.test.ts` *the Korean copy* holds that no line ends in a 합니다체 ending. The hero's pull request mock is left out of that case, because issue #21 decides its lines.
 - Keep an English word only where it is a name the reader sees or types, such as a product's name. Say any other term in Korean, or say what it is where it first appears.
 - The Korean copy at commit `b3088b9` held lines that read as translated: "이 모든 것을 받치는 규칙 하나" in the hero, "검수가 묶이는 커밋" in the stat row, and "AI에게는 더 잘하는 일을, 사람은 더 잘 맡기는 법을." as the heading of Your part. It also left terms such as "thread의 기록" unexplained.
 - A particle after the method's name, such as 는, 가 or 를, is written for the name of the day, because the name comes from the specification's title. Whoever changes the method's name in the title rereads each Korean line that holds the name, and changes a particle where the new name ends in another sound.

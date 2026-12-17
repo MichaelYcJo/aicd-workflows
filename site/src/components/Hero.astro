@@ -1,8 +1,10 @@
 ---
-// The hero: the message as the h1, in two tones, the text that says what the
-// method is, with its name filled from the specification's title, the
-// buttons, the line that names the products, and the pull request an
-// illustrative run ends in, drawn as one image.
+// The hero: the method's acronym as the h1, with its name under it in the
+// second tone, both from the specification's title; the text, which opens
+// from the reader's situation; the buttons, the line that names the
+// products, and the pull request an illustrative run ends in, drawn as one
+// image.
+import { namePart } from '../content/page';
 import { ui } from '../i18n/ui';
 import { specHref, type Lang } from '../lib/spec';
 import Phrase from './Phrase.astro';
@@ -16,13 +18,14 @@ interface Props {
 const { lang, next } = Astro.props;
 const t = ui[lang].hero;
 const c = t.card;
+const { acronym, name } = namePart(lang);
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-heading">
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="intro">
-      <h1 id="hero-heading">{t.heading[0]}<span class="soft">{t.heading[1]}</span></h1>
+      <h1 id="hero-heading">{acronym}<span class="soft">{name}</span></h1>
       <p class="lede"><Phrase lang={lang} phrase={t.text} /></p>
       <div class="cta">
         <a class="btn btn-primary" href={specHref(lang)} hreflang={lang}>{ui[lang].readSpec}</a>

@@ -189,9 +189,9 @@ describe('the method’s name and the products in a line of copy', () => {
       expect(named).toEqual(products.map((p) => ({ text: p.name, href: p.href })));
     });
 
-    it(`names the method in the ${lang} hero’s text by the title’s acronym and name`, () => {
+    it(`names the method in the ${lang} hero’s text by the title’s acronym`, () => {
       const pieces = ui[lang].hero.text.filter((p) => typeof p !== 'string');
-      expect(pieces).toEqual([{ method: 'acronym' }, { method: 'name' }]);
+      expect(pieces).toEqual([{ method: 'acronym' }]);
     });
 
     // H3 of the frame: a renamed title renames the method everywhere on the
@@ -227,12 +227,12 @@ describe('the method’s name and the products in a line of copy', () => {
     });
 
     it(`fills the ${lang} page’s title from the specification’s title, and gives the description as the copy writes it`, () => {
-      const { acronym } = titleOf(specOf(lang));
+      const { acronym, name } = titleOf(specOf(lang));
       const { title, description } = meta(lang);
-      expect(title.startsWith(`${acronym}: `)).toBe(true);
+      expect(title).toBe(`${acronym}: ${name}`);
       expect(description).toBe(ui[lang].meta.description);
       const renamed = parseSpec(sources[lang].replace(/^# .*$/m, '# ABCD: Another Bright Coding Discipline'), files[lang]);
-      expect(meta(lang, renamed).title).toBe(title.replace(acronym, 'ABCD'));
+      expect(meta(lang, renamed).title).toBe('ABCD: Another Bright Coding Discipline');
     });
   }
 });
@@ -306,5 +306,16 @@ describe('the Korean copy', () => {
     const strings = stringsOf(ui.ko);
     expect(strings.length).toBeGreaterThan(100);
     expect(strings.filter((s) => s.includes('당신'))).toEqual([]);
+  });
+
+  // The Korean page is written in 해요체, so no sentence of it ends in a
+  // 합니다체 ending (`copy.md`). The hero's pull request mock keeps its own
+  // lines, which issue #21 decides, and is left out.
+  it('writes in 해요체, with no 합니다체 ending outside the hero’s mock', () => {
+    const { card, ...hero } = ui.ko.hero;
+    const strings = stringsOf({ ...ui.ko, hero });
+    expect(stringsOf(card).length).toBeGreaterThan(0);
+    expect(strings.filter((s) => /니다(?=[.\s”]|$)/.test(s))).toEqual([]);
+    expect(strings.filter((s) => /요(?=[.?\s]|$)/.test(s)).length).toBeGreaterThan(20);
   });
 });

@@ -293,9 +293,15 @@ a:hover > .arrow {
   letter-spacing: -0.04em;
 }
 
-/* The hero's heading sets its second tone on a line of its own. */
+/* The hero's heading is the method's acronym, with its name on a line of its
+ * own under it, smaller and in the second tone. */
 .hero h1 .soft {
   display: block;
+  margin-top: var(--space-2);
+  font-size: 0.6em;
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 /* A heading balances its lines, so none ends on one word alone. The `.soft`

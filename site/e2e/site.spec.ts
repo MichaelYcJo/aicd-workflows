@@ -14,13 +14,15 @@ const pages = [
 
 const sourceOf = (file: string) => readFileSync(new URL(`../../spec/${file}`, import.meta.url), 'utf8');
 
-// The method's acronym as the specification file's title writes it: the
-// text before the colon of its one depth-1 heading, read from the tree.
-function acronymOf(file: string): string {
-  const title = /^# ([^:\n]+):/m.exec(sourceOf(file));
+// The method's acronym and name as the specification file's title writes
+// them: the text before and after the colon of its one depth-1 heading,
+// read from the tree.
+function titleOf(file: string): { acronym: string; name: string } {
+  const title = /^# ([^:\n]+):([^\n]+)$/m.exec(sourceOf(file));
   expect(title, `the title of spec/${file}`).not.toBeNull();
-  return title![1].trim();
+  return { acronym: title![1].trim(), name: title![2].trim() };
 }
+const acronymOf = (file: string) => titleOf(file).acronym;
 
 // Every sentence of both specification files, cut by the copied-sentence
 // guard's own rule, less a run that holds fewer than its three words once a
@@ -179,31 +181,33 @@ for (const p of pages) {
       const description = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
       return [document.title, description, ...labels, body.textContent ?? ''].join('\n');
     });
-    expect(text).toContain(ui[p.lang as Lang].hero.heading[0].trim());
+    expect(text).toContain(ui[p.lang as Lang].problem.heading);
     expect(specSentences.length).toBeGreaterThan(100);
     expect(copies([{ path: p.path, text }], specSentences)).toEqual([]);
   });
 
-  // The hero's h1 is the message, in two tones, at least the size of the
-  // headings of the sections under it and heavier. The hero's text and the logo name the method as the
-  // specification's title does, so no string of the copy holds the name.
-  test(`the hero on ${p.path} states the message in its h1, and its text and the logo take the method's name from the title`, async ({
+  // The hero's h1 is the method's acronym with its name under it in the
+  // second tone, both as the specification's title writes them, at least the
+  // size of the headings of the sections under it and heavier. The hero's
+  // text and the logo name the method as the title does too, so no string of
+  // the copy holds the name.
+  test(`the hero on ${p.path} names the method in its h1, and its text and the logo take the method's name from the title`, async ({
     page,
   }) => {
     await page.goto(p.path);
-    const t = ui[p.lang as Lang].hero;
+    const { acronym, name } = titleOf(p.spec);
     const h1 = page.locator('h1');
     await expect(h1).toHaveCount(1);
     await expect(h1).toHaveAttribute('id', 'hero-heading');
-    await expect(h1).toHaveText(t.heading.join(''));
-    await expect(h1.locator('.soft')).toHaveText(t.heading[1]);
+    await expect(h1).toHaveText(acronym + name);
+    await expect(h1.locator('.soft')).toHaveText(name);
+    await expect(h1.locator('.soft')).toHaveCSS('display', 'block');
     const size = (selector: string) => page.locator(selector).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     const weight = (selector: string) => page.locator(selector).evaluate((el) => Number(getComputedStyle(el).fontWeight));
     for (const other of ['#problem-heading', '#how-heading', '#commit-heading', '#your-part-heading', '#products-heading', '#faq-heading']) {
       expect(await size('#hero-heading')).toBeGreaterThanOrEqual(await size(other));
       expect(await weight('#hero-heading')).toBeGreaterThan(await weight(other));
     }
-    const acronym = acronymOf(p.spec);
     await expect(page.locator('.hero .lede')).toContainText(acronym);
     await expect(page.locator('.nav .logo')).toHaveText(acronym);
     await expect(page.locator('.footer .logo')).toHaveText(acronym);
@@ -296,7 +300,7 @@ for (const p of pages) {
       await expect(cards.nth(k).locator('h3 a')).toHaveAttribute('href', product.href);
       await expect(cards.nth(k).locator('p')).toHaveText(t.products.lines[product.name]);
     }
-    await expect(page.locator('#products .prod-note')).toContainText(acronymOf(p.spec));
+    await expect(page.locator('#products .prod-note')).toHaveText(t.products.note);
     await expect(page.locator('#faq details')).toHaveCount(t.faq.items.length);
     await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
     const footerProducts = await page.locator('.footer .cols > div:nth-child(3) a').evaluateAll((all) =>
