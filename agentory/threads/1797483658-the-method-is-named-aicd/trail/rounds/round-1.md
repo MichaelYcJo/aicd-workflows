@@ -31,6 +31,11 @@ The acronym AICD was in use in the field: a methodology published on GitHub on 2
 약어 AICD는 이 분야에서 이미 쓰이고 있었습니다. 2026-09-20에 GitHub에 올라온 방법론 "AICD: Artificial Intelligence Centered Development", 코드와 문서를 다루는 CLI AI 에이전트라고 소개한 PyPI 프로젝트 `aicd`, 그리고 AI가 만든 코드를 가려내는 arXiv 벤치마크 AICD Bench가 있었습니다. npm의 `aicd`라는 이름에는 패키지가 없었습니다. 2025-06-26에 올라온 버전 하나가 다음 날 내려갔습니다.
 ```
 
+```iadd
+verdict: fixed e1aa6e1
+answer: Applied the round's paste-ready fix after reading it against frame/design.md Scope item 5 and the registry: `npm view aicd` exited 1 and the registry's document for `aicd` holds only `time`, created 2025-06-26 with version 0.2.2 and unpublished on 2025-06-27, so both files now drop the npm package from the uses and say that the npm name `aicd` held no package, its one version published on 2025-06-26 and unpublished the next day; e1aa6e1 writes the same sentence beside the trademark policy of finding 2, so the paragraph at spec/aicd.md:181 and spec/aicd.ko.md:181 holds both. The evidence command `git grep -n -F 'npm' -- spec/ README.md README.ko.md`, run again at e1aa6e1, prints spec/aicd.md:153, spec/aicd.md:181, spec/aicd.ko.md:153 and spec/aicd.ko.md:181: lines 153 are the search for IADD, which names no `aicd`, and lines 181 are the corrected sentence. frame/design.md Grounding still states the npm package; that line is the frame's and the round's Nit, not this pass's to write. Phase 2's Verified by commands at e1aa6e1: `pnpm --dir site run check`, `test`, `build`, `linkcheck` and `test:e2e` in Google Chrome each exited 0, the keep search against frame/keep-2.txt, the path search and the README link search each exited 0, and the searches for the line, for section 1's two links and for 2026-12-17 each printed their lines; agentory/config.json declares no Fast checks key, so no run over the tree was made for it.
+```
+
 ### 2. Q1 asks the owner whether AICD stands, but it leaves out that the AICD methodology claims the name in a trademark policy
 
 ```iadd
@@ -45,6 +50,12 @@ Why it matters: Q1 is the question whose answer settles whether the name stays. 
 ```markdown
 <!-- frame/questions.md:14, the Question cell of Q1: insert after "(`frame/design.md` *Grounding*, the search for the new name)." -->
 The methodology's repository also holds a `TRADEMARK.md`, read on 2026-12-17 with `gh api repos/rachidsahane/AICD-METHODOLOGY/contents/TRADEMARK.md`. It states that the name AICD and its long form identify that methodology. Among what it does not permit, it lists calling a modified or derived methodology AICD, and using the name, or a name confusingly close to it, as the name of a product, company, service, account or domain in a way that implies the offering is the official methodology.
+```
+
+```iadd
+verdict: fixed b8337c8
+answer: The orchestrator answered Q1 at b8337c8 with the owner's answer, AICD stands and section 7 says why those uses did not win it, its Status cell holding the owner's reason and the facts read, so the owner answered with the trademark policy in front of them. Section 7 now states that answer in both languages, in e1aa6e1: the uses the search found, the methodology repository's trademark policy among them, which claims the name AICD and its long form and does not permit calling a modified or derived methodology AICD or using the name, or a name confusingly close to it, in a way that implies the official methodology; and the owner's reason that the methodology had not won the abbreviation, its repository on 2026-12-17 being a personal one with 3 stars and no fork whose commits ran from 2026-09-20 to 2026-09-21 and stopped, with no judgment beyond that reason and none on the PyPI project or the arXiv benchmark (spec/aicd.md:181-183, spec/aicd.ko.md:181-183). Those facts were read again by `gh api repos/rachidsahane/AICD-METHODOLOGY` (3 stars, 0 forks, owner type User), its commits list (20 commits, 2026-09-20T11:58:15Z to 2026-09-21T15:26:27Z) and its TRADEMARK.md, decoded. changelog.md's bullet on section 7 names the policy and the owner's reason. trail/phases/phase-2.md, under Choices taken from left to the build rows, says that section 7 states the uses with no verdict on them, as Q1's default asked; that was true at 5d65c37 and stays as it reads, and HEAD's section 7 holds the owner's reason in its place. The Question cell of Q1 does not hold the round's paste-ready sentence on the policy; the Status cell names the policy and cites this round, and the cell is the orchestrator's to write.
+location: `agentory/threads/1797483658-the-method-is-named-aicd/frame/questions.md:14`
 ```
 
 ## Confirmations
