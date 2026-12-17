@@ -6,11 +6,11 @@ This document is the source definition of AICD. It defines the method itself, th
 
 ## 1. What AICD is
 
-**AICD — AI-Certified Development.** *Zero Self-Approval: no AI approves its own work.*
+**AICD — AI-Certified Development.** Every change is built by one AI and certified by another before you merge it. *Zero Self-Approval: no AI approves its own work.*
 
 The AI sessions that frame, build, review and inspect a piece of work are independent of one another. None of them relies on another's judgment. When the work starts, the AI asks the person, in one batch, everything that only a person can answer. After that, no question holds up the work. The AI decides any question that comes up, records it and moves on, and the person reads and answers it whenever they choose. The person may watch the work at any point and step in to change it. What they say is recorded in the work's records and followed. Otherwise the AI carries the work through to the end. Every other judgment (the frame, each review round, the orchestrator's verification and the inspection) is made by an independent AI session on work it did not do. Each judgment is a record that the next party reads. The final verdict, the inspection, is decided by an AI that is independent of the builders. It is bound to one commit and shown to everyone as a pull request check. The person merges on it.
 
-*Independent* has the sense it has in "independent audit": a party separate from the one that did the work. It does not mean that the AI acts on its own. AICD is always written in capitals.
+*Certified* names the last step: an inspection that clears the work at one commit, decided by an AI that built none of the work. It does not mean that the work is correct, and [What a cleared inspection promises](#what-a-cleared-inspection-promises) lists what it does not promise. AICD is always written in capitals. An identifier, such as a file name, the repository's name or a domain, keeps its lowercase.
 
 An independent AI is a separate session that starts from the records. It is not one session taking each part in turn. It may run the same model, because the independence comes from a separate context, not a separate model. Where a workflow routes a step to a different model, the workflow gains independence of model as well as of context.
 
@@ -151,6 +151,34 @@ Each of these was considered and failed the rule above, so none is to be propose
 - **For the records root:** the method's own name (a method is not a place, and a newcomer would find its acronym hard to read as a folder), and, each because of a collision, `agentics` (githubnext/agentics), `agency` (agency-agents and Agency Swarm), `agents`, `agentworks`, `agentarium`, `ai-trail`, `inspections` and `iagentics`.
 
 On 2026-11-28, a search for IADD on the web, GitHub, npm, PyPI and arXiv found no method or AI tool that used the name. Lowercase `iadd` is Python's in-place add, and the name of two small plugins for git and hledger.
+
+#### The former name, and how AICD was chosen
+
+**The method was named IADD, Independent AI-Driven Development, until 2026-12-17.** *Independent* meant what it means in "independent audit": a relation between the AI that builds and the AI that judges. A reader took "an independent AI" as an AI that acts on its own, so a name that stated the relation as a property of one AI was read wrongly. The name also said nothing of what the method does differently.
+
+**The name does not carry every part of the method.** A word that says both "checked" and "by a party other than the maker" was either unfamiliar to an English reader, or already meant something else where a reader meets the method: the pull request page, the commit and the coding tool. So the name holds a plain word, and the line beside the name in [What AICD is](#1-what-aicd-is) says who certifies whom.
+
+**An abbreviation is tested by whether a meaning already won it in AI development methods.** A meaning outside that field is not weighed, so the meanings AICD has outside it do not count against it. TDD and DDD also won abbreviations that others used.
+
+- **AIAD** is taken by AI-Assisted Development, the opposite meaning. **AIDD**, **AIID**, **AIDE** and **AID** are taken, and **AAID** is taken by Augmented AI Development in the same field.
+- **CAID** and **AIED** were weighed and not chosen. The reasons first given for them were meanings outside the field, which this test does not weigh.
+
+**Each word below was weighed for the place AICD's C holds, or for the name as a whole, and set aside.**
+
+- **Independent**: "an independent AI" reads as an AI acting on its own.
+- **Verified** and **Validated**: *verify* is the word for an agent checking its own work, and *validate* names the validation of an AI model. Verification-Driven Development also names the same builder-against-checker structure.
+- **Adversarial**: it names the same builder-against-checker structure elsewhere.
+- **Checked**: it says only that an AI looked.
+- **Cross-Checked**: it reads as casual. On the pull request page it sits beside "All checks have passed", for which the list above sets *passed* aside.
+- **Signed-Off** (AISD): git's `Signed-off-by:` trailer is the author's own sign-off, the opposite of *Zero Self-Approval*, in the commit where a reader meets the method.
+- **Attested**, **Corroborated**, **Countersigned** and **Ratified**: each says the relation, but none is a word the method's owner says naturally, and *Ratified* borrows a political metaphor.
+- **Inspection** and **Gated**: each names a mechanism at the last step, not what the method does.
+- **Trust**: "AI trust" reads as making AI systems trustworthy, and *Trust Engineering* is set aside above.
+- **Loop**: "on the loop" and "loop engineering" already name the place this method gives the person.
+
+**Certified** is a plain word. It says that the verdict has authority, and that a party other than the maker gives it. It names the last step alone, so the line says that the work is built by one AI and certified by another. "AI-certified" is a compound adjective before a noun, so it keeps its hyphen. A name without "Development" reads as a principle, not a method, so the tail stays.
+
+On 2026-12-17, a search for AI-Certified Development on the web, GitHub, npm, PyPI and arXiv found no development method that used the name. The web showed certification programs for developers who use AI, and PyPI was searched by project name only. The acronym AICD was in use in the field: a methodology published on GitHub on 2026-09-20 as "AICD: Artificial Intelligence Centered Development", a PyPI project `aicd` described as a CLI AI agent for code and documentation, an npm package `aicd` with no description, and an arXiv benchmark, AICD Bench, for detecting AI-generated code.
 
 ## 8. Products
 

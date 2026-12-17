@@ -2,7 +2,7 @@
 
 *English · [한국어](./README.ko.md)*
 
-**AICD, AI-Certified Development.** *Zero Self-Approval: no AI approves its own work.* Independent AI sessions frame, build, review and inspect a piece of work. Each session judges work it did not do, and they talk through the records they leave. No question holds up the work: the AI asks the person once at the outset, then decides, records and moves on. The person may watch and step in at any point. An AI that built none of the work decides the final verdict. The verdict is bound to one commit and shown as a pull request check. A person merges on it, or hands over in advance the merge into a branch that gathers work, such as a release branch.
+**AICD, AI-Certified Development.** Every change is built by one AI and certified by another before you merge it. *Zero Self-Approval: no AI approves its own work.* Independent AI sessions frame, build, review and inspect a piece of work. Each session judges work it did not do, and they talk through the records they leave. No question holds up the work: the AI asks the person once at the outset, then decides, records and moves on. The person may watch and step in at any point. An AI that built none of the work decides the final verdict. The verdict is bound to one commit and shown as a pull request check. A person merges on it, or hands over in advance the merge into a branch that gathers work, such as a release branch.
 
 This repository holds the method's source document: the principles that every product built on AICD follows. It contains no product itself, but links to each one.
 

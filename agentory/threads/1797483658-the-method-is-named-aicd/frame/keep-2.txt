@@ -21,10 +21,12 @@ site/src/i18n/ui.ts:    domain: 'iadd.akmaios.com',
 site/src/layouts/Base.astro:const site = Astro.site ?? new URL('https://iadd.akmaios.com');
 site/src/lib/spec.ts:const repository = 'https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/';
 site/test/spec.test.ts:const base = 'https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/';
+spec/aicd.ko.md:**이 방법의 이름은 2026-12-17까지 IADD(Independent AI-Driven Development)였습니다.** *Independent*는 독립 감사(independent audit)에서처럼 만드는 AI와 판단하는 AI 사이의 관계를 뜻했습니다. 하지만 독자는 "independent AI"를 혼자 움직이는 AI로 읽었습니다. 관계를 AI 하나의 성질처럼 적은 이름이어서 잘못 읽힌 것입니다. 이 이름은 이 방법이 무엇을 다르게 하는지도 말해 주지 않았습니다.
 spec/aicd.ko.md:- MichaelYcJo/AgenticSeal `docs/method/iadd.md`(`v0.41.0`)와 MichaelYcJo/owlery `docs/iadd.md`(`e472b841`). 이 문서가 합친 두 정의.
 spec/aicd.ko.md:2026-11-28에 웹, GitHub, npm, PyPI, arXiv에서 IADD를 검색했는데, 이 이름을 쓰는 방법이나 AI 도구는 없었습니다. 소문자 `iadd`는 Python의 in-place add이고, git과 hledger용 작은 플러그인 두 개의 이름이기도 합니다.
 spec/aicd.ko.md:| [Owlery](https://github.com/MichaelYcJo/owlery) | 데스크톱 앱의 데몬, 그리고 앱 창의 칸 | `docs/iadd.md` |
 spec/aicd.ko.md:| [`agentic`](https://github.com/MichaelYcJo/AgenticSeal) | Claude Code 플러그인 | `docs/method/iadd.md`, 그리고 `docs/forms/`가 밝히는 기록 형식 |
+spec/aicd.md:**The method was named IADD, Independent AI-Driven Development, until 2026-12-17.** *Independent* meant what it means in "independent audit": a relation between the AI that builds and the AI that judges. A reader took "an independent AI" as an AI that acts on its own, so a name that stated the relation as a property of one AI was read wrongly. The name also said nothing of what the method does differently.
 spec/aicd.md:- MichaelYcJo/AgenticSeal `docs/method/iadd.md` at `v0.41.0`, and MichaelYcJo/owlery `docs/iadd.md` at `e472b841`: the two definitions this document merges.
 spec/aicd.md:On 2026-11-28, a search for IADD on the web, GitHub, npm, PyPI and arXiv found no method or AI tool that used the name. Lowercase `iadd` is Python's in-place add, and the name of two small plugins for git and hledger.
 spec/aicd.md:| [Owlery](https://github.com/MichaelYcJo/owlery) | a desktop app's daemon, and the panes of its window | `docs/iadd.md` |
