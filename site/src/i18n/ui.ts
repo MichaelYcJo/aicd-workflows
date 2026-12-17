@@ -243,7 +243,7 @@ export const ui: Record<Lang, Strings> = {
       ],
       under: ['Used today in ', { product: 'agentic' }, ' and ', { product: 'Owlery' }, '.'],
       card: {
-        alt: `A pull request at the end of a run. You answered three questions at the start. Four agents that share no context planned, built, reviewed and checked the change. The check certifies commit ${hash}. The merge button is yours to press.`,
+        alt: `A pull request at the end of a run. You handed over issue #42. Four agents that share no context planned, built, reviewed and checked the change. The check certifies commit ${hash}.`,
         top: 'pull request #43',
         branch: 'feat/42-add-rate-limit → main',
         title: 'feat: rate-limit the public API per key',
@@ -251,8 +251,8 @@ export const ui: Record<Lang, Strings> = {
         sub: 'Closes #42 · 2 review rounds',
         outsetHead: 'At the start',
         you: 'you',
-        outset: 'Answered 3 questions, in one batch',
-        outsetAfter: 'no question waited after that',
+        outset: 'Handed over issue #42',
+        outsetAfter: 'one request, in plain words',
         sessionsHead: 'Four agents, no shared context',
         sessions: [
           { role: 'plans', did: 'Planned the change', not: 'built none of it', id: 'agent 1' },
@@ -266,7 +266,7 @@ export const ui: Record<Lang, Strings> = {
           { name: 'independent check', state: `certified at ${hash}`, key: true },
         ],
         merge: 'Merge pull request',
-        mine: 'Yours to press.',
+        mine: 'Nothing to reread.',
       },
     },
     problem: {
@@ -460,7 +460,7 @@ export const ui: Record<Lang, Strings> = {
       ],
       under: ['지금 ', { product: 'agentic' }, '과 ', { product: 'Owlery' }, '에서 쓸 수 있습니다.'],
       card: {
-        alt: `작업이 끝나고 열린 PR입니다. 처음에 질문 세 개에 한 번에 답했고, 맥락을 나누지 않는 에이전트 넷이 설계, 구현, 리뷰, 확인을 나눠 맡았습니다. 확인 검사가 커밋 ${hash}를 인증했습니다. 머지 버튼은 사람이 누릅니다.`,
+        alt: `작업이 끝나고 열린 PR입니다. 사람은 이슈 #42를 맡겼고, 맥락을 나누지 않는 에이전트 넷이 설계, 구현, 리뷰, 확인을 나눠 맡았습니다. 확인 검사가 커밋 ${hash}를 인증했습니다.`,
         top: 'pull request #43',
         branch: 'feat/42-add-rate-limit → main',
         title: 'feat: rate-limit the public API per key',
@@ -468,8 +468,8 @@ export const ui: Record<Lang, Strings> = {
         sub: 'Closes #42 · 리뷰 2라운드',
         outsetHead: '시작할 때',
         you: '사람',
-        outset: '질문 3개에 한 번에 답함',
-        outsetAfter: '그 뒤로 기다린 질문 없음',
+        outset: '이슈 #42를 맡김',
+        outsetAfter: '요청 하나, 평범한 말로',
         sessionsHead: '에이전트 넷, 맥락은 각자',
         sessions: [
           { role: '설계', did: '변경을 설계함', not: '구현은 안 함', id: '에이전트 1' },
@@ -483,7 +483,7 @@ export const ui: Record<Lang, Strings> = {
           { name: '독립 확인', state: `${hash}에서 인증`, key: true },
         ],
         merge: 'Merge pull request',
-        mine: '누르는 것은 사람입니다.',
+        mine: '다시 읽지 않아도 됩니다.',
       },
     },
     problem: {
