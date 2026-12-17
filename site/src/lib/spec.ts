@@ -9,15 +9,15 @@ import { toString } from 'mdast-util-to-string';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
-import enSource from '../../../spec/iadd.md?raw';
-import koSource from '../../../spec/iadd.ko.md?raw';
+import enSource from '../../../spec/aicd.md?raw';
+import koSource from '../../../spec/aicd.ko.md?raw';
 
 export type Lang = 'en' | 'ko';
 
 export const langs: readonly Lang[] = ['en', 'ko'];
 
 const repository = 'https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/';
-const fileOf: Record<Lang, string> = { en: 'iadd.md', ko: 'iadd.ko.md' };
+const fileOf: Record<Lang, string> = { en: 'aicd.md', ko: 'aicd.ko.md' };
 
 const leadingNumber = /^(\d+(?:\.\d+)*)\.?\s+/;
 
@@ -99,8 +99,10 @@ export function specOf(lang: Lang): Spec {
 }
 
 export interface TitleWord {
-  // The word's first letter, and the rest of it.
-  initial: string;
+  // The letters the word gives to the acronym, and the rest of it: every
+  // letter of a word of two or more capitals, and the first letter of any
+  // other word.
+  letters: string;
   rest: string;
   // The space or hyphen that follows the word, empty after the last.
   sep: string;
@@ -116,9 +118,15 @@ export interface Title {
   words: TitleWord[];
 }
 
-// The file's one depth-1 heading, cut at its first colon. The initials of
-// the name's words must spell the text before the colon, so a renamed
+// A word of two or more letters that are all capitals.
+const allCapitals = /^\p{Lu}{2,}$/u;
+
+// The file's one depth-1 heading, cut at its first colon. The letters the
+// name's words give must spell the text before the colon, so a renamed
 // method fails the build until the title's acronym and name agree again.
+// A word gives its first letter, except a word of two or more letters that
+// are all capitals, which gives every letter, as `AI` does in
+// `AI-Certified Development`.
 export function titleOf(spec: Spec): Title {
   const titles = spec.headings.filter((h) => h.depth === 1);
   if (titles.length !== 1) {
@@ -133,10 +141,10 @@ export function titleOf(spec: Spec): Title {
     throw new Error(`${spec.file}: the title “${text}” is not cut into an acronym and a name at its colon`);
   }
   const words = [...name.matchAll(/([^ -]+)([ -]?)/g)].map(([, word, sep]) => {
-    const [initial] = [...word];
-    return { initial, rest: word.slice(initial.length), sep };
+    const letters = allCapitals.test(word) ? word : [...word][0];
+    return { letters, rest: word.slice(letters.length), sep };
   });
-  const initials = words.map((w) => w.initial).join('');
+  const initials = words.map((w) => w.letters).join('');
   if (initials !== acronym) {
     throw new Error(`${spec.file}: the initials “${initials}” of the title’s name do not spell its acronym “${acronym}”`);
   }

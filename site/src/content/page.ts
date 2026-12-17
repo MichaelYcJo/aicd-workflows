@@ -16,7 +16,7 @@ type Text = Record<Lang, string>;
 // section of the page that carries the link (`copy.md`).
 export const headings = {
   // The problem.
-  differs: { en: 'How IADD differs', ko: 'IADD는 무엇이 다른가' },
+  differs: { en: 'How AICD differs', ko: 'AICD는 무엇이 다른가' },
   // How it works.
   principles: { en: 'The principles', ko: '원칙' },
   // How it works.
@@ -24,7 +24,7 @@ export const headings = {
   // The certified section's note.
   promises: { en: 'What a cleared inspection promises', ko: '합격한 검수가 약속하는 것' },
   // Your part.
-  asks: { en: 'What IADD asks of the person', ko: 'IADD가 사람에게 바라는 것' },
+  asks: { en: 'What AICD asks of the person', ko: 'AICD가 사람에게 바라는 것' },
 } satisfies Record<string, Text>;
 
 // The first cell of a row, found in any table of the file, whose heading

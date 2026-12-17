@@ -2,15 +2,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import enSource from '../../spec/iadd.md?raw';
-import koSource from '../../spec/iadd.ko.md?raw';
+import enSource from '../../spec/aicd.md?raw';
+import koSource from '../../spec/aicd.ko.md?raw';
 import { anchors, findSection, parseSpec, plain, rowOf, section, specHref, specOf, titleOf, type Lang } from '../src/lib/spec';
 import { headings, linkTo, meta, namePart, rows, spans, type Link } from '../src/content/page';
 import { products } from '../src/content/products';
 import { ui, type Phrase } from '../src/i18n/ui';
 
 const sources: Record<Lang, string> = { en: enSource, ko: koSource };
-const files: Record<Lang, string> = { en: 'spec/iadd.md', ko: 'spec/iadd.ko.md' };
+const files: Record<Lang, string> = { en: 'spec/aicd.md', ko: 'spec/aicd.ko.md' };
 const langs: Lang[] = ['en', 'ko'];
 const base = 'https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/';
 
@@ -46,41 +46,41 @@ describe('a link finds its heading', () => {
     // The heading is read as the specification holds it, so the fixture
     // names no number the specification may move.
     const heading = headings.invariants.en;
-    const held = findSection(parseSpec(enSource, 'spec/iadd.md'), heading);
+    const held = findSection(parseSpec(enSource, 'spec/aicd.md'), heading);
     expect(held.number).toMatch(/^\d+$/);
     const number = String(Number(held.number) + 1);
     const moved = withHeading(enSource, heading, (line) => line.replace(`${held.number}.`, `${number}.`));
-    const spec = parseSpec(moved, 'spec/iadd.md');
+    const spec = parseSpec(moved, 'spec/aicd.md');
     const anchor = `${number}-${heading.toLowerCase().replaceAll(' ', '-')}`;
     expect(findSection(spec, heading).number).toBe(number);
-    expect(linkTo('en', 'invariants', spec)).toBe(`${base}iadd.md#${anchor}`);
+    expect(linkTo('en', 'invariants', spec)).toBe(`${base}aicd.md#${anchor}`);
   });
 
   it('throws on a renamed heading, naming the file and the heading', () => {
     const heading = headings.asks.en;
     const renamed = withHeading(enSource, heading, (line) => `${line} again`);
-    expect(() => linkTo('en', 'asks', parseSpec(renamed, 'spec/iadd.md'))).toThrow(
-      `spec/iadd.md: the heading "${heading}" matched 0 headings, and exactly one must match`,
+    expect(() => linkTo('en', 'asks', parseSpec(renamed, 'spec/aicd.md'))).toThrow(
+      `spec/aicd.md: the heading "${heading}" matched 0 headings, and exactly one must match`,
     );
   });
 
   it('throws on a heading that matches twice, naming the count', () => {
     const heading = headings.principles.ko;
     const twice = `${koSource}\n\n## 9. ${heading}\n`;
-    expect(() => linkTo('ko', 'principles', parseSpec(twice, 'spec/iadd.ko.md'))).toThrow(
-      `spec/iadd.ko.md: the heading "${heading}" matched 2 headings, and exactly one must match`,
+    expect(() => linkTo('ko', 'principles', parseSpec(twice, 'spec/aicd.ko.md'))).toThrow(
+      `spec/aicd.ko.md: the heading "${heading}" matched 2 headings, and exactly one must match`,
     );
   });
 
   it('takes the nodes up to the next heading of the same or a higher level', () => {
-    const spec = parseSpec('# T\n\n## 1. A\n\nOne.\n\n### B\n\nTwo.\n\n## 2. C\n\nThree.\n', 'spec/iadd.md');
+    const spec = parseSpec('# T\n\n## 1. A\n\nOne.\n\n### B\n\nTwo.\n\n## 2. C\n\nThree.\n', 'spec/aicd.md');
     const a = findSection(spec, 'A').nodes;
     expect(a.map((n) => n.type)).toEqual(['paragraph', 'heading', 'paragraph']);
     expect(findSection(spec, 'B').nodes.map((n) => plain([n]))).toEqual(['Two.']);
   });
 
   it('gives a sub-heading no number', () => {
-    const spec = parseSpec('# T\n\n## 1. A\n\n### B\n', 'spec/iadd.md');
+    const spec = parseSpec('# T\n\n## 1. A\n\n### B\n', 'spec/aicd.md');
     expect(findSection(spec, 'A').number).toBe('1');
     expect(findSection(spec, 'B').number).toBeNull();
   });
@@ -97,58 +97,74 @@ describe('the anchors are the specification’s own', () => {
   }
 
   it('numbers a repeated heading’s anchor by its order in the file, as GitHub does', () => {
-    const spec = parseSpec('# T\n\n## Notes\n\n### Notes\n\n## Other\n', 'spec/iadd.md');
+    const spec = parseSpec('# T\n\n## Notes\n\n### Notes\n\n## Other\n', 'spec/aicd.md');
     expect([...spec.anchors]).toEqual(['t', 'notes', 'notes-1', 'other']);
   });
 
   it('builds the href to the file of the page’s language', () => {
-    expect(specHref('en')).toBe(`${base}iadd.md`);
-    expect(specHref('ko', '1-iadd란')).toBe(`${base}iadd.ko.md#1-iadd란`);
+    expect(specHref('en')).toBe(`${base}aicd.md`);
+    expect(specHref('ko', '1-aicd란')).toBe(`${base}aicd.ko.md#1-aicd란`);
   });
 });
 
 describe('the title', () => {
-  const fixture = (source: string) => parseSpec(source, 'spec/iadd.md');
+  const fixture = (source: string) => parseSpec(source, 'spec/aicd.md');
 
   it('cuts the one depth-1 heading at its first colon and splits the name at each space and hyphen', () => {
-    const title = titleOf(fixture('# IADD: Independent AI-Driven Development\n\n## P\n'));
-    expect(title.acronym).toBe('IADD');
-    expect(title.name).toBe('Independent AI-Driven Development');
+    const title = titleOf(fixture('# AICD: AI-Certified Development\n\n## P\n'));
+    expect(title.acronym).toBe('AICD');
+    expect(title.name).toBe('AI-Certified Development');
     expect(title.words).toEqual([
-      { initial: 'I', rest: 'ndependent', sep: ' ' },
-      { initial: 'A', rest: 'I', sep: '-' },
-      { initial: 'D', rest: 'riven', sep: ' ' },
-      { initial: 'D', rest: 'evelopment', sep: '' },
+      { letters: 'AI', rest: '', sep: '-' },
+      { letters: 'C', rest: 'ertified', sep: ' ' },
+      { letters: 'D', rest: 'evelopment', sep: '' },
     ]);
-    expect(title.words.map((w) => w.initial + w.rest + w.sep).join('')).toBe(title.name);
+    expect(title.words.map((w) => w.letters + w.rest + w.sep).join('')).toBe(title.name);
+  });
+
+  it('reads every letter of a word of two or more capitals, and the first letter of any other word', () => {
+    expect(titleOf(fixture('# ABCD: Another BC Discipline\n')).acronym).toBe('ABCD');
+    // A word that holds a lower-case letter gives its first letter alone,
+    // wherever its capitals stand.
+    expect(titleOf(fixture('# GW: GitHub Workflow\n')).acronym).toBe('GW');
+    expect(titleOf(fixture('# MPS: Many PCs Sold\n')).acronym).toBe('MPS');
+    expect(titleOf(fixture('# AiS: An iOS Store\n')).acronym).toBe('AiS');
   });
 
   it('throws where the file holds no depth-1 heading, or more than one, naming the file', () => {
-    expect(() => titleOf(fixture('## P\n'))).toThrow('spec/iadd.md: the file holds 0 depth-1 headings, and exactly one is needed');
+    expect(() => titleOf(fixture('## P\n'))).toThrow('spec/aicd.md: the file holds 0 depth-1 headings, and exactly one is needed');
     expect(() => titleOf(fixture('# A: Aa\n\n# B: Bb\n'))).toThrow(
-      'spec/iadd.md: the file holds 2 depth-1 headings, and exactly one is needed',
+      'spec/aicd.md: the file holds 2 depth-1 headings, and exactly one is needed',
     );
   });
 
   it('throws where the title holds no colon, or nothing on one side of it', () => {
-    expect(() => titleOf(fixture('# IADD Independent AI-Driven Development\n'))).toThrow(
-      'spec/iadd.md: the title “IADD Independent AI-Driven Development” holds no colon',
+    expect(() => titleOf(fixture('# AICD AI-Certified Development\n'))).toThrow(
+      'spec/aicd.md: the title “AICD AI-Certified Development” holds no colon',
     );
-    expect(() => titleOf(fixture('# IADD:\n'))).toThrow('spec/iadd.md: the title “IADD:” is not cut into an acronym and a name at its colon');
+    expect(() => titleOf(fixture('# AICD:\n'))).toThrow('spec/aicd.md: the title “AICD:” is not cut into an acronym and a name at its colon');
   });
 
-  it('throws where the initials of the name do not spell the text before the colon', () => {
-    expect(() => titleOf(fixture('# IADD: Independent AI-Driven Delivery Pipeline\n'))).toThrow(
-      'spec/iadd.md: the initials “IADDP” of the title’s name do not spell its acronym “IADD”',
+  it('throws where the letters of the name do not spell the text before the colon, naming both spellings', () => {
+    expect(() => titleOf(fixture('# AICD: AI-Certified Delivery Pipeline\n'))).toThrow(
+      'spec/aicd.md: the initials “AICDP” of the title’s name do not spell its acronym “AICD”',
+    );
+    // A word of capitals gives every letter, never its first alone.
+    expect(() => titleOf(fixture('# ACD: AI-Certified Development\n'))).toThrow(
+      'spec/aicd.md: the initials “AICD” of the title’s name do not spell its acronym “ACD”',
+    );
+    // The method's former name reads IAIDD by this rule.
+    expect(() => titleOf(fixture('# ABCD: Independent AI-Driven Development\n'))).toThrow(
+      'spec/aicd.md: the initials “IAIDD” of the title’s name do not spell its acronym “ABCD”',
     );
   });
 
   for (const lang of langs) {
     it(`reads the ${lang} title through the name part, in English`, () => {
       const { name, words, acronym } = namePart(lang);
-      expect(acronym).toBe('IADD');
-      expect(name).toBe('Independent AI-Driven Development');
-      expect(words.map((w) => w.initial).join('')).toBe(acronym);
+      expect(acronym).toBe('AICD');
+      expect(name).toBe('AI-Certified Development');
+      expect(words.map((w) => w.letters).join('')).toBe(acronym);
     });
   }
 });
@@ -172,14 +188,14 @@ describe('the method’s name and the products in a line of copy', () => {
   }
 
   it('takes a renamed method from the title, with no edit of the line', () => {
-    const renamed = parseSpec(enSource.replace(/^# .*$/m, '# ABCD: Another Bright Coding Discipline'), 'spec/iadd.md');
+    const renamed = parseSpec(enSource.replace(/^# .*$/m, '# ABCD: Another Bright Coding Discipline'), 'spec/aicd.md');
     expect(spans('en', line, renamed).slice(1, 4).map((s) => s.text)).toEqual(['ABCD', ' (', 'Another Bright Coding Discipline']);
   });
 
-  it('fails a line where the title’s initials do not spell its acronym, naming both spellings', () => {
-    const wrong = parseSpec(enSource.replace(/^# .*$/m, '# ABCD: Independent AI-Driven Development'), 'spec/iadd.md');
+  it('fails a line where the title’s letters do not spell its acronym, naming both spellings', () => {
+    const wrong = parseSpec(enSource.replace(/^# .*$/m, '# ABCD: AI-Certified Development'), 'spec/aicd.md');
     expect(() => spans('en', line, wrong)).toThrow(
-      'spec/iadd.md: the initials “IADD” of the title’s name do not spell its acronym “ABCD”',
+      'spec/aicd.md: the initials “AICD” of the title’s name do not spell its acronym “ABCD”',
     );
   });
 
@@ -254,8 +270,8 @@ describe('the links the landing carries', () => {
   }
 
   it('links the states’ definitions at the heading over the names table, found by the row', () => {
-    expect(linkTo('en', 'states')).toBe(`${base}iadd.md#the-names`);
-    expect(linkTo('ko', 'states')).toBe(`${base}iadd.ko.md#이름`);
+    expect(linkTo('en', 'states')).toBe(`${base}aicd.md#the-names`);
+    expect(linkTo('ko', 'states')).toBe(`${base}aicd.ko.md#이름`);
   });
 
   for (const lang of langs) {
@@ -273,18 +289,18 @@ describe('the names row', () => {
   const table = (rows: string) => `# T\n\n## 7. N\n\n### The names\n\n| Name | Meaning |\n|---|---|\n${rows}\n`;
 
   it('finds the one row of any table whose first cell reads the text, and the anchor of the heading it stands under', () => {
-    const spec = parseSpec(table('| a, b | x |\n| a | *One*: the first |'), 'spec/iadd.md');
+    const spec = parseSpec(table('| a, b | x |\n| a | *One*: the first |'), 'spec/aicd.md');
     const row = rowOf(spec, 'a');
     expect(row.cells.map((c) => plain([{ type: 'paragraph', children: c.children }]))).toEqual(['a', 'One: the first']);
     expect(row.anchor).toBe('the-names');
   });
 
   it('throws where the row matches other than once, naming the file, the row and the count', () => {
-    const spec = parseSpec(table('| a | x |\n| a | y |'), 'spec/iadd.md');
-    expect(() => rowOf(spec, 'a')).toThrow('spec/iadd.md: the row "a" matched 2 rows, and exactly one must match');
-    expect(() => rowOf(spec, 'b')).toThrow('spec/iadd.md: the row "b" matched 0 rows, and exactly one must match');
+    const spec = parseSpec(table('| a | x |\n| a | y |'), 'spec/aicd.md');
+    expect(() => rowOf(spec, 'a')).toThrow('spec/aicd.md: the row "a" matched 2 rows, and exactly one must match');
+    expect(() => rowOf(spec, 'b')).toThrow('spec/aicd.md: the row "b" matched 0 rows, and exactly one must match');
     // A header is not a row.
-    expect(() => rowOf(spec, 'Name')).toThrow('spec/iadd.md: the row "Name" matched 0 rows, and exactly one must match');
+    expect(() => rowOf(spec, 'Name')).toThrow('spec/aicd.md: the row "Name" matched 0 rows, and exactly one must match');
   });
 });
 

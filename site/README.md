@@ -1,6 +1,6 @@
-# The IADD site
+# The AICD site
 
-The site served at `iadd.akmaios.com`. It is an Astro project with static output: one landing page in English at `/` and in Korean at `/ko/`. The landing writes its own copy, in `src/i18n/ui.ts`, and shows no sentence of the specification. The build reads `spec/iadd.md` and `spec/iadd.ko.md` for two things alone: the method's name, from each file's title, which the hero's heading, the logo, the page's title and every line of copy that names the method take; and the heading of each section of the specification the landing links, so that each link lands on the anchor GitHub draws for it. The only text of the specification in the site's source is what `src/content/page.ts` names to find those headings: each heading's text, and the first cell of the names row, under whose heading the landing links the definitions of the states.
+The site served at `iadd.akmaios.com`. It is an Astro project with static output: one landing page in English at `/` and in Korean at `/ko/`. The landing writes its own copy, in `src/i18n/ui.ts`, and shows no sentence of the specification. The build reads `spec/aicd.md` and `spec/aicd.ko.md` for two things alone: the method's name, from each file's title, which the hero's heading, the logo, the page's title and every line of copy that names the method take; and the heading of each section of the specification the landing links, so that each link lands on the anchor GitHub draws for it. The only text of the specification in the site's source is what `src/content/page.ts` names to find those headings: each heading's text, and the first cell of the names row, under whose heading the landing links the definitions of the states.
 
 Whoever changes the landing's copy reads [`copy.md`](copy.md) first. It states the one thing the landing says, its sections in order, what stays in the specification, and the patterns the copy does not use.
 
@@ -32,7 +32,7 @@ The Pages project's build settings:
 | Build command | `pnpm run build` |
 | Build output directory | `dist` |
 
-No environment variable is required. The build reads `../spec/`, so it needs the whole repository, not this directory alone: Pages runs the build command inside the root directory, and `../spec/` is there only where Pages has checked out the whole repository. Where a Pages build fails with `UNRESOLVED_IMPORT` naming `spec/iadd.md`, the parent directory was not there: set the root directory to the repository's top level, the build command to `pnpm --dir site install --frozen-lockfile && pnpm --dir site run build`, and the build output directory to `site/dist`.
+No environment variable is required. The build reads `../spec/`, so it needs the whole repository, not this directory alone: Pages runs the build command inside the root directory, and `../spec/` is there only where Pages has checked out the whole repository. Where a Pages build fails with `UNRESOLVED_IMPORT` naming `spec/aicd.md`, the parent directory was not there: set the root directory to the repository's top level, the build command to `pnpm --dir site install --frozen-lockfile && pnpm --dir site run build`, and the build output directory to `site/dist`.
 
 Pages starts the build with its own default pnpm and Node. pnpm switches itself to the version `packageManager` names in `package.json`, and then runs the build under the Node version `devEngines.runtime` names. Where a Pages build log shows another pnpm or another Node running the build, set the project's environment variables: `PNPM_VERSION` to the version in `packageManager`, and `NODE_VERSION` to the version in `devEngines.runtime`.
 
@@ -55,9 +55,9 @@ The build reads only the title and the headings the landing links, so an edited 
 
 The build fails, naming what it missed, until `src/content/page.ts` is changed to match:
 
-- A heading the landing links is renamed, or two headings read the same text. The error names the file and the heading, as `spec/iadd.md: the heading "<text>" matched 0 headings, and exactly one must match`.
-- The first cell of the names row changes, or a second row reads the same, so the row `page.ts` names matches no row or two. The error names the file and the row, as `spec/iadd.md: the row "<text>" matched 0 rows, and exactly one must match`.
-- The specification's title is not one depth-1 heading with a colon, or the initials of the words after the colon, each word cut at a space or a hyphen, no longer spell the text before it. The hero's heading, the logo, the page's title and each line of copy that names the method take its acronym and name from the title, so the error names the file and, for the initials, both spellings.
+- A heading the landing links is renamed, or two headings read the same text. The error names the file and the heading, as `spec/aicd.md: the heading "<text>" matched 0 headings, and exactly one must match`.
+- The first cell of the names row changes, or a second row reads the same, so the row `page.ts` names matches no row or two. The error names the file and the row, as `spec/aicd.md: the row "<text>" matched 0 rows, and exactly one must match`.
+- The specification's title is not one depth-1 heading with a colon, or the letters of the words after the colon no longer spell the text before it. Each word is cut at a space or a hyphen and gives its first letter, except a word of two or more letters that are all capitals, which gives every letter, so `AI-Certified Development` reads `AICD`. The hero's heading, the logo, the page's title and each line of copy that names the method take its acronym and name from the title, so the error names the file and, for the letters, both spellings.
 
 A change of meaning fails no build, because the landing's copy restates the specification and does not follow it. Whoever changes what a line of `src/i18n/ui.ts` restates, such as who merges, rereads the landing against the changed specification as `copy.md` *How a change to the specification reaches the landing* states.
 
