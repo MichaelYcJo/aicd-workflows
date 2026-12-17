@@ -1,0 +1,30 @@
+.github/workflows/hygiene.yml:      # record it claimed, and a commit with no `IADD-Routing` trailer, a
+.github/workflows/hygiene.yml:# Pull-request checks for the IADD process, run against what the pull
+.github/workflows/hygiene.yml:# the commits a local-mode session writes, which carry no `IADD-Routing`
+LICENSE:Copyright (c) 2026 IADD contributors
+README.ko.md:**사이트:** [iadd-workflows.pages.dev](https://iadd-workflows.pages.dev/ko/)에서 방법을 한 페이지로 볼 수 있습니다. [영어](https://iadd-workflows.pages.dev)로도 있습니다.
+README.ko.md:- `site/`: `iadd.akmaios.com` 사이트. 그 도메인이 열리기 전까지는 `iadd-workflows.pages.dev`에서 볼 수 있다. `spec/`에서 읽어 만든다 ([빌드와 배포](site/README.md))
+README.md:**The site:** [iadd-workflows.pages.dev](https://iadd-workflows.pages.dev) shows the method on one page, in English and [Korean](https://iadd-workflows.pages.dev/ko/).
+README.md:- `site/`: the site at `iadd.akmaios.com`, served at `iadd-workflows.pages.dev` until that domain is live, built from `spec/` ([how it is built and deployed](site/README.md))
+agentory/README.md:# What IADD keeps in agentory/
+agentory/README.md:line as it stands, is what opts the repository into the IADD
+agentory/README.md:the IADD process off in every clone.
+site/README.md:The site served at `iadd.akmaios.com`. It is an Astro project with static output: one landing page in English at `/` and in Korean at `/ko/`. The landing writes its own copy, in `src/i18n/ui.ts`, and shows no sentence of the specification. The build reads `spec/iadd.md` and `spec/iadd.ko.md` for two things alone: the method's name, from each file's title, which the hero's heading, the logo, the page's title and every line of copy that names the method take; and the heading of each section of the specification the landing links, so that each link lands on the anchor GitHub draws for it. The only text of the specification in the site's source is what `src/content/page.ts` names to find those headings: each heading's text, and the first cell of the names row, under whose heading the landing links the definitions of the states.
+site/astro.config.mjs:  site: 'https://iadd.akmaios.com',
+site/copy.md:9. **A text that opens by defining the method.** The hero's text opened "IADD (Independent AI-Driven Development) is a way of running AI coding agents.", and "IADD(Independent AI-Driven Development)는 AI 코딩 에이전트를 운영하는 방법입니다." Open from the reader's situation, and let the method come in where it changes that situation.
+site/e2e/site.spec.ts:    await expect(button).toHaveAttribute('href', `https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/${p.spec}`);
+site/e2e/site.spec.ts:const site = 'https://iadd.akmaios.com';
+site/src/components/Footer.astro:const repository = 'https://github.com/MichaelYcJo/iadd-workflows';
+site/src/components/Header.astro:      <a class="gh" href="https://github.com/MichaelYcJo/iadd-workflows">{t.github}</a>
+site/src/i18n/ui.ts:    domain: 'iadd.akmaios.com',
+site/src/layouts/Base.astro:const site = Astro.site ?? new URL('https://iadd.akmaios.com');
+site/src/lib/spec.ts:const repository = 'https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/';
+site/test/spec.test.ts:const base = 'https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/';
+spec/aicd.ko.md:- MichaelYcJo/AgenticSeal `docs/method/iadd.md`(`v0.41.0`)와 MichaelYcJo/owlery `docs/iadd.md`(`e472b841`). 이 문서가 합친 두 정의.
+spec/aicd.ko.md:2026-11-28에 웹, GitHub, npm, PyPI, arXiv에서 IADD를 검색했는데, 이 이름을 쓰는 방법이나 AI 도구는 없었습니다. 소문자 `iadd`는 Python의 in-place add이고, git과 hledger용 작은 플러그인 두 개의 이름이기도 합니다.
+spec/aicd.ko.md:| [Owlery](https://github.com/MichaelYcJo/owlery) | 데스크톱 앱의 데몬, 그리고 앱 창의 칸 | `docs/iadd.md` |
+spec/aicd.ko.md:| [`agentic`](https://github.com/MichaelYcJo/AgenticSeal) | Claude Code 플러그인 | `docs/method/iadd.md`, 그리고 `docs/forms/`가 밝히는 기록 형식 |
+spec/aicd.md:- MichaelYcJo/AgenticSeal `docs/method/iadd.md` at `v0.41.0`, and MichaelYcJo/owlery `docs/iadd.md` at `e472b841`: the two definitions this document merges.
+spec/aicd.md:On 2026-11-28, a search for IADD on the web, GitHub, npm, PyPI and arXiv found no method or AI tool that used the name. Lowercase `iadd` is Python's in-place add, and the name of two small plugins for git and hledger.
+spec/aicd.md:| [Owlery](https://github.com/MichaelYcJo/owlery) | a desktop app's daemon, and the panes of its window | `docs/iadd.md` |
+spec/aicd.md:| [`agentic`](https://github.com/MichaelYcJo/AgenticSeal) | a Claude Code plugin | `docs/method/iadd.md`, and the record forms stated in its `docs/forms/` |
