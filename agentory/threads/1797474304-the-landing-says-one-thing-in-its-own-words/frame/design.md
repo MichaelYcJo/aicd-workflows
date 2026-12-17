@@ -82,6 +82,9 @@ Out:
 
 ## Rule changes
 
+- nothing
+  why: the repository keeps no policy root, so no rule document changes (Grounding)
+
 ## Removes
 
 | Removes | Coordinate | Where it lands, or why it can go |
