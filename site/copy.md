@@ -91,7 +91,7 @@ Each pattern reads as machine-written. The examples of patterns 1 to 7 are quote
 
 ## The English edition's register
 
-The English page writes plain declaratives, as method pages do. It addresses the reader as "you" only where a sentence is about what the reader does, and names the reader "the person" where it states what the method gives the person to do. It uses no contraction in its text. `test/spec.test.ts` *the English copy* holds that no line holds a contraction.
+The English page writes plain declaratives, as method pages do. It addresses the reader as "you" only where a sentence is about what the reader does, and names the reader "the person" where it states what the method gives the person to do. It uses no contraction in its text. `test/spec.test.ts` *the English copy* refuses the contractions of not, are, have, will, would and am, and a pronoun's 's (it, that, there, what, here, where, how, who, he, she, let), and lets a possessive pass; a contraction outside that list is the reader's to catch.
 
 ## The Korean edition is written, not translated
 

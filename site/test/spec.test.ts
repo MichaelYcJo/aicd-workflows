@@ -317,11 +317,12 @@ describe('the timeline', () => {
 
 describe('the English copy', () => {
   // The English page writes plain declaratives with no contraction, as method
-  // pages do (`copy.md`).
+  // pages do (`copy.md`). The case refuses the contractions of not, are, have, will, would and am, and a pronoun's 's (it, that, there, what, here, where, how, who, he, she, let);
+  // a possessive such as "the person’s" passes.
   it('uses no contraction', () => {
     const strings = stringsOf(ui.en);
     expect(strings.length).toBeGreaterThan(100);
-    expect(strings.filter((s) => /\w[’'](t|re|ve|ll|d|m)\b|\b(it|that|there|what|here|who|let)[’']s\b/i.test(s))).toEqual([]);
+    expect(strings.filter((s) => /\w[’'](t|re|ve|ll|d|m)\b|\b(it|that|there|what|here|where|how|who|he|she|let)[’']s\b/i.test(s))).toEqual([]);
   });
 });
 
@@ -348,7 +349,7 @@ describe('the Korean copy', () => {
   it('writes in 합니다체, with no 해요체 ending, the hero’s mock included', () => {
     const strings = stringsOf(ui.ko);
     expect(stringsOf(ui.ko.hero.card).every((s) => strings.includes(s))).toBe(true);
-    expect(strings.filter((s) => /(?<!나)요(?=[.?!\s”')]|$)/.test(s))).toEqual([]);
+    expect(strings.filter((s) => /(?<!나)요(?=[.,?!\s”')]|$)/.test(s))).toEqual([]);
     expect(strings.filter((s) => /니다(?=[.\s”]|$)/.test(s)).length).toBeGreaterThan(20);
   });
 });
