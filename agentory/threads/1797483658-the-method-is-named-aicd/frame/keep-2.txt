@@ -9,13 +9,14 @@ README.md:- `site/`: the site at `iadd.akmaios.com`, served at `iadd-workflows.p
 agentory/README.md:# What IADD keeps in agentory/
 agentory/README.md:line as it stands, is what opts the repository into the IADD
 agentory/README.md:the IADD process off in every clone.
-site/README.md:The site served at `iadd.akmaios.com`. It is an Astro project with static output: one landing page in English at `/` and in Korean at `/ko/`. The landing writes its own copy, in `src/i18n/ui.ts`, and shows no sentence of the specification. The build reads `spec/iadd.md` and `spec/iadd.ko.md` for two things alone: the method's name, from each file's title, which the hero's heading, the logo, the page's title and every line of copy that names the method take; and the heading of each section of the specification the landing links, so that each link lands on the anchor GitHub draws for it. The only text of the specification in the site's source is what `src/content/page.ts` names to find those headings: each heading's text, and the first cell of the names row, under whose heading the landing links the definitions of the states.
+site/README.md:The site served at `iadd.akmaios.com`. It is an Astro project with static output: one landing page in English at `/` and in Korean at `/ko/`. The landing writes its own copy, in `src/i18n/ui.ts`, and shows no sentence of the specification. The build reads `spec/aicd.md` and `spec/aicd.ko.md` for two things alone: the method's name, from each file's title, which the hero's heading, the logo, the page's title and every line of copy that names the method take; and the heading of each section of the specification the landing links, so that each link lands on the anchor GitHub draws for it. The only text of the specification in the site's source is what `src/content/page.ts` names to find those headings: each heading's text, and the first cell of the names row, under whose heading the landing links the definitions of the states.
 site/astro.config.mjs:  site: 'https://iadd.akmaios.com',
 site/copy.md:9. **A text that opens by defining the method.** The hero's text opened "IADD (Independent AI-Driven Development) is a way of running AI coding agents.", and "IADD(Independent AI-Driven Development)는 AI 코딩 에이전트를 운영하는 방법입니다." Open from the reader's situation, and let the method come in where it changes that situation.
 site/e2e/site.spec.ts:    await expect(button).toHaveAttribute('href', `https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/${p.spec}`);
 site/e2e/site.spec.ts:const site = 'https://iadd.akmaios.com';
 site/src/components/Footer.astro:const repository = 'https://github.com/MichaelYcJo/iadd-workflows';
 site/src/components/Header.astro:      <a class="gh" href="https://github.com/MichaelYcJo/iadd-workflows">{t.github}</a>
+site/src/i18n/ui.ts:    domain: 'iadd.akmaios.com',
 site/src/i18n/ui.ts:    domain: 'iadd.akmaios.com',
 site/src/layouts/Base.astro:const site = Astro.site ?? new URL('https://iadd.akmaios.com');
 site/src/lib/spec.ts:const repository = 'https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/';

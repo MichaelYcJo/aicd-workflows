@@ -1,16 +1,16 @@
-# IADD: Independent AI-Driven Development
+# AICD: AI-Certified Development
 
-*English · [한국어](./iadd.ko.md)*
+*English · [한국어](./aicd.ko.md)*
 
-This document is the source definition of IADD. It defines the method itself, the parent of every product that runs it, and not what any one product needs. Two products run IADD today: the Claude Code plugin `agentic` (MichaelYcJo/AgenticSeal) and the Owlery app (MichaelYcJo/owlery). Each product is built on IADD and takes from it what serves that product. Each defines its own workflow and records in its own documents ([Products](#8-products)). The owner set this content on 2026-11-28, based on a comparison of the two products' own definitions (MichaelYcJo/owlery#353).
+This document is the source definition of AICD. It defines the method itself, the parent of every product that runs it, and not what any one product needs. Two products run AICD today: the Claude Code plugin `agentic` (MichaelYcJo/AgenticSeal) and the Owlery app (MichaelYcJo/owlery). Each product is built on AICD and takes from it what serves that product. Each defines its own workflow and records in its own documents ([Products](#8-products)). The owner set this content on 2026-11-28, based on a comparison of the two products' own definitions (MichaelYcJo/owlery#353).
 
-## 1. What IADD is
+## 1. What AICD is
 
-**IADD — Independent AI-Driven Development.** *Zero Self-Approval: no AI approves its own work.*
+**AICD — AI-Certified Development.** *Zero Self-Approval: no AI approves its own work.*
 
 The AI sessions that frame, build, review and inspect a piece of work are independent of one another. None of them relies on another's judgment. When the work starts, the AI asks the person, in one batch, everything that only a person can answer. After that, no question holds up the work. The AI decides any question that comes up, records it and moves on, and the person reads and answers it whenever they choose. The person may watch the work at any point and step in to change it. What they say is recorded in the work's records and followed. Otherwise the AI carries the work through to the end. Every other judgment (the frame, each review round, the orchestrator's verification and the inspection) is made by an independent AI session on work it did not do. Each judgment is a record that the next party reads. The final verdict, the inspection, is decided by an AI that is independent of the builders. It is bound to one commit and shown to everyone as a pull request check. The person merges on it.
 
-*Independent* has the sense it has in "independent audit": a party separate from the one that did the work. It does not mean that the AI acts on its own. IADD is always written in capitals.
+*Independent* has the sense it has in "independent audit": a party separate from the one that did the work. It does not mean that the AI acts on its own. AICD is always written in capitals.
 
 An independent AI is a separate session that starts from the records. It is not one session taking each part in turn. It may run the same model, because the independence comes from a separate context, not a separate model. Where a workflow routes a step to a different model, the workflow gains independence of model as well as of context.
 
@@ -26,7 +26,7 @@ Every arrow passes through the thread's records ([Names](#7-names)). No part rec
 
 ## 2. Why
 
-**An AI that writes the code and then reports it done has approved its own work.** If a person has to re-check every step, they pay the cost that the AI was meant to save. IADD exists to make development efficient through a process carried out by agents. Two things make that work: judgment where judgment is needed, and the source documents that a judgment is made against. Neither is enough on its own. An agent that judges everything spends more than the work is worth and drifts from what the source documents decided. An agent that only runs scripts adds nothing that a script would not. IADD's verification buys time and stability. Where two designs both break no rule below, this value decides between them. A wrong default costs rework. A question that waits costs the person, and the person costs the most. So IADD would rather undo a decision than wait.
+**An AI that writes the code and then reports it done has approved its own work.** If a person has to re-check every step, they pay the cost that the AI was meant to save. AICD exists to make development efficient through a process carried out by agents. Two things make that work: judgment where judgment is needed, and the source documents that a judgment is made against. Neither is enough on its own. An agent that judges everything spends more than the work is worth and drifts from what the source documents decided. An agent that only runs scripts adds nothing that a script would not. AICD's verification buys time and stability. Where two designs both break no rule below, this value decides between them. A wrong default costs rework. A question that waits costs the person, and the person costs the most. So AICD would rather undo a decision than wait.
 
 ### Why independent AI sessions, not one
 
@@ -34,22 +34,22 @@ Every arrow passes through the thread's records ([Names](#7-names)). No part rec
 2. **A long context blurs and gets expensive.** A session that carries the whole work accumulates context at every step. Earlier decisions get buried in it, and every step pays for the whole history. An independent session opens only the records its step needs ([principle 10](#4-the-principles)).
 3. **A judgment lasts only through the records.** Since only records pass between the parties, each judgment stands in the thread with its grounds. Anyone can later repeat it the same way.
 
-### What IADD asks of the person
+### What AICD asks of the person
 
-**IADD gives the AI the work it does better, so the person's work changes instead of shrinking.** To hand work over well, the developer has to keep learning. What the person provides sets the quality of every judgment the AI makes: the issue, the answers at the outset, and the source documents that every judgment stands on, including the policy and the rules. The developer's skill at writing better guidance, and at reading the records and the inspection well enough to decide a merge, grows as they learn.
+**AICD gives the AI the work it does better, so the person's work changes instead of shrinking.** To hand work over well, the developer has to keep learning. What the person provides sets the quality of every judgment the AI makes: the issue, the answers at the outset, and the source documents that every judgment stands on, including the policy and the rules. The developer's skill at writing better guidance, and at reading the records and the inspection well enough to decide a merge, grows as they learn.
 
-## 3. How IADD differs
+## 3. How AICD differs
 
-IADD was compared on 2026-11-28 with three definitions of Agent Driven Development (agentdriven.dev, Remo Jansen's Agent Driven Development, pilotspace's ADD) and with AWS's AI-Driven Development Life Cycle (AI-DLC: its method definition by Raja SP, and `awslabs/aidlc-workflows`).
+AICD was compared on 2026-11-28 with three definitions of Agent Driven Development (agentdriven.dev, Remo Jansen's Agent Driven Development, pilotspace's ADD) and with AWS's AI-Driven Development Life Cycle (AI-DLC: its method definition by Raja SP, and `awslabs/aidlc-workflows`).
 
-| | ADD (the three definitions) | AI-DLC | IADD |
+| | ADD (the three definitions) | AI-DLC | AICD |
 |---|---|---|---|
 | When the person judges | on the result | at each stage's approval gate; an autonomous Construction run removes these gates for its Units | once at the outset; may step in at any point, and no question waits on them; merges on the inspection, or delegates the merge into a branch that gathers work |
 | Who judges the AI's work | the person, or the agent that built it | a separate reviewer agent, whose findings support the person's approval | at every step, an AI that did not do that step's work |
 | The final verdict | the person's, or the builder's own | the person's | an AI's (one that built none of the work) |
 | What the verdict is bound to | not compared | artifact hashes and AI-DLC's own audit trail | one commit, shown as a pull request check |
 
-The three ADD definitions do not share a workflow. AI-DLC runs separate reviewer agents and binds review evidence to artifact hashes. But a person approves at its stage gates (except during an autonomous Construction run) and holds the final judgment. IADD gives the final judgment to an AI that did not build the work, and binds it to one commit that anyone can read on the pull request.
+The three ADD definitions do not share a workflow. AI-DLC runs separate reviewer agents and binds review evidence to artifact hashes. But a person approves at its stage gates (except during an autonomous Construction run) and holds the final judgment. AICD gives the final judgment to an AI that did not build the work, and binds it to one commit that anyone can read on the pull request.
 
 ## 4. The principles
 
@@ -57,7 +57,7 @@ The three ADD definitions do not share a workflow. AI-DLC runs separate reviewer
 2. **Whoever made it does not clear it.** No party approves its own work. Where the workflow has a framer, the party that draws the frame does not build to it. The party that inspects built none of the work.
 3. **Independent AI sessions judge at every step and talk through the thread's records.** Each party reaches its result on its own target. It reads the records the others hand it as claims, never as verdicts, and relies on no other party's context. That way, one party's mistake does not pass through the next party unread.
 4. **An inspection belongs to one commit.** Its verdict names the commit it read. It lapses as soon as a later commit touches a file other than the closing records. Anyone can see its state on the pull request.
-5. **A script answers what is exact, and judgment is spent where meaning is the question.** The suite, the lint and the merge check stay scripts, and a party waits on their exit code. Whether two things mean the same is the judgment that IADD delegates. Every claim is labelled `executed`, `read` or `unverified`, so a later reader repeats the action instead of trusting the prose.
+5. **A script answers what is exact, and judgment is spent where meaning is the question.** The suite, the lint and the merge check stay scripts, and a party waits on their exit code. Whether two things mean the same is the judgment that AICD delegates. Every claim is labelled `executed`, `read` or `unverified`, so a later reader repeats the action instead of trusting the prose.
 6. **A judgment stands on a source document, and is written down with both.** Whoever judges writes into the thread the decision, its grounds and the document the judgment was made against. The next party reads it there, and nothing else has to remember it.
 7. **A rule is guidance for a judgment, not a sequence to execute.** A party reads a rule to learn what to weigh, what each option costs and which signals show that a path is not converging. A rule written as "when X ends, do Y" can only be executed. A party that executes it relays one finding after another without asking whether the work is converging.
 8. **Some links no party skips on its own judgment, and a mechanism holds each.** One of them: no pull request without a cleared inspection. The list that applies to every workflow is [The invariants](#5-the-invariants-of-every-workflow), and a workflow may hold more.
@@ -67,7 +67,7 @@ The three ADD definitions do not share a workflow. AI-DLC runs separate reviewer
 
 ## 5. The invariants of every workflow
 
-A workflow is IADD only where these hold, whatever else it holds.
+A workflow is AICD only where these hold, whatever else it holds.
 
 1. **Whoever made it does not clear it.** The session that inspects built none of the work.
 2. **One commit.** An inspection names one commit. It is cleared at a branch's head only if every commit that follows it on the branch touches nothing but the closing records. It lapses as soon as a following commit touches any other path. The answer is read only from the records committed at the head.
@@ -113,7 +113,7 @@ The five agents are the framer, the crafter, the proofer, the tracer and the ins
 
 ### The rule the names follow
 
-**IADD is the method, and a product only expresses it.** No IADD name is chosen to match a product, and no product takes the method's name. Names fall into three layers: the method, the product and the place.
+**AICD is the method, and a product only expresses it.** No AICD name is chosen to match a product, and no product takes the method's name. Names fall into three layers: the method, the product and the place.
 
 **A name has one reading wherever a reader meets it.** A plain word is not taken if it already means something where the reader meets it: on the pull request page, inside the coding tool or in the method's own documents. A directory and an agent each say what they are to whoever meets them first, so neither is named after a metaphor.
 
@@ -121,7 +121,7 @@ The five agents are the framer, the crafter, the proofer, the tracer and the ins
 
 | Name | What it is |
 |---|---|
-| IADD | the method this document defines, with *Zero Self-Approval* as its tagline |
+| AICD | the method this document defines, with *Zero Self-Approval* as its tagline |
 | the thread | one work item: one issue, one branch and one pull request |
 | the thread's records | its design before the build, and what passed between the parties. A record is placed by what it is, never by which party wrote it. It stands until the settle that follows the thread's release. Each product names its records and where they stand |
 | framer, crafter, proofer, tracer, inspector | the five agents ([The parties](#6-the-parties)) |
@@ -154,16 +154,16 @@ On 2026-11-28, a search for IADD on the web, GitHub, npm, PyPI and arXiv found n
 
 ## 8. Products
 
-**A product is built on IADD.** It chooses its own harness, workflow and records. No product is defined by another, and this document defines none of them.
+**A product is built on AICD.** It chooses its own harness, workflow and records. No product is defined by another, and this document defines none of them.
 
 | Product | Harness | Its own definition |
 |---|---|---|
 | [`agentic`](https://github.com/MichaelYcJo/AgenticSeal) | a Claude Code plugin | `docs/method/iadd.md`, and the record forms stated in its `docs/forms/` |
 | [Owlery](https://github.com/MichaelYcJo/owlery) | a desktop app's daemon, and the panes of its window | `docs/iadd.md` |
 
-**A product takes from this document what serves it.** This document is a source to consult, not a checklist that a product is checked against. A workflow is IADD where it holds [the invariants](#5-the-invariants-of-every-workflow). Beyond them, each product judges for itself which principles it takes and how, and it states its own workflow and records in its own documents. A change to this document does not ask any product to change. A product weighs the change as it would weigh any other source.
+**A product takes from this document what serves it.** This document is a source to consult, not a checklist that a product is checked against. A workflow is AICD where it holds [the invariants](#5-the-invariants-of-every-workflow). Beyond them, each product judges for itself which principles it takes and how, and it states its own workflow and records in its own documents. A change to this document does not ask any product to change. A product weighs the change as it would weigh any other source.
 
-Where a sample more basic than a product is needed, it is made in this repository as one more product built on IADD.
+Where a sample more basic than a product is needed, it is made in this repository as one more product built on AICD.
 
 ## References
 

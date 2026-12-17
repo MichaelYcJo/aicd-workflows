@@ -130,7 +130,7 @@ export interface VersusPanel {
   foot: string;
 }
 
-// The problem: its heading, its text, the label of its link to *How IADD
+// The problem: its heading, its text, the label of its link to *How AICD
 // differs*, and its two panels, which set one agent that reviews its own
 // work beside a second agent that reviews it. The panels are illustrative.
 export interface Problem {

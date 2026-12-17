@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
-import enSource from '../../spec/iadd.md?raw';
-import koSource from '../../spec/iadd.ko.md?raw';
+import enSource from '../../spec/aicd.md?raw';
+import koSource from '../../spec/aicd.ko.md?raw';
 import { copies, minWords, namesOf, sentences, textFiles } from './copied';
 
 const site = fileURLToPath(new URL('..', import.meta.url));
@@ -47,7 +47,7 @@ describe('the site copies no sentence of the specification', () => {
   });
 
   describe('passes a name of the method and fails a sentence beside it', () => {
-    const scratch = mkdtempSync(join(tmpdir(), 'iadd-site-names-'));
+    const scratch = mkdtempSync(join(tmpdir(), 'aicd-site-names-'));
     afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
     for (const [lang, source] of [
@@ -74,7 +74,7 @@ describe('the site copies no sentence of the specification', () => {
   });
 
   describe('fails on a sentence planted at run time', () => {
-    const scratch = mkdtempSync(join(tmpdir(), 'iadd-site-copied-'));
+    const scratch = mkdtempSync(join(tmpdir(), 'aicd-site-copied-'));
     afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
     for (const [lang, source] of [

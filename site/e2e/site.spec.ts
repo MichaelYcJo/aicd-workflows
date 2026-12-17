@@ -8,8 +8,8 @@ import { copies, minWords, sentences } from '../test/copied';
 const site = 'https://iadd.akmaios.com';
 
 const pages = [
-  { path: '/', lang: 'en', other: '/ko/', otherLang: 'ko', spec: 'iadd.md' },
-  { path: '/ko/', lang: 'ko', other: '/', otherLang: 'en', spec: 'iadd.ko.md' },
+  { path: '/', lang: 'en', other: '/ko/', otherLang: 'ko', spec: 'aicd.md' },
+  { path: '/ko/', lang: 'ko', other: '/', otherLang: 'en', spec: 'aicd.ko.md' },
 ];
 
 const sourceOf = (file: string) => readFileSync(new URL(`../../spec/${file}`, import.meta.url), 'utf8');
@@ -30,7 +30,7 @@ const acronymOf = (file: string) => titleOf(file).acronym;
 // dot that stands between the two names of the specification's line of
 // language links, and the footer's last line draws the same two names
 // around the same dot as the links to the two pages.
-const specSentences = [...sentences(sourceOf('iadd.md')), ...sentences(sourceOf('iadd.ko.md'))].filter(
+const specSentences = [...sentences(sourceOf('aicd.md')), ...sentences(sourceOf('aicd.ko.md'))].filter(
   (s) => s.split(' ').filter((word) => /[\p{L}\p{N}]/u.test(word)).length >= minWords,
 );
 
