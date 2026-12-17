@@ -63,3 +63,24 @@ The owner asked that Your part keep what the page before #20 said and the specif
 - EN text: Handing work over doesn't leave you with nothing to do. You still write the issue and the project's rules at the start, and read the result and merge at the end. The agents' work is only as good as what you give them, so it pays to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to decide a merge. Releases always wait for you.
 - KO heading: 잘 맡기는 것도 실력이에요.
 - KO text: 일을 맡긴다고 사람이 할 일이 없어지지는 않아요. 처음에 이슈와 프로젝트 규칙을 쓰고, 끝에 결과를 보고 머지하는 건 여전히 사람이에요. 에이전트가 내놓는 결과는 사람이 건넨 것만큼 좋아져요. 그래서 이슈를 더 분명하게 쓰는 법, 에이전트가 따를 수 있게 규칙을 다듬는 법, 실행이 남긴 기록을 읽고 머지를 판단하는 눈을 계속 익혀야 해요. 릴리스는 늘 사람이 내보내요.
+
+## The hero's pull request mock, rewritten in this pull request
+
+The owner found the mock's lines awkward too ("요청 하나, 평범한 말로") and asked for everything to be fixed in this pull request ("그냥 다 고쳐"), so issue #21 is folded into it. The orchestrator settles #21's question by narrowing the rule: the hero's mock pictures the whole run the hero's text names, as a reader sees it on a pull request, and the sections below say each step in words. The mock's lines are rewritten in the page's voice, with the page's word for the result, a check that passes, in place of certify:
+
+| Line | EN | KO |
+|---|---|---|
+| sub | Closes #42 · 2 review rounds | Closes #42 · 리뷰 2번 |
+| outsetHead | At the start | 시작할 때 |
+| you | you | 나 |
+| outset | Wrote issue #42 | 이슈 #42 작성 |
+| outsetAfter | answered 2 questions up front | 시작 전에 질문 2개에 답함 |
+| sessionsHead | Four agents, each starting fresh | 에이전트 4개, 각자 새로 시작 |
+| plan | Planned the change · wrote no code | 변경 설계 · 코드는 안 씀 |
+| build | Wrote the code · reviewed none of it | 코드 작성 · 리뷰는 안 함 |
+| review | Reviewed the diff twice · changed no code | diff 리뷰 2번 · 코드는 안 고침 |
+| check | Checked the last commit · took no part in the work | 마지막 커밋 확인 · 작업엔 안 낌 |
+| roles | plan, build, review, check | 설계, 구현, 리뷰, 확인 |
+| checks | tests & build: passed at the commit; independent check: passed at the commit | 테스트·빌드: 커밋에서 통과; 독립 확인: 커밋에서 통과 |
+| merge line | Ready for you to merge. | 머지만 남았어요. |
+| alt | A pull request at the end of a run. Four agents, each starting fresh, planned, built, reviewed and checked issue #42, and the last check passed at commit <hash>. | 작업이 끝난 PR이에요. 에이전트 4개가 각자 새로 시작해서 이슈 #42를 설계, 구현, 리뷰, 확인했고, 마지막 확인은 커밋 <hash>에서 통과했어요. |
