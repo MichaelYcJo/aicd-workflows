@@ -398,8 +398,8 @@ export const ui: Record<Lang, Strings> = {
     yourPart: {
       nav: 'Your part',
       eyebrow: 'Your part',
-      heading: 'You still merge.',
-      text: 'You write the issue and the project’s rules at the start, and read the result and merge at the end. Releases always wait for you.',
+      heading: 'Handing work over well is a skill too.',
+      text: 'Handing work over doesn’t leave you with nothing to do. You still write the issue and the project’s rules at the start, and read the result and merge at the end. The agents’ work is only as good as what you give them, so it pays to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to decide a merge. Releases always wait for you.',
       specLink: 'What the specification asks of you',
     },
     products: {
@@ -613,8 +613,8 @@ export const ui: Record<Lang, Strings> = {
     yourPart: {
       nav: '사람의 몫',
       eyebrow: '사람의 몫',
-      heading: '머지는 사람이 해요.',
-      text: '처음에 이슈와 프로젝트 규칙을 쓰고, 끝에 결과를 보고 머지해요. 릴리스는 늘 사람이 내보내요.',
+      heading: '잘 맡기는 것도 실력이에요.',
+      text: '일을 맡긴다고 사람이 할 일이 없어지지는 않아요. 처음에 이슈와 프로젝트 규칙을 쓰고, 끝에 결과를 보고 머지하는 건 여전히 사람이에요. 에이전트가 내놓는 결과는 사람이 건넨 것만큼 좋아져요. 그래서 이슈를 더 분명하게 쓰는 법, 에이전트가 따를 수 있게 규칙을 다듬는 법, 실행이 남긴 기록을 읽고 머지를 판단하는 눈을 계속 익혀야 해요. 릴리스는 늘 사람이 내보내요.',
       specLink: '명세에서 사람의 몫 보기',
     },
     products: {

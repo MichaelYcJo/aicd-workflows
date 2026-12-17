@@ -31,7 +31,7 @@ The landing holds these sections in this order, and each says one thing. The nav
 | 2 | The problem | An agent asked to review its own code reads it with the assumptions it wrote it with, so it misses in review the bug it missed while writing. | The side-by-side of one session against separate sessions | §2 and §3 | §3, *How IADD differs* |
 | 3 | How it works | Three steps: the person writes the issue, and is asked up front, at once, what only the person can decide; different agents plan, build and review, each from the notes before it; an agent that took no part checks the last commit. | None | §1 *The parts, in order*, §4 and §5 | §4, *The principles*, and §5, *The invariants of every workflow* |
 | 4 | What a cleared inspection means at one commit | The check's result names the commit it read, and anything pushed after it turns the check red again, so a green check is about the code the reader is about to merge. A note says what the result does not promise. | The commit timeline | §5, its invariant on one commit and its sub-section on what a cleared inspection promises, and the names table of §7 | *What a cleared inspection promises*, from the note; and the heading the names row stands under, for the definitions of the states the timeline shows |
-| 5 | Your part | The person still merges: the issue and the project's rules at the start, the result read and merged at the end. | None | §2 *What IADD asks of the person*, principle 1 and invariant 7 | *What IADD asks of the person* |
+| 5 | Your part | Handing work over does not leave the person with nothing to do: the issue and the project's rules at the start, the result read and merged at the end. What the agents make is only as good as what the person gives them, so the person keeps learning to hand work over: clearer issues, rules the agents can follow, and reading a run's records well enough to decide a merge. | None | §2 *What IADD asks of the person*, principle 1 and invariant 7 | *What IADD asks of the person* |
 | 6 | The products | Which products run the method, each in one line of what it is and what it does for the reader, and that each product decides its own details. | None | §8 | None |
 | 7 | A short FAQ | The few questions a first visit asks, each answered in two or three sentences. | None | The sections each answer restates | None |
 | 8 | The footer | The repository, the specification in each language, and each product's repository. | None | None | The whole specification file of each language |
@@ -62,6 +62,7 @@ A fact the landing states stands in the text of one section, the section this ta
 | The result names one commit, and anything pushed after it turns the check red again | What a cleared inspection means at one commit |
 | What a cleared inspection does not promise | What a cleared inspection means at one commit, in its note |
 | The person merges, and a release always waits for the person | Your part |
+| The person keeps learning to hand work over well, because the agents' work is only as good as what the person gives them | Your part |
 | Which products run the method, and what each does | The products |
 | Whether the agents need different models | The FAQ |
 

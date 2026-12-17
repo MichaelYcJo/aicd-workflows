@@ -315,7 +315,7 @@ describe('the Korean copy', () => {
     const { card, ...hero } = ui.ko.hero;
     const strings = stringsOf({ ...ui.ko, hero });
     expect(stringsOf(card).length).toBeGreaterThan(0);
-    expect(strings.filter((s) => /니다(?=[.\s”]|$)/.test(s))).toEqual([]);
+    expect(strings.filter((s) => /니(다|까)(?=[.?\s”]|$)/.test(s))).toEqual([]);
     expect(strings.filter((s) => /요(?=[.?\s]|$)/.test(s)).length).toBeGreaterThan(20);
   });
 });

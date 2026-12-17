@@ -1,9 +1,9 @@
 // What ties the landing to the specification, and nothing else of it: the
-// method's name, which every line of copy that names the method takes from
-// the specification's title (`spans`), and the heading of each section the
-// landing links (`linkTo`). The headings, and the first cell of the row
-// whose heading the landing links for the states, stand here and nowhere
-// else in the site's source. A renamed heading fails the build, naming it,
+// method's name, which the hero's heading, the logo and every line of copy
+// that names the method take from the specification's title (`namePart`,
+// `spans`), and the heading of each section the landing links (`linkTo`).
+// The headings, and the first cell of the row whose heading the landing
+// links for the states, stand here and nowhere else in the site's source. A renamed heading fails the build, naming it,
 // until the text here is changed to match. So does a names row whose first
 // cell changed, and a title whose acronym and name disagree.
 import { ui, type Phrase } from '../i18n/ui';
@@ -40,7 +40,8 @@ export const rows = {
 export type Link = keyof typeof headings | keyof typeof rows;
 
 // The method's name as the specification's title writes it: its acronym,
-// which the logo shows, and its name, the same words in both languages.
+// which the logo and the hero's heading show, and its name, which the hero's
+// heading shows under the acronym, the same words in both languages.
 export function namePart(lang: Lang, spec: Spec = specOf(lang)): Title {
   return titleOf(spec);
 }
