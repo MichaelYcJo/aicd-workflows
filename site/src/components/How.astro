@@ -1,12 +1,10 @@
 ---
-// How it works: the own heading and sub-line, a link to the diagram the
-// stations stand for, the island that draws the run, and the block on
-// principle 1: its lead in the first tone, an own line in the second, and
-// two own paragraphs.
-import { howPart, principlesPart } from '../content/page';
+// How it works: the own heading, the three steps, each numbered with its
+// title and its text, and links to the principles and the invariants of the
+// specification.
+import { linkTo } from '../content/page';
 import { ui } from '../i18n/ui';
-import { inline, type Lang } from '../lib/spec';
-import HowItWorks from './HowItWorks.tsx';
+import type { Lang } from '../lib/spec';
 
 interface Props {
   lang: Lang;
@@ -14,41 +12,33 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].how;
-// Each station's copy and panel in `ui.ts` stand in the order of the
-// stations `page.ts` names; `test/spec.test.ts` checks that both hold one
-// for each station.
-const { section, stations } = howPart(lang);
-const principles = principlesPart(lang);
-const [principle] = principles.items;
+const number = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section class="section how-section" id="how" aria-labelledby="how-heading">
+<section class="section" id="how" aria-labelledby="how-heading">
   <div class="wrap">
     <div class="head rv">
       <div>
         <p class="eyebrow">{t.eyebrow}</p>
-        <h2 id="how-heading">{t.heading[0]}<span class="soft">{t.heading[1]}</span></h2>
+        <h2 id="how-heading">{t.heading}</h2>
       </div>
-      <div>
-        <p class="sub">{t.sub}</p>
-        <a class="more" href={section.href} hreflang={lang}>{t.specLink} <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <HowItWorks client:visible copy={t} kinds={stations.map((s) => s.kind)} />
-    <div class="undo rv">
-      <blockquote cite={principles.section.href}>
-        <Fragment set:html={inline(lang, principle.lead)} />{' '}<span class="soft">{t.undo.after}</span>
-      </blockquote>
-      <div>
-        {
-          t.undo.paragraphs.map((p) => (
-            <p>
-              <b>{p.lead}</b>
-              {p.text}
-            </p>
-          ))
-        }
+      <div class="links">
+        <a class="more" href={linkTo(lang, 'principles')} hreflang={lang}>{t.principlesLink} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="more" href={linkTo(lang, 'invariants')} hreflang={lang}>{t.invariantsLink} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
+    <ol class="steps rv">
+      {
+        t.steps.map((s, i) => (
+          <li>
+            <span class="n" aria-hidden="true">
+              {number(i + 1)}
+            </span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>

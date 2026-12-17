@@ -1,11 +1,17 @@
 ---
-// The mark beside the word IADD, drawn for the eye: the word is the link's
-// name, so the mark is hidden from assistive technology.
+// The mark beside the method's acronym, which the specification's title
+// gives, drawn for the eye: the acronym is the link's name, so the mark is
+// hidden from assistive technology.
+import { namePart } from '../content/page';
+import type { Lang } from '../lib/spec';
+
 interface Props {
+  lang: Lang;
   href: string;
 }
 
-const { href } = Astro.props;
+const { lang, href } = Astro.props;
+const { acronym } = namePart(lang);
 ---
 
 <a class="logo" href={href}>
@@ -14,5 +20,5 @@ const { href } = Astro.props;
     <circle class="mark-open" cx="8" cy="12" r="2.6"></circle>
     <circle class="mark-full" cx="16" cy="12" r="2.6"></circle>
     <path class="mark-rule" d="M12 5v14"></path>
-  </svg>IADD</a
+  </svg>{acronym}</a
 >

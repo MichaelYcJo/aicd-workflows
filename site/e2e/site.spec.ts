@@ -1,13 +1,41 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { products } from '../src/content/products';
 import { ui } from '../src/i18n/ui';
 import type { Lang } from '../src/lib/spec';
+import { copies, minWords, sentences } from '../test/copied';
 
 const site = 'https://iadd.akmaios.com';
 
 const pages = [
-  { path: '/', lang: 'en', other: '/ko/', otherLang: 'ko' },
-  { path: '/ko/', lang: 'ko', other: '/', otherLang: 'en' },
+  { path: '/', lang: 'en', other: '/ko/', otherLang: 'ko', spec: 'iadd.md' },
+  { path: '/ko/', lang: 'ko', other: '/', otherLang: 'en', spec: 'iadd.ko.md' },
 ];
+
+const sourceOf = (file: string) => readFileSync(new URL(`../../spec/${file}`, import.meta.url), 'utf8');
+
+// The method's acronym and name as the specification file's title writes
+// them: the text before and after the colon of its one depth-1 heading,
+// read from the tree.
+function titleOf(file: string): { acronym: string; name: string } {
+  const title = /^# ([^:\n]+):([^\n]+)$/m.exec(sourceOf(file));
+  expect(title, `the title of spec/${file}`).not.toBeNull();
+  return { acronym: title![1].trim(), name: title![2].trim() };
+}
+const acronymOf = (file: string) => titleOf(file).acronym;
+
+// Every sentence of both specification files, cut by the copied-sentence
+// guard's own rule, less a run that holds fewer than its three words once a
+// word with no letter or digit is left out. The guard counts as a word the
+// dot that stands between the two names of the specification's line of
+// language links, and the footer's last line draws the same two names
+// around the same dot as the links to the two pages.
+const specSentences = [...sentences(sourceOf('iadd.md')), ...sentences(sourceOf('iadd.ko.md'))].filter(
+  (s) => s.split(' ').filter((word) => /[\p{L}\p{N}]/u.test(word)).length >= minWords,
+);
+
+// A link to a section of the specification file of the page's language.
+const specLink = (file: string) => new RegExp(`/spec/${file.replaceAll('.', '\\.')}#.+$`);
 
 // Every element whose box ends past the viewport's right edge, leaving out
 // what stands inside a `pre`, which scrolls inside itself.
@@ -20,29 +48,6 @@ async function pastRightEdge(page: Page): Promise<string[]> {
       .filter((el) => el.getBoundingClientRect().right > edge + 0.5)
       .map((el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}.${el.className} ends at ${Math.round(el.getBoundingClientRect().right)}px`);
   });
-}
-
-// How it works: its tabs, the panel each controls, and its button.
-const tabs = (page: Page) => page.locator('#how [role="tab"]');
-const shownPanel = (page: Page) => page.locator('#how [role="tabpanel"]:not([hidden])');
-const playButton = (page: Page) => page.locator('#how .how-play');
-
-// Brings the window into view, which hydrates the island, and waits for it.
-async function showHow(page: Page) {
-  await page.locator('#how .window').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => !document.querySelector('#how astro-island[ssr]'));
-}
-
-// The step's duration, shortened so a case sees the run advance. The rule
-// overrides the token under reduced motion too, so a case there shows that
-// the island itself does not play.
-const step = 600;
-async function shortSteps(page: Page) {
-  await page.addStyleTag({ content: `:root { --duration-step: ${step}ms !important; }` });
-}
-
-async function selectedTab(page: Page): Promise<number> {
-  return tabs(page).evaluateAll((all) => all.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
 }
 
 // One commit: brings its graph into view, which hydrates the island, and
@@ -77,20 +82,10 @@ for (const p of pages) {
   });
 
   for (const width of [320, 390, 480]) {
-    test(`nothing on ${p.path} ends past the right edge at ${width}px, with each station and each state selected in turn`, async ({
-      page,
-    }) => {
+    test(`nothing on ${p.path} ends past the right edge at ${width}px, with each state selected in turn`, async ({ page }) => {
       await page.setViewportSize({ width, height: 720 });
       await page.goto(p.path);
       expect(await pastRightEdge(page)).toEqual([]);
-      await showHow(page);
-      const count = await tabs(page).count();
-      expect(count).toBeGreaterThan(1);
-      for (let k = 0; k < count; k++) {
-        await tabs(page).nth(k).click();
-        await expect(shownPanel(page)).toHaveAttribute('id', (await tabs(page).nth(k).getAttribute('aria-controls'))!);
-        expect(await pastRightEdge(page), `station ${k + 1}`).toEqual([]);
-      }
       await showCommit(page);
       const states = await stateButtons(page).count();
       expect(states).toBeGreaterThan(1);
@@ -101,169 +96,6 @@ for (const p of pages) {
       }
     });
   }
-
-  test(`at 320px each station on ${p.path} keeps its role and its title on one line`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 720 });
-    await page.goto(p.path);
-    const broken = await page.locator('#how [role="tab"] :is(.role, .title)').evaluateAll((all) =>
-      all
-        .map((el) => {
-          // A title drawn with a glyph is measured by its drawn text, not by
-          // the words given to assistive technology in its place.
-          const range = document.createRange();
-          range.selectNodeContents(el.querySelector('[aria-hidden="true"]') ?? el);
-          const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.bottom))).size;
-          return [el.textContent, lines] as const;
-        })
-        .filter(([, lines]) => lines !== 1),
-    );
-    expect(broken).toEqual([]);
-  });
-
-  // Where the rail is a list, the window drops its sidebar, and the run's
-  // lines take the window's whole width.
-  for (const width of [390, 1000]) {
-    test(`at ${width}px the window on ${p.path} gives its lines its whole width`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(p.path);
-      await expect(page.locator('#how .side')).toBeHidden();
-      const [win, main] = await Promise.all(
-        ['#how .window', '#how .window .main'].map((s) => page.locator(s).evaluate((el) => el.getBoundingClientRect().width)),
-      );
-      expect(main).toBeGreaterThan(win - 3);
-    });
-  }
-
-  test(`the stations on ${p.path} follow the tabs pattern by keyboard`, async ({ page }) => {
-    await page.goto(p.path);
-    await showHow(page);
-    const count = await tabs(page).count();
-    const expectSelected = async (k: number) => {
-      const tab = tabs(page).nth(k);
-      await expect(tab).toHaveAttribute('aria-selected', 'true');
-      await expect(tab).toBeFocused();
-      await expect(tab).toHaveAttribute('tabindex', '0');
-      await expect(page.locator('#how [role="tab"][tabindex="0"]')).toHaveCount(1);
-      await expect(page.locator('#how [role="tab"][aria-selected="true"]')).toHaveCount(1);
-      await expect(shownPanel(page)).toHaveAttribute('id', (await tab.getAttribute('aria-controls'))!);
-    };
-    // The tablist holds the tabs alone.
-    expect(await page.locator('#how [role="tablist"] > *').evaluateAll((all) => all.map((el) => el.getAttribute('role')))).toEqual(
-      Array(count).fill('tab'),
-    );
-    await tabs(page).first().focus();
-    for (const [key, k] of [
-      ['ArrowRight', 1],
-      ['ArrowDown', 2],
-      ['ArrowLeft', 1],
-      ['ArrowUp', 0],
-      ['ArrowLeft', count - 1],
-      ['ArrowRight', 0],
-      ['End', count - 1],
-      ['Home', 0],
-      ['End', count - 1],
-    ] as const) {
-      await page.keyboard.press(key);
-      await expectSelected(k);
-    }
-    await page.keyboard.press('Tab');
-    await expect(shownPanel(page)).toBeFocused();
-  });
-
-  test(`How it works on ${p.path} plays, pauses for the pointer and the focus, and the button pauses and resumes it`, async ({
-    page,
-  }) => {
-    // Tall enough that the rail and the window stand in view together.
-    await page.setViewportSize({ width: 1280, height: 1600 });
-    await page.goto(p.path);
-    await shortSteps(page);
-    await page.mouse.move(0, 0);
-    await showHow(page);
-    const count = await tabs(page).count();
-    await expect(playButton(page)).toHaveCount(1);
-    await expect(tabs(page).nth(1)).toHaveAttribute('aria-selected', 'true', { timeout: step * 5 });
-
-    // Out of view it rests, and in view it plays again.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    const away = await selectedTab(page);
-    await page.waitForTimeout(step * 3);
-    expect(await selectedTab(page)).toBe(away);
-    await page.locator('#how .window').scrollIntoViewIfNeeded();
-    await expect(tabs(page).nth((away + 1) % count)).toHaveAttribute('aria-selected', 'true', { timeout: step * 5 });
-
-    // The button pauses it, and resumes it.
-    const pauseLabel = await playButton(page).textContent();
-    await playButton(page).click();
-    await expect(playButton(page)).not.toHaveText(pauseLabel!);
-    const paused = await selectedTab(page);
-    await page.waitForTimeout(step * 3);
-    expect(await selectedTab(page)).toBe(paused);
-    await playButton(page).click();
-    await expect(playButton(page)).toHaveText(pauseLabel!);
-    await expect(tabs(page).nth((paused + 1) % count)).toHaveAttribute('aria-selected', 'true', { timeout: step * 5 });
-
-    // Focus inside the rail pauses it, and it plays again once the focus
-    // leaves. The focus does not scroll, so the window stays in view and
-    // only the focus can hold the station.
-    await page.mouse.move(0, 0);
-    await tabs(page).evaluateAll((all) =>
-      (all.find((t) => t.getAttribute('aria-selected') === 'true') as HTMLElement).focus({ preventScroll: true }),
-    );
-    await expect(page.locator('#how [role="tab"]:focus')).toHaveCount(1);
-    const focused = await selectedTab(page);
-    await page.waitForTimeout(step * 3);
-    expect(await selectedTab(page)).toBe(focused);
-    await playButton(page).focus();
-    await expect(tabs(page).nth((focused + 1) % count)).toHaveAttribute('aria-selected', 'true', { timeout: step * 5 });
-
-    // So does focus inside the window.
-    await shownPanel(page).evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
-    await expect(shownPanel(page)).toBeFocused();
-    const inWindow = await selectedTab(page);
-    await page.waitForTimeout(step * 3);
-    expect(await selectedTab(page)).toBe(inWindow);
-    await playButton(page).focus();
-    await expect(tabs(page).nth((inWindow + 1) % count)).toHaveAttribute('aria-selected', 'true', { timeout: step * 5 });
-
-    // The pointer over the window pauses it.
-    await page.locator('#how .window').hover();
-    const hovered = await selectedTab(page);
-    await page.waitForTimeout(step * 3);
-    expect(await selectedTab(page)).toBe(hovered);
-  });
-
-  test(`How it works on ${p.path} reads the reduced-motion preference again when it changes`, async ({ page }) => {
-    await page.goto(p.path);
-    await shortSteps(page);
-    await page.mouse.move(0, 0);
-    await showHow(page);
-    await expect(playButton(page)).toHaveCount(1);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(playButton(page)).toHaveCount(0);
-    const held = await selectedTab(page);
-    await page.waitForTimeout(step * 3);
-    expect(await selectedTab(page)).toBe(held);
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await expect(playButton(page)).toHaveCount(1);
-    await expect(tabs(page).nth((held + 1) % (await tabs(page).count()))).toHaveAttribute('aria-selected', 'true', {
-      timeout: step * 5,
-    });
-  });
-
-  test(`choosing a station on ${p.path} stops the run`, async ({ page }) => {
-    await page.goto(p.path);
-    await shortSteps(page);
-    await showHow(page);
-    const pauseLabel = await playButton(page).textContent();
-    await tabs(page).nth(3).click();
-    // Neither the pointer nor the focus stays in the rail, so only the
-    // choice holds the station.
-    await page.mouse.move(0, 0);
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    await page.waitForTimeout(step * 3);
-    expect(await selectedTab(page)).toBe(3);
-    await expect(playButton(page)).not.toHaveText(pauseLabel!);
-  });
 
   test(`no request from ${p.path} leaves the site's origin`, async ({ page, baseURL }) => {
     const origin = new URL(baseURL!).origin;
@@ -285,35 +117,113 @@ for (const p of pages) {
     expect(elsewhere).toEqual([]);
   });
 
-  // The hero's h1 is the method's name as the specification's title writes
-  // it, in English on both pages, each word's initial in the first tone and
-  // the rest in the second. The final call to action's heading is the
-  // outcome line in its two tones, and the lede opens with that line.
-  test(`the hero on ${p.path} names the method in its h1, and the final call draws the outcome line in two tones`, async ({
+  // The page holds the sections of `copy.md` in its order, the hero, the
+  // problem, How it works, the certified section, Your part, the products
+  // and the FAQ, and the footer closes it. Its pictures are the pull
+  // request, the side-by-side and the timeline, and nothing of the parts the
+  // page dropped stands: no stat row, pill or product strip, no station of a
+  // diagram, no comparison table, no invariant or principle card and no
+  // final call.
+  test(`${p.path} holds the sections in the order of copy.md, with their pictures, and none of the parts that went`, async ({
     page,
   }) => {
     await page.goto(p.path);
-    const t = ui[p.lang as Lang];
+    const order = await page.locator('main > section[id]').evaluateAll((all) => all.map((s) => s.id));
+    expect(order).toEqual(['top', 'problem', 'how', 'commit', 'your-part', 'products', 'faq']);
+    for (const id of order.slice(1)) await expect(page.locator(`#${id} h2`), id).toHaveCount(1);
+    // After the skip link and the navigation, the page is its main part and
+    // the footer, in that order.
+    expect(
+      await page.evaluate(() =>
+        [...document.body.children].map((el) => el.tagName).filter((tag) => !['A', 'NAV', 'SCRIPT'].includes(tag)),
+      ),
+    ).toEqual(['MAIN', 'FOOTER']);
+    await expect(page.locator('.hero .pr[role="img"]')).toBeVisible();
+    await expect(page.locator('#problem .versus > .vs')).toHaveCount(2);
+    await expect(page.locator('#problem .versus .ctxbox')).toHaveCount(3);
+    await expect(page.locator('#how .steps > li')).toHaveCount(3);
+    await expect(page.locator('#commit .graph')).toBeVisible();
+    for (const gone of [
+      '.stats',
+      '.stat',
+      '.pill',
+      '.strip',
+      '[role="tab"]',
+      '[role="tabpanel"]',
+      '#why',
+      '#differs',
+      'table',
+      '#invariants',
+      '.inv-grid',
+      '.plist',
+      '.final',
+    ]) {
+      await expect(page.locator(gone), gone).toHaveCount(0);
+    }
+    await expect(page.locator('#problem a.more')).toHaveAttribute('href', specLink(p.spec));
+    const links = page.locator('#how a.more');
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) await expect(link).toHaveAttribute('href', specLink(p.spec));
+  });
+
+  // The page shows no sentence of either specification file, cut by the
+  // copied-sentence guard's rule: not in its text, nor in its title, its
+  // description or a label read aloud. The guard reads the source; this case
+  // reads what the build made of it.
+  test(`${p.path} shows no sentence of the specification`, async ({ page }) => {
+    await page.goto(p.path);
+    const text = await page.evaluate(() => {
+      const body = document.body.cloneNode(true) as HTMLElement;
+      body.querySelectorAll('script, style').forEach((el) => el.remove());
+      const labels = [...document.querySelectorAll('[aria-label], [alt], [title]')].flatMap((el) =>
+        ['aria-label', 'alt', 'title'].map((a) => el.getAttribute(a) ?? ''),
+      );
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+      return [document.title, description, ...labels, body.textContent ?? ''].join('\n');
+    });
+    expect(text).toContain(ui[p.lang as Lang].problem.heading);
+    expect(specSentences.length).toBeGreaterThan(100);
+    expect(copies([{ path: p.path, text }], specSentences)).toEqual([]);
+  });
+
+  // The hero's h1 is the method's acronym with its name under it in the
+  // second tone, both as the specification's title writes them, at least the
+  // size of the headings of the sections under it and heavier. The hero's
+  // text and the logo name the method as the title does too, so no string of
+  // the copy holds the name.
+  test(`the hero on ${p.path} names the method in its h1, and its text and the logo take the method's name from the title`, async ({
+    page,
+  }) => {
+    await page.goto(p.path);
+    const { acronym, name } = titleOf(p.spec);
     const h1 = page.locator('h1');
     await expect(h1).toHaveCount(1);
     await expect(h1).toHaveAttribute('id', 'hero-heading');
-    await expect(h1).toHaveText('Independent AI-Driven Development');
-    if (p.lang === 'ko') await expect(h1).toHaveAttribute('lang', 'en');
-    else await expect(h1).not.toHaveAttribute('lang', /.*/);
-    const initials = await h1.locator('.initial').allTextContents();
-    expect(initials.join('')).toBe('IADD');
-    const colour = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).color);
-    expect(await colour('#hero-heading .initial')).not.toBe(await colour('#hero-heading .rest'));
+    await expect(h1).toHaveText(acronym + name);
+    await expect(h1.locator('.soft')).toHaveText(name);
+    await expect(h1.locator('.soft')).toHaveCSS('display', 'block');
     const size = (selector: string) => page.locator(selector).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     const weight = (selector: string) => page.locator(selector).evaluate((el) => Number(getComputedStyle(el).fontWeight));
-    for (const other of ['#why-heading', '#final-heading', '#how-heading']) {
+    for (const other of ['#problem-heading', '#how-heading', '#commit-heading', '#your-part-heading', '#products-heading', '#faq-heading']) {
       expect(await size('#hero-heading')).toBeGreaterThanOrEqual(await size(other));
       expect(await weight('#hero-heading')).toBeGreaterThan(await weight(other));
     }
-    const final = page.locator('#final-heading');
-    await expect(final).toHaveText(t.headline[0] + t.headline[1]);
-    await expect(final.locator('.soft')).toHaveText(t.headline[1]);
-    await expect(page.locator('.hero .lede')).toHaveText(new RegExp(`^${(t.headline[0] + t.headline[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+    await expect(page.locator('.hero .lede')).toContainText(acronym);
+    await expect(page.locator('.nav .logo')).toHaveText(acronym);
+    await expect(page.locator('.footer .logo')).toHaveText(acronym);
+  });
+
+  // The owner's decision of 2026-12-17: the primary button reads "Read the
+  // specification" and leads to the specification file of the page's
+  // language, with no anchor.
+  test(`the hero's primary button on ${p.path} reads the owner's words and leads to the specification of its language`, async ({
+    page,
+  }) => {
+    await page.goto(p.path);
+    const button = page.locator('.hero .cta .btn-primary');
+    await expect(button).toHaveCount(1);
+    await expect(button).toHaveText(p.lang === 'ko' ? '명세 읽기' : 'Read the specification');
+    await expect(button).toHaveAttribute('href', `https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/${p.spec}`);
   });
 
   // A heading in two tones balances its lines, so at phone width none of
@@ -321,50 +231,83 @@ for (const p of pages) {
   test(`every two-tone heading on ${p.path} balances its lines`, async ({ page }) => {
     await page.goto(p.path);
     const headings = page.locator(':is(h1, h2, h3):has(> .soft)');
-    expect(await headings.count()).toBeGreaterThan(1);
+    expect(await headings.count()).toBeGreaterThan(0);
     const unbalanced = await headings.evaluateAll((all) =>
       all.filter((h) => getComputedStyle(h).textWrapStyle !== 'balance').map((h) => h.id),
     );
     expect(unbalanced).toEqual([]);
   });
 
-  // Your part is a section of its own, directly after How it works and
-  // before Why, at the weight of the other main sections. The navigation
-  // links it between How it works and Why, and the FAQ's answer on what is left for the person links it in
-  // place of restating it.
-  test(`Your part on ${p.path} follows How it works at its weight, is linked from the navigation between How it works and Why, and from the FAQ`, async ({
+  // The certified section says what a certificate covers, and its note what
+  // it does not promise, linking the specification's sub-section on it. A
+  // second link leads to the definitions of the states, and the timeline's
+  // buttons name the states in the site's own words.
+  test(`the certified section on ${p.path} says what a certificate covers, and links what it leaves out and the states`, async ({
+    page,
+  }) => {
+    await page.goto(p.path);
+    const t = ui[p.lang as Lang].commit;
+    await expect(page.locator('#commit-heading')).toHaveText(t.heading);
+    await expect(page.locator('#commit .commit-head .sub')).toHaveText(t.text);
+    const note = page.locator('#commit .commit-note');
+    await expect(note).toHaveText(t.note.before + t.note.link + t.note.after);
+    await expect(note.locator('a')).toHaveText(t.note.link);
+    await expect(note.locator('a')).toHaveAttribute('href', specLink(p.spec));
+    await expect(page.locator('#commit a.more')).toHaveAttribute('href', specLink(p.spec));
+    const promises = await note.locator('a').getAttribute('href');
+    const states = await page.locator('#commit a.more').getAttribute('href');
+    expect(promises).not.toBe(states);
+    await showCommit(page);
+    const buttons = stateButtons(page);
+    await expect(buttons).toHaveCount(t.states.length);
+    for (const [k, s] of t.states.entries()) {
+      await expect(buttons.nth(k).locator('b')).toHaveText(s.name);
+      await expect(buttons.nth(k).locator('.def')).toHaveText(s.line);
+    }
+  });
+
+  // Your part is a section of its own, at the weight of the other main
+  // sections, and links what the specification asks of the person.
+  test(`Your part on ${p.path} stands at the weight of the problem, says its text, and links what the specification asks of the person`, async ({
     page,
   }) => {
     await page.goto(p.path);
     const t = ui[p.lang as Lang].yourPart;
-    const order = await page.locator('main > section[id]').evaluateAll((all) => all.map((s) => s.id));
-    expect(order.slice(order.indexOf('how'), order.indexOf('how') + 3)).toEqual(['how', 'your-part', 'why']);
-    const nav = await page.locator('.nav-links a').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
-    const how = nav.indexOf('#how');
-    expect(nav.slice(how, how + 3)).toEqual(['#how', '#your-part', '#why']);
     await expect(page.locator('.nav-links a[href="#your-part"]')).toHaveText(t.nav);
-    const heading = page.locator('#your-part-heading');
-    await expect(heading).toHaveText(t.heading.join(''));
-    await expect(heading.locator('.soft')).toHaveText(t.heading[1]);
+    await expect(page.locator('#your-part-heading')).toHaveText(t.heading);
+    await expect(page.locator('#your-part .sub')).toHaveText(t.text);
     const style = (selector: string) =>
       page.locator(selector).evaluate((el) => {
         const s = getComputedStyle(el);
         return [s.paddingTop, s.paddingBottom, s.fontSize];
       });
-    expect(await style('#your-part')).toEqual(await style('#why'));
-    expect(await style('#your-part-heading')).toEqual(await style('#why-heading'));
-    const parts = page.locator('#your-part .yours li');
-    await expect(parts).toHaveCount(t.body.parts.length);
-    for (const [k, part] of t.body.parts.entries()) {
-      await expect(parts.nth(k).locator('h3')).toHaveText(part.title);
-      await expect(parts.nth(k).locator('p')).toHaveText(part.text);
+    expect(await style('#your-part')).toEqual(await style('#problem'));
+    expect(await style('#your-part-heading')).toEqual(await style('#problem-heading'));
+    await expect(page.locator('#your-part .more')).toHaveAttribute('href', specLink(p.spec));
+  });
+
+  // The products section names each product of `products.ts`, in its order,
+  // linked to its repository, with its own line, and the footer links each
+  // too. The FAQ holds each question of the copy, and the footer's line
+  // names the method as the title does.
+  test(`the products, the FAQ and the footer on ${p.path} hold the copy, and the products' links`, async ({ page }) => {
+    await page.goto(p.path);
+    const t = ui[p.lang as Lang];
+    const cards = page.locator('#products .prod');
+    await expect(cards).toHaveCount(products.length);
+    for (const [k, product] of products.entries()) {
+      await expect(cards.nth(k).locator('h3 a')).toHaveText(product.name);
+      await expect(cards.nth(k).locator('h3 a')).toHaveAttribute('href', product.href);
+      await expect(cards.nth(k).locator('p')).toHaveText(t.products.lines[product.name]);
     }
-    await expect(page.locator('#your-part .grows')).toHaveText(`${t.body.grows.lead} ${t.body.grows.text}`);
-    await expect(page.locator('#your-part .more')).toHaveAttribute(
-      'href',
-      p.lang === 'ko' ? /\/spec\/iadd\.ko\.md#.+$/ : /\/spec\/iadd\.md#.+$/,
+    await expect(page.locator('#products .prod-note')).toHaveText(t.products.note);
+    await expect(page.locator('#faq details')).toHaveCount(t.faq.items.length);
+    await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
+    const footerProducts = await page.locator('.footer .cols > div:nth-child(3) a').evaluateAll((all) =>
+      all.map((a) => [a.textContent, a.getAttribute('href')]),
     );
-    await expect(page.locator('#faq a[href="#your-part"]')).toHaveCount(1);
+    expect(footerProducts).toEqual(products.map((product) => [product.name, product.href]));
+    await expect(page.locator('.footer .footer-line')).toContainText(acronymOf(p.spec));
   });
 
   // From the width where the navigation shows its links up to the one where
@@ -384,12 +327,21 @@ for (const p of pages) {
   }
 
   // At phone width the hero's card keeps its title, its sessions in one row,
-  // its checks and its merge row, and leaves out its row for the outset.
-  test(`the hero's card on ${p.path} is shortened at 390px and whole at 1280px`, async ({ page }) => {
+  // its checks and its merge row, and leaves out its row for the outset. The
+  // card draws the mock's lines `ui.ts` gives: its alt text, the outset row,
+  // each session's role and what it did and did not do, each check's state
+  // and the merge line.
+  test(`the hero's card on ${p.path} is shortened at 390px and whole at 1280px, and draws the mock's lines`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 720 });
     await page.goto(p.path);
+    const c = ui[p.lang as Lang].hero.card;
     const card = page.locator('.hero .pr');
-    await expect(page.getByRole('img', { name: await card.getAttribute('aria-label') ?? '' })).toHaveCount(1);
+    await expect(page.getByRole('img', { name: c.alt })).toHaveCount(1);
+    await expect(card.locator('.you-row')).toHaveText(`${c.you}${c.outset}${c.outsetAfter}`);
+    await expect(card.locator('.chain .who')).toHaveText(c.sessions.map((s) => s.role));
+    await expect(card.locator('.chain .did')).toHaveText(c.sessions.map((s) => s.did + s.not));
+    await expect(card.locator('.checks .ck .r')).toHaveText(c.checks.map((k) => k.state));
+    await expect(card.locator('.merge .mine')).toHaveText(c.mine);
     for (const part of ['.pr-title', '.checks', '.merge .mbtn', '.merge .mine']) await expect(card.locator(part)).toBeVisible();
     const sessions = card.locator('.chain li');
     await expect(sessions).toHaveCount(4);
@@ -397,11 +349,9 @@ for (const p of pages) {
     expect(new Set(tops).size).toBe(1);
     await expect(card.locator('.seg-outset')).toBeHidden();
     await expect(card.locator('.pr-sub')).toBeHidden();
-    await expect(page.locator('.hero .stats')).toBeHidden();
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(card.locator('.seg-outset')).toBeVisible();
-    await expect(page.locator('.hero .stats')).toBeVisible();
   });
 
   test(`each state button of One commit on ${p.path} selects its state, alone pressed, and changes the verdict line`, async ({
@@ -434,48 +384,17 @@ for (const p of pages) {
     await expect(buttons.nth(1)).toHaveAttribute('aria-pressed', 'true');
   });
 
-  // At 900px and below §3's table is labelled rows, each cell showing its
-  // column's header before it.
-  test(`§3's table on ${p.path} is labelled rows at 390px and 480px, and a table at 1280px`, async ({ page }) => {
-    const cells = page.locator('#differs td');
-    for (const width of [390, 480]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(p.path);
-      await expect(page.locator('#differs thead')).toBeHidden();
-      const shown = await cells.evaluateAll((all) =>
-        all.map((td) => [
-          getComputedStyle(td).display,
-          getComputedStyle(td, '::before').content,
-          td.getAttribute('data-label'),
-          (td as HTMLTableCellElement).cellIndex,
-        ]),
-      );
-      expect(shown.length).toBeGreaterThan(4);
-      for (const [display, before, label, index] of shown) {
-        expect(display).toBe('block');
-        // The first cell names the row and stands as its heading.
-        if (index !== 0) expect(before).toBe(JSON.stringify(label));
-      }
-    }
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(p.path);
-    await expect(page.locator('#differs thead')).toBeVisible();
-    expect([...new Set(await cells.evaluateAll((all) => all.map((td) => getComputedStyle(td).display)))]).toEqual(['table-cell']);
-  });
-
   // At 900px and below each part drawn in two columns stands in one: each
   // of its pieces starts at the left edge of the one before, and below it.
   test(`at 390px each two-column part of ${p.path} stacks`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(p.path);
     for (const parts of [
-      '#how .undo > *',
-      '#why .versus > *',
-      '#why .pair > .ctxbox',
-      '#why .reasons > li',
+      '#problem .versus > *',
+      '#problem .pair > .ctxbox',
+      '#how .steps > li',
       '#commit .commit-head, #commit .states, #commit .graph',
-      '#invariants .inv-grid > li',
-      '#invariants .plist > li',
+      '#your-part .head > *',
       '#products .prods > li',
       '#faq .faq > *',
     ]) {
@@ -486,21 +405,6 @@ for (const p of pages) {
         expect(b.top, parts).toBeGreaterThanOrEqual(a.bottom - 1);
       }
     }
-  });
-
-  test(`at 390px ${p.path} leaves out the reasons' bodies and the principles' sentences, and shows them at 1280px`, async ({
-    page,
-  }) => {
-    const parts = ['#why .reasons .body', '#invariants .plist .first'];
-    await page.setViewportSize({ width: 390, height: 900 });
-    await page.goto(p.path);
-    for (const part of parts) {
-      expect(await page.locator(part).count()).toBeGreaterThan(1);
-      for (const el of await page.locator(part).all()) await expect(el).toBeHidden();
-    }
-    await expect(page.locator('#why .reasons h3').first()).toBeVisible();
-    await page.setViewportSize({ width: 1280, height: 900 });
-    for (const part of parts) for (const el of await page.locator(part).all()) await expect(el).toBeVisible();
   });
 
   test(`the merge button on ${p.path} rings three times and stops`, async ({ page }) => {
@@ -514,8 +418,8 @@ for (const p of pages) {
   test(`by keyboard alone, Tab on ${p.path} reaches the skip link first, then every link and button, each with the focus outline`, async ({
     page,
   }) => {
-    // Under reduced motion How it works rests, so the tab that stands in the
-    // order of focus does not move while the case walks the page.
+    // Under reduced motion the hero's card does not enter, so every part of
+    // it stands still while the case walks the page.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(p.path);
     const accent = await page.evaluate(() => {
@@ -574,8 +478,8 @@ test.describe('under prefers-reduced-motion: reduce', () => {
   test.use({ reducedMotion: 'reduce' });
 
   for (const p of pages) {
-    // What enters is the hero card's parts and a panel's lines, and what is
-    // revealed is each part the layout's script reveals.
+    // What enters is the hero card's parts, and what is revealed is each part
+    // the layout's script reveals.
     test(`${p.path} runs no animation, scrolled through, and every part that enters or is revealed stands whole`, async ({
       page,
     }) => {
@@ -583,7 +487,7 @@ test.describe('under prefers-reduced-motion: reduce', () => {
       await expect(page.locator('html')).toHaveClass(/\bjs\b/);
       const whole = async () => {
         const parts = await page
-          .locator('.hero .stage, #how .pane .l, .rv')
+          .locator('.hero .stage, .rv')
           .evaluateAll((all) => all.map((el) => `${getComputedStyle(el).opacity} ${getComputedStyle(el).transform}`));
         expect(parts.length).toBeGreaterThan(2);
         expect([...new Set(parts)]).toEqual(['1 none']);
@@ -596,24 +500,6 @@ test.describe('under prefers-reduced-motion: reduce', () => {
       expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
       await whole();
     });
-
-    test(`How it works on ${p.path} does not play, draws no button, and its lines stand at once`, async ({ page }) => {
-      await page.goto(p.path);
-      // The token alone would stop it; this restores a duration, so only the
-      // island's own reading of the preference holds the station still.
-      await shortSteps(page);
-      await showHow(page);
-      await page.mouse.move(0, 0);
-      await page.waitForTimeout(step * 3);
-      expect(await selectedTab(page)).toBe(0);
-      await expect(playButton(page)).toHaveCount(0);
-      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-      await tabs(page).nth(2).click();
-      const lines = shownPanel(page).locator('.l');
-      expect(await lines.count()).toBeGreaterThan(1);
-      expect([...new Set(await lines.evaluateAll((all) => all.map((el) => getComputedStyle(el).opacity)))]).toEqual(['1']);
-      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-    });
   }
 });
 
@@ -621,15 +507,6 @@ test.describe('without script', () => {
   test.use({ javaScriptEnabled: false });
 
   for (const p of pages) {
-    test(`How it works on ${p.path} shows the first station and its panel`, async ({ page }) => {
-      await page.goto(p.path);
-      await expect(tabs(page).first()).toHaveAttribute('aria-selected', 'true');
-      await expect(page.locator('#how [role="tab"][aria-selected="true"]')).toHaveCount(1);
-      await expect(shownPanel(page)).toHaveCount(1);
-      await expect(shownPanel(page)).toHaveAttribute('id', (await tabs(page).first().getAttribute('aria-controls'))!);
-      await expect(shownPanel(page).locator('.l').first()).toBeVisible();
-    });
-
     test(`One commit on ${p.path} shows the first state`, async ({ page }) => {
       await page.goto(p.path);
       expect(

@@ -1,11 +1,10 @@
 ---
-// Why: the bold lead that opens the specification's *Why* as the heading,
-// in two tones, the own sub-line, two own panels that set one session
-// beside independent sessions, and the reasons the specification gives,
-// each its lead and its body.
-import { whyPart } from '../content/page';
+// The problem: the own heading and text, a link to *How IADD differs*, and
+// two illustrative panels that set one agent reviewing its own work beside
+// a second agent that has only the code and the notes.
+import { linkTo } from '../content/page';
 import { ui } from '../i18n/ui';
-import { inline, render, type Lang } from '../lib/spec';
+import type { Lang } from '../lib/spec';
 import Box from './Box.astro';
 
 interface Props {
@@ -13,21 +12,19 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = ui[lang].why;
-const why = whyPart(lang);
-const number = (n: number) => String(n).padStart(2, '0');
+const t = ui[lang].problem;
 ---
 
-<section class="section" id="why" aria-labelledby="why-heading">
+<section class="section" id="problem" aria-labelledby="problem-heading">
   <div class="wrap">
     <div class="head rv">
       <div>
         <p class="eyebrow">{t.eyebrow}</p>
-        <h2 id="why-heading">{why.heading[0]}<span class="soft">{why.heading[1]}</span></h2>
+        <h2 id="problem-heading">{t.heading}</h2>
       </div>
       <div>
-        <p class="sub">{t.sub}</p>
-        <a class="more" href={why.section.href} hreflang={lang}>{t.specLink} <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="sub">{t.text}</p>
+        <a class="more" href={linkTo(lang, 'differs')} hreflang={lang}>{t.specLink} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="versus rv">
@@ -50,18 +47,5 @@ const number = (n: number) => String(n).padStart(2, '0');
         <p class="vs-f"><b>{t.many.footLead}</b>{t.many.foot}</p>
       </div>
     </div>
-    <ol class="reasons rv">
-      {
-        why.reasons.map((r) => (
-          <li>
-            <span class="n" aria-hidden="true">
-              {number(r.n)}
-            </span>
-            <h3 set:html={inline(lang, r.lead)} />
-            <div class="body" set:html={render(lang, r.body)} />
-          </li>
-        ))
-      }
-    </ol>
   </div>
 </section>
