@@ -58,6 +58,11 @@ The fix below rewrites the lines so the mock pictures the message: an issue hand
 The hero's pull request mock no longer says that the person answered three questions in one batch, which How it works' step 1 says, or that the merge button is the person's, which Your part says.
 ```
 
+```iadd
+verdict: fixed 4fe5489
+answer: Took the round's strings in both languages, by the correction row at 86b2474: the mock's outset row reads that the person handed over issue #42 ("one request, in plain words", "요청 하나, 평범한 말로"), its merge row reads "Nothing to reread." and "다시 읽지 않아도 됩니다.", and the alt text names the handed-over issue and drops its last sentence on the merge button; `Hero.astro`, the end-to-end case on the mock and `site/copy.md` stand as they were, and `gaps.md` *Not verified*, the row on the certified section to the footer, now names the mock's lines. My own reading of each line of the mock against the table of `site/copy.md` *Each fact is said once* leaves the rest as the hero's own fact: the title and its sub-line, the sessions row and the checks row picture what the hero's text says, one AI building and a different one certifying a single commit, and the button label `Merge pull request` is the mock's drawing of a pull request page. The evidence command, rerun at 4fe5489, prints nothing and exits 1. The unit, check, build, link and end-to-end runs passed at 4fe5489, the copied-sentence guard and the case on the hero's card among them. `trail/phases/phase-2.md`, its line on the mock's check and the line beside its merge button, states the old label at 761bcff and stays as history; HEAD holds the label above.
+```
+
 ## Confirmations
 
 ```iadd
