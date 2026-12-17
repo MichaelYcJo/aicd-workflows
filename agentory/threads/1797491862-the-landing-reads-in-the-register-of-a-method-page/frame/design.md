@@ -27,7 +27,7 @@ In:
 1. **The Korean page writes 합니다체.** Every sentence of `ui.ts` *ko* ends in 합니다체; a question may end in -나요; a section's heading is a noun phrase or a short question; a label inside a picture is a noun phrase.
 2. **The English page writes plain declaratives with no contraction**, and names the reader "the person" where a line states what the method leaves to the person.
 3. **`site/copy.md` states both registers with why**, as a section for the English edition and the Korean edition's register bullet, and adds a pattern for the voice of a product page.
-4. **The tests follow.** `site/test/spec.test.ts` *the Korean copy* holds that no Korean line ends in a 해요체 ending and that more than twenty end in 합니다체; a case *the English copy* holds that no English line holds a contraction.
+4. **The tests follow.** `site/test/spec.test.ts` *the Korean copy* holds that no Korean line ends in a 해요체 ending and that more than twenty end in 합니다체; a case *the English copy* refuses the contractions of not, are, have, will, would and am, and a pronoun's 's, in any English line; a possessive passes.
 5. **The facts and the sections stay.** No line adds or drops a fact, and no section moves.
 6. **스펙 for 명세** in the Korean page and in `README.ko.md`, and `site/copy.md` says why.
 7. **The primary button reads "더 알아보기" and "Learn more"**, and the links inside the sections that named the specification read as a "자세히 보기" in Korean and drop "in the specification" in English. The header's button reads as the hero's. `site/e2e/site.spec.ts` and `site/copy.md`'s line on the button follow.
@@ -41,7 +41,7 @@ Out: `spec/`, whose register stays; the hero's pull request mock's English label
 | Scenario | Given / When / Then | Verifiable how |
 |---|---|---|
 | Korean register | Given `/ko/`, when a reader reads any sentence, then it ends in 합니다체, or it is a question in -나요 or a label | `site/test/spec.test.ts` *the Korean copy* |
-| English register | Given `/`, when a reader reads any line, then it holds no contraction | `site/test/spec.test.ts` *the English copy* |
+| English register | Given `/`, when a reader reads any line, then it holds none of the contractions the case lists | `site/test/spec.test.ts` *the English copy* |
 | Button | Given either page, when it loads, then the hero's primary button reads "더 알아보기" or "Learn more" and opens the specification | `site/e2e/site.spec.ts` |
 | Built site | Given the change, when the broad gate runs, then check, test, build, linkcheck and the browser cases pass | `pnpm --dir site run verify` |
 
