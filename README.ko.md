@@ -15,14 +15,14 @@
 | [`agentic`](https://github.com/MichaelYcJo/AgenticSeal) | Claude Code 플러그인 |
 | [Owlery](https://github.com/MichaelYcJo/owlery) | 데스크톱 앱의 데몬 |
 
-각 제품은 명세에서 자기에게 도움이 되는 것을 가져가고, 자기 workflow와 기록은 스스로 정의합니다.
+각 제품은 스펙에서 자기에게 도움이 되는 것을 가져가고, 자기 workflow와 기록은 스스로 정의합니다.
 
 ## 문서
 
 | 문서 | 이럴 때 읽는다 |
 |---|---|
 | [Specification (English)](spec/aicd.md) | 같은 내용을 영어로 읽고 싶을 때 |
-| [명세](spec/aicd.ko.md) | AICD가 무엇인지, 그리고 그 원칙, 불변식, 이름을 알고 싶을 때 |
+| [스펙](spec/aicd.ko.md) | AICD가 무엇인지, 그리고 그 원칙, 불변식, 이름을 알고 싶을 때 |
 
 ## 저장소 구조
 
@@ -31,4 +31,4 @@
 
 ## 라이선스
 
-명세, 사이트, 이 저장소의 모든 코드에 [MIT](LICENSE)를 적용합니다.
+스펙, 사이트, 이 저장소의 모든 코드에 [MIT](LICENSE)를 적용합니다.
