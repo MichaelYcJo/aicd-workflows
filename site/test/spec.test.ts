@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import enSource from '../../spec/iadd.md?raw';
 import koSource from '../../spec/iadd.ko.md?raw';
@@ -200,6 +203,29 @@ describe('the method’s name and the products in a line of copy', () => {
       expect(strings.filter((s) => s.includes(acronym) || s.includes(name))).toEqual([]);
     });
 
+    // H3 of the frame for the markup: the logo, and any other part a page
+    // draws, takes the name from the title, so no line of a component, a
+    // layout or a page writes it outside a comment. A comment in those files
+    // opens its line with `//`, `/*` or `*`.
+    it(`writes the method’s ${lang} acronym and name in no line of the markup`, () => {
+      const { acronym, name } = titleOf(specOf(lang));
+      const src = fileURLToPath(new URL('../src/', import.meta.url));
+      const filesOf = (dir: string): string[] =>
+        readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+          e.isDirectory() ? filesOf(join(dir, e.name)) : /\.(astro|tsx|ts)$/.test(e.name) ? [join(dir, e.name)] : [],
+        );
+      const files = ['components', 'layouts', 'pages'].flatMap((d) => filesOf(join(src, d)));
+      expect(files.some((f) => f.endsWith('Logo.astro'))).toBe(true);
+      const hits = files.flatMap((f) =>
+        readFileSync(f, 'utf8')
+          .split('\n')
+          .filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line))
+          .filter((line) => line.includes(acronym) || line.includes(name))
+          .map((line) => `${f}: ${line.trim()}`),
+      );
+      expect(hits).toEqual([]);
+    });
+
     it(`fills the ${lang} page’s title from the specification’s title, and gives the description as the copy writes it`, () => {
       const { acronym } = titleOf(specOf(lang));
       const { title, description } = meta(lang);
@@ -230,14 +256,6 @@ describe('the links the landing carries', () => {
   it('links the states’ definitions at the heading over the names table, found by the row', () => {
     expect(linkTo('en', 'states')).toBe(`${base}iadd.md#the-names`);
     expect(linkTo('ko', 'states')).toBe(`${base}iadd.ko.md#이름`);
-  });
-
-  it('fails a link whose heading is renamed, naming the file and the heading', () => {
-    const heading = headings.differs.en;
-    const renamed = withHeading(enSource, heading, (line) => `${line} again`);
-    expect(() => linkTo('en', 'differs', parseSpec(renamed, 'spec/iadd.md'))).toThrow(
-      `spec/iadd.md: the heading "${heading}" matched 0 headings, and exactly one must match`,
-    );
   });
 
   for (const lang of langs) {

@@ -239,9 +239,9 @@ export const ui: Record<Lang, Strings> = {
         { method: 'acronym' },
         ' (',
         { method: 'name' },
-        ') is a way of running AI coding agents. One AI builds the change. A different AI, one that wrote none of it, checks it against the issue and certifies a single commit. You read the result and decide whether to merge.',
+        ') is a way of running AI coding agents. One AI builds the change. A different AI, one that wrote none of it, checks it against the issue and certifies a single commit.',
       ],
-      under: ['Used today in ', { product: 'agentic' }, ', a plugin for Claude Code, and ', { product: 'Owlery' }, ', a desktop app.'],
+      under: ['Used today in ', { product: 'agentic' }, ' and ', { product: 'Owlery' }, '.'],
       card: {
         alt: `A pull request at the end of a run. You answered three questions at the start. Four agents that share no context planned, built, reviewed and checked the change. The check certifies commit ${hash}. The merge button is yours to press.`,
         top: 'pull request #43',
@@ -398,7 +398,7 @@ export const ui: Record<Lang, Strings> = {
       nav: 'Your part',
       eyebrow: 'Your part',
       heading: 'You still decide what ships.',
-      text: 'Your work moves to the two ends of the run. At the start, you write a clear issue and the project rules the agents follow. At the end, you read the result and merge. If you allow it at the start, the agents can merge into a working branch, and a release always waits for you.',
+      text: 'Your work moves to the two ends of the run. At the start, you write a clear issue and the project rules the agents follow. At the end, you read the result and merge, and a release always waits for you.',
       specLink: 'What the specification asks of you',
     },
     products: {
@@ -423,12 +423,8 @@ export const ui: Record<Lang, Strings> = {
           ],
         },
         {
-          q: ['What if an agent makes a wrong call while I’m away?'],
-          a: ['Every call is written down with its reason. Change it, and the work follows your answer.'],
-        },
-        {
           q: ['Is ', { method: 'acronym' }, ' something I install?'],
-          a: ['No, it’s a method. You install a product that runs it, such as ', { product: 'agentic' }, ' or ', { product: 'Owlery' }, '.'],
+          a: ['No, it’s a method. You install a product that runs it.'],
         },
       ],
     },
@@ -460,9 +456,9 @@ export const ui: Record<Lang, Strings> = {
         { method: 'acronym' },
         '(',
         { method: 'name' },
-        ')는 AI 코딩 에이전트를 운영하는 방법입니다. 한 AI가 변경을 만들면, 그 코드를 한 줄도 쓰지 않은 다른 AI가 이슈와 대조해 확인하고 커밋 하나를 인증합니다. 사람은 그 결과를 보고 머지할지 정합니다.',
+        ')는 AI 코딩 에이전트를 운영하는 방법입니다. 한 AI가 변경을 만들면, 그 코드를 한 줄도 쓰지 않은 다른 AI가 이슈와 대조해 확인하고 커밋 하나를 인증합니다.',
       ],
-      under: ['지금 Claude Code용 플러그인 ', { product: 'agentic' }, '과 데스크톱 앱 ', { product: 'Owlery' }, '에서 쓸 수 있습니다.'],
+      under: ['지금 ', { product: 'agentic' }, '과 ', { product: 'Owlery' }, '에서 쓸 수 있습니다.'],
       card: {
         alt: `작업이 끝나고 열린 PR입니다. 처음에 질문 세 개에 한 번에 답했고, 맥락을 나누지 않는 에이전트 넷이 설계, 구현, 리뷰, 확인을 나눠 맡았습니다. 확인 검사가 커밋 ${hash}를 인증했습니다. 머지 버튼은 사람이 누릅니다.`,
         top: 'pull request #43',
@@ -619,7 +615,7 @@ export const ui: Record<Lang, Strings> = {
       nav: '사람의 몫',
       eyebrow: '사람의 몫',
       heading: '무엇을 내보낼지는 여전히 사람이 정합니다.',
-      text: '사람의 일은 작업의 양 끝으로 옮겨 갑니다. 처음에는 분명한 이슈와 에이전트가 따를 프로젝트 규칙을 쓰고, 끝에서는 결과를 읽고 머지합니다. 처음에 허락해 두면 작업용 브랜치까지는 에이전트가 머지할 수 있고, 릴리스는 언제나 사람이 직접 내보냅니다.',
+      text: '사람의 일은 작업의 양 끝으로 옮겨 갑니다. 처음에는 분명한 이슈와 에이전트가 따를 프로젝트 규칙을 쓰고, 끝에서는 결과를 읽고 머지합니다. 릴리스는 언제나 사람이 직접 내보냅니다.',
       specLink: '명세에서 사람의 몫 보기',
     },
     products: {
@@ -644,12 +640,8 @@ export const ui: Record<Lang, Strings> = {
           ],
         },
         {
-          q: ['자리를 비운 사이 에이전트가 잘못 정하면요?'],
-          a: ['모든 결정은 이유와 함께 기록됩니다. 다르게 정하면 작업은 그 답을 따릅니다.'],
-        },
-        {
           q: [{ method: 'acronym' }, '는 설치하는 도구인가요?'],
-          a: ['아닙니다. 방법입니다. 설치하는 것은 이 방법으로 돌아가는 제품이고, ', { product: 'agentic' }, '과 ', { product: 'Owlery' }, '가 있습니다.'],
+          a: ['아닙니다. 방법입니다. 설치하는 것은 이 방법으로 돌아가는 제품입니다.'],
         },
       ],
     },
