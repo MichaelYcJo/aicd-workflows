@@ -1,11 +1,12 @@
 ---
-// The footer: the line's paragraph as plain text, columns that lead to both
-// files of the specification, the products and the repository, and a last
-// line with the domain and both pages.
-import { linePart, productsPart } from '../content/page';
+// The footer: the logo and the site's own line under it, columns that lead
+// to both files of the specification, to each product of `products.ts` and
+// to the repository, and a last line with the domain and both pages.
+import { products } from '../content/products';
 import { homePath, ui } from '../i18n/ui';
 import { langs, specHref, type Lang } from '../lib/spec';
 import Logo from './Logo.astro';
+import Phrase from './Phrase.astro';
 
 interface Props {
   lang: Lang;
@@ -14,8 +15,6 @@ interface Props {
 
 const { lang, logoHref } = Astro.props;
 const t = ui[lang];
-const line = linePart(lang);
-const { products } = productsPart(lang);
 const repository = 'https://github.com/MichaelYcJo/iadd-workflows';
 ---
 
@@ -24,7 +23,7 @@ const repository = 'https://github.com/MichaelYcJo/iadd-workflows';
     <div class="cols">
       <div>
         <Logo lang={lang} href={logoHref} />
-        <p class="footer-line">{line.text}</p>
+        <p class="footer-line"><Phrase lang={lang} phrase={t.footerLine} /></p>
       </div>
       <div>
         <h2>{t.footerSpec}</h2>

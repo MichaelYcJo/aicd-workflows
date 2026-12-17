@@ -1,26 +1,14 @@
-// Reads the specification at build time and hands the pages its parts.
-// The two files are imported relative to this module, so a build that
-// cannot see `../spec/` fails with the path named rather than rendering
-// an empty page.
-import type {
-  Heading,
-  InlineCode,
-  Link,
-  List,
-  PhrasingContent,
-  Root,
-  RootContent,
-  Table,
-  TableCell,
-} from 'mdast';
+// Reads the specification at build time for what ties the landing to it:
+// the method's name in the title, and the headings the landing links, each
+// with the anchor GitHub draws for it. The landing shows no sentence of
+// either file. The two files are imported relative to this module, so a
+// build that cannot see `../spec/` fails with the path named.
+import type { Heading, Root, RootContent, TableCell } from 'mdast';
 import GithubSlugger from 'github-slugger';
 import { toString } from 'mdast-util-to-string';
-import rehypeStringify from 'rehype-stringify';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
-import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
-import { visit } from 'unist-util-visit';
 import enSource from '../../../spec/iadd.md?raw';
 import koSource from '../../../spec/iadd.ko.md?raw';
 
@@ -155,108 +143,6 @@ export function titleOf(spec: Spec): Title {
   return { acronym, name, words };
 }
 
-export interface Product {
-  name: string;
-  href: string;
-  harness: string;
-  // The row's third cell, the product's own definition.
-  definition: PhrasingContent[];
-  // The first path the definition names as inline code, or null.
-  path: string | null;
-}
-
-// The rows of the first table among the nodes, each a product: its name and
-// link from the first cell, its harness from the second, and its own
-// definition from the third, with the first path it names. Where the nodes
-// hold no table it returns no product, which the part that reads it
-// refuses. A row whose first cell holds no link, or whose second cell is
-// empty, throws.
-export function productsOf(nodes: readonly RootContent[], file: string): Product[] {
-  const table = nodes.find((n): n is Table => n.type === 'table');
-  if (!table) return [];
-  return table.children.slice(1).map((row, i) => {
-    const [first, second, third] = row.children;
-    const link = first?.children.find((n): n is Link => n.type === 'link');
-    if (!link) throw new Error(`${file}: row ${i + 1} of the products table names no link`);
-    const harness = second ? toString(second).trim() : '';
-    if (!harness) throw new Error(`${file}: row ${i + 1} of the products table names no harness`);
-    const definition = third ? third.children : [];
-    const code = definition.find((n): n is InlineCode => n.type === 'inlineCode');
-    return { name: toString(first).trim(), href: link.url, harness, definition, path: code ? code.value : null };
-  });
-}
-
-export interface Item {
-  n: number;
-  lead: PhrasingContent[];
-  body: RootContent[];
-  // The body up to the end of its first sentence: a full stop followed by a
-  // space or by the paragraph's end. The whole opening paragraph where it
-  // holds no such full stop, and nothing where the item holds no body.
-  first: PhrasingContent[];
-}
-
-// A full stop that ends a sentence inside a text node: one followed by
-// whitespace, or the last character of the paragraph's last node.
-function sentenceEnd(text: string, last: boolean): number {
-  const match = /\.(?=\s)/.exec(text);
-  if (match) return match.index;
-  return last && text.endsWith('.') ? text.length - 1 : -1;
-}
-
-// The phrasing of a paragraph up to its first sentence's end. Only text
-// nodes are cut, so a full stop inside inline code, a link or an emphasis
-// does not end the sentence, and those nodes are kept whole.
-function firstSentence(children: readonly PhrasingContent[]): PhrasingContent[] {
-  const kept: PhrasingContent[] = [];
-  for (const [i, node] of children.entries()) {
-    const at = node.type === 'text' ? sentenceEnd(node.value, i === children.length - 1) : -1;
-    if (node.type === 'text' && at >= 0) {
-      kept.push({ ...node, value: node.value.slice(0, at + 1) });
-      return kept;
-    }
-    kept.push(node);
-  }
-  return kept;
-}
-
-// The items of the first ordered list among the nodes, each split into its
-// bold lead, the rest of the item, and the rest's first sentence.
-export function itemsOf(nodes: readonly RootContent[], file: string): Item[] {
-  const list = nodes.find((n): n is List => n.type === 'list' && n.ordered === true);
-  if (!list) throw new Error(`${file}: the section holds no ordered list`);
-  const start = list.start ?? 1;
-  return list.children.map((item, i) => {
-    const n = start + i;
-    const [first, ...others] = item.children;
-    const strong = first?.type === 'paragraph' ? first.children[0] : undefined;
-    if (first?.type !== 'paragraph' || strong?.type !== 'strong') {
-      throw new Error(`${file}: item ${n} of the list opens with no bold lead`);
-    }
-    const after = first.children.slice(1);
-    if (after[0]?.type === 'text') after[0] = { ...after[0], value: after[0].value.trimStart() };
-    const opening = after.length > 0 ? [{ ...first, children: after }] : [];
-    const body: RootContent[] = [...opening, ...others];
-    const paragraph = body[0]?.type === 'paragraph' ? body[0] : undefined;
-    return { n, lead: strong.children, body, first: paragraph ? firstSentence(paragraph.children) : [] };
-  });
-}
-
-export interface TableOf {
-  table: Table;
-  // Each header cell's text, and each body row's cells' text.
-  header: string[];
-  rows: string[][];
-}
-
-// The first table among the nodes, with its header and its rows as text.
-export function tableOf(nodes: readonly RootContent[], file: string): TableOf {
-  const table = nodes.find((n): n is Table => n.type === 'table');
-  if (!table) throw new Error(`${file}: the section holds no table`);
-  const [header, ...rows] = table.children.map((row) => row.children.map((cell) => plain([cell])));
-  return { table, header: header ?? [], rows };
-}
-
 export interface Row {
   cells: TableCell[];
   // The anchor of the heading the row's table stands under.
@@ -283,37 +169,6 @@ export function rowOf(spec: Spec, firstCell: string): Row {
   return found[0];
 }
 
-export interface State {
-  name: string;
-  definition: string;
-}
-
-// The three states a cell defines, each opened by its name in italics and a
-// colon, in the cell's order. Text before the first name is left out.
-export function statesOf(cell: TableCell, file: string): State[] {
-  const states: State[] = [];
-  let current: { name: string; text: string } | undefined;
-  const close = () => {
-    if (!current) return;
-    const text = current.text.replace(/\s+/g, ' ').trim();
-    if (!text.startsWith(':') || !text.slice(1).trim()) {
-      throw new Error(`${file}: the state “${current.name}” is not followed by a colon and its definition`);
-    }
-    states.push({ name: current.name, definition: text.slice(1).trim() });
-  };
-  for (const node of cell.children) {
-    if (node.type === 'emphasis') {
-      close();
-      current = { name: toString(node).trim(), text: '' };
-    } else if (current) {
-      current.text += toString(node);
-    }
-  }
-  close();
-  if (states.length !== 3) throw new Error(`${file}: the states cell yields ${states.length} states, and three are needed`);
-  return states;
-}
-
 export function specHref(lang: Lang, anchor?: string): string {
   return `${repository}${fileOf[lang]}${anchor ? `#${anchor}` : ''}`;
 }
@@ -327,50 +182,7 @@ export function anchors(lang: Lang): Set<string> {
   return specs[lang].anchors;
 }
 
-// A link the specification writes relative to itself points at the file on
-// the repository; every other link is left as written.
-function rewrite(lang: Lang, url: string): string {
-  if (url.startsWith('#')) return specHref(lang, url.slice(1));
-  for (const target of langs) {
-    const relative = `./${fileOf[target]}`;
-    if (url === relative || url.startsWith(`${relative}#`)) {
-      return `${repository}${fileOf[target]}${url.slice(relative.length)}`;
-    }
-  }
-  return url;
-}
-
-// Renders nodes the reader returned to HTML. Raw HTML in the specification
-// is dropped, because remark-rehype is not given `allowDangerousHtml`. Each
-// body cell of a table carries its column's header as `data-label`, so a
-// layout that stacks the table's rows can label each cell.
-export function render(lang: Lang, nodes: readonly RootContent[]): string {
-  const root: Root = { type: 'root', children: structuredClone([...nodes]) };
-  visit(root, ['link', 'definition'], (node) => {
-    if (node.type === 'link' || node.type === 'definition') node.url = rewrite(lang, node.url);
-  });
-  visit(root, 'table', (table) => {
-    const [header, ...rows] = table.children;
-    const labels = header ? header.children.map((cell) => plain([cell])) : [];
-    for (const row of rows) {
-      row.children.forEach((cell, i) => {
-        cell.data = { ...cell.data, hProperties: { ...cell.data?.hProperties, dataLabel: labels[i] ?? '' } };
-      });
-    }
-  });
-  const processor = unified().use(remarkRehype).use(rehypeStringify);
-  return processor.stringify(processor.runSync(root));
-}
-
-// Renders phrasing nodes, such as a bold lead's children, as inline HTML.
-// `render` joins root-level nodes with a line break, which reads as a space
-// between a word and the punctuation after inline code.
-export function inline(lang: Lang, nodes: readonly PhrasingContent[]): string {
-  const html = render(lang, [{ type: 'paragraph', children: [...nodes] }]);
-  return html.replace(/^<p>/, '').replace(/<\/p>$/, '');
-}
-
-// The text of nodes with every mark removed, for a `<title>` or a meta tag.
+// The text of nodes with every mark removed.
 export function plain(nodes: readonly RootContent[]): string {
   return nodes.map((n) => toString(n)).join(' ').replace(/\s+/g, ' ').trim();
 }

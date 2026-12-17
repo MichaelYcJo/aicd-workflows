@@ -1,19 +1,17 @@
-// One commit: the three states of an inspection as buttons, read from the
-// specification's names row, beside an illustrative branch whose commits
-// and verdict line follow the state chosen. Exactly one button is pressed,
-// and only the verdict line is announced when the state changes. Without
-// script the page shows the first state.
+// The certified section's timeline: the three states of a certificate as
+// buttons, each its own name and line, beside an illustrative branch whose
+// commits and verdict line follow the state chosen. Exactly one button is
+// pressed, and only the verdict line is announced when the state changes.
+// Without script the page shows the first state.
 import { useState } from 'react';
-import type { State } from '../lib/spec';
 import type { Commit } from '../i18n/ui';
 
 interface Props {
-  states: State[];
   copy: Commit;
 }
 
-// The colour each state is drawn in, in the states' order: cleared, lapsed,
-// not cleared. The verdict line also writes the state in words.
+// The colour each state is drawn in, in the states' order: certified,
+// lapsed, not certified. The verdict line also writes the state in words.
 const looks = ['cleared', 'lapsed', 'not'] as const;
 
 function Mark({ look }: { look: (typeof looks)[number] }) {
@@ -27,7 +25,7 @@ function Mark({ look }: { look: (typeof looks)[number] }) {
   );
 }
 
-export default function OneCommit({ states, copy }: Props) {
+export default function OneCommit({ copy }: Props) {
   const [at, setAt] = useState(0);
   const look = looks[at] ?? looks[0];
   const verdict = copy.verdicts[at];
@@ -35,7 +33,7 @@ export default function OneCommit({ states, copy }: Props) {
   return (
     <>
       <div className="states" role="group" aria-label={copy.statesLabel}>
-        {states.map((s, i) => (
+        {copy.states.map((s, i) => (
           <button
             key={s.name}
             type="button"
@@ -46,14 +44,14 @@ export default function OneCommit({ states, copy }: Props) {
           >
             <i aria-hidden="true" />
             <b>{s.name}</b>
-            <span className="def">{s.definition}</span>
+            <span className="def">{s.line}</span>
           </button>
         ))}
       </div>
       <div className="graph" data-state={look}>
         <div className="graph-top">
           <span>{copy.branch}</span>
-          <span className="r">{copy.note}</span>
+          <span className="r">{copy.branchNote}</span>
         </div>
         <ol className="commits">
           {copy.commits.map((c) => {

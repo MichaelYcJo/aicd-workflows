@@ -1,12 +1,10 @@
 ---
-// The FAQ: own questions, each answer restating the specification, one of
-// them ending in a link to Your part in place of restating it, one in a
-// link to what a cleared inspection promises in the specification, and a
-// sub-line that links both files of the specification. The first answer
-// stands open.
-import { promisesPart } from '../content/page';
+// The FAQ: own questions, each answered in a few sentences, a question or an
+// answer that names the method or a product filled as every line of copy
+// is. The first answer stands open.
 import { ui } from '../i18n/ui';
-import { langs, specHref, type Lang } from '../lib/spec';
+import type { Lang } from '../lib/spec';
+import Phrase from './Phrase.astro';
 
 interface Props {
   lang: Lang;
@@ -14,7 +12,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].faq;
-const promises = promisesPart(lang).section;
 ---
 
 <section class="section" id="faq" aria-labelledby="faq-heading">
@@ -22,40 +19,16 @@ const promises = promisesPart(lang).section;
     <div class="rv">
       <p class="eyebrow">{t.eyebrow}</p>
       <h2 id="faq-heading">{t.heading}</h2>
-      <p class="sub">
-        {t.sub.before}{
-          langs.map((l, i) => (
-            <>
-              {i > 0 && t.sub.between}
-              <a href={specHref(l)} hreflang={l} lang={l}>
-                {ui[l].languageName}
-              </a>
-            </>
-          ))
-        }{t.sub.after}
-      </p>
     </div>
     <div class="qa rv">
       {
         t.items.map((item, i) => (
           <details open={i === 0}>
-            <summary>{item.q}</summary>
+            <summary>
+              <Phrase lang={lang} phrase={item.q} />
+            </summary>
             <p>
-              {item.a}
-              {item.yourPart && (
-                <>
-                  <a href="#your-part">{item.yourPart.text}</a>
-                  {item.yourPart.after}
-                </>
-              )}
-              {item.promises && (
-                <>
-                  <a href={promises.href} hreflang={lang}>
-                    {item.promises.text}
-                  </a>
-                  {item.promises.after}
-                </>
-              )}
+              <Phrase lang={lang} phrase={item.a} />
             </p>
           </details>
         ))

@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { products } from '../src/content/products';
 import { ui } from '../src/i18n/ui';
 import type { Lang } from '../src/lib/spec';
+import { copies, minWords, sentences } from '../test/copied';
 
 const site = 'https://iadd.akmaios.com';
 
@@ -10,14 +12,28 @@ const pages = [
   { path: '/ko/', lang: 'ko', other: '/', otherLang: 'en', spec: 'iadd.ko.md' },
 ];
 
+const sourceOf = (file: string) => readFileSync(new URL(`../../spec/${file}`, import.meta.url), 'utf8');
+
 // The method's acronym as the specification file's title writes it: the
 // text before the colon of its one depth-1 heading, read from the tree.
 function acronymOf(file: string): string {
-  const source = readFileSync(new URL(`../../spec/${file}`, import.meta.url), 'utf8');
-  const title = /^# ([^:\n]+):/m.exec(source);
+  const title = /^# ([^:\n]+):/m.exec(sourceOf(file));
   expect(title, `the title of spec/${file}`).not.toBeNull();
   return title![1].trim();
 }
+
+// Every sentence of both specification files, cut by the copied-sentence
+// guard's own rule, less a run that holds fewer than its three words once a
+// word with no letter or digit is left out. The guard counts as a word the
+// dot that stands between the two names of the specification's line of
+// language links, and the footer's last line draws the same two names
+// around the same dot as the links to the two pages.
+const specSentences = [...sentences(sourceOf('iadd.md')), ...sentences(sourceOf('iadd.ko.md'))].filter(
+  (s) => s.split(' ').filter((word) => /[\p{L}\p{N}]/u.test(word)).length >= minWords,
+);
+
+// A link to a section of the specification file of the page's language.
+const specLink = (file: string) => new RegExp(`/spec/${file.replaceAll('.', '\\.')}#.+$`);
 
 // Every element whose box ends past the viewport's right edge, leaving out
 // what stands inside a `pre`, which scrolls inside itself.
@@ -99,28 +115,73 @@ for (const p of pages) {
     expect(elsewhere).toEqual([]);
   });
 
-  // The top of the page is the hero, the problem and How it works, in that
-  // order. The hero draws the pull request and the problem the side-by-side,
-  // and nothing of the parts the page dropped stands: no stat row, pill or
-  // product strip, and no station of a diagram.
-  test(`${p.path} opens with the hero, the problem and How it works, with their pictures, and no stat row or station`, async ({
+  // The page holds the sections of `copy.md` in its order, the hero, the
+  // problem, How it works, the certified section, Your part, the products
+  // and the FAQ, and the footer closes it. Its pictures are the pull
+  // request, the side-by-side and the timeline, and nothing of the parts the
+  // page dropped stands: no stat row, pill or product strip, no station of a
+  // diagram, no comparison table, no invariant or principle card and no
+  // final call.
+  test(`${p.path} holds the sections in the order of copy.md, with their pictures, and none of the parts that went`, async ({
     page,
   }) => {
     await page.goto(p.path);
     const order = await page.locator('main > section[id]').evaluateAll((all) => all.map((s) => s.id));
-    expect(order.slice(0, 3)).toEqual(['top', 'problem', 'how']);
+    expect(order).toEqual(['top', 'problem', 'how', 'commit', 'your-part', 'products', 'faq']);
+    for (const id of order.slice(1)) await expect(page.locator(`#${id} h2`), id).toHaveCount(1);
+    // After the skip link and the navigation, the page is its main part and
+    // the footer, in that order.
+    expect(
+      await page.evaluate(() =>
+        [...document.body.children].map((el) => el.tagName).filter((tag) => !['A', 'NAV', 'SCRIPT'].includes(tag)),
+      ),
+    ).toEqual(['MAIN', 'FOOTER']);
     await expect(page.locator('.hero .pr[role="img"]')).toBeVisible();
     await expect(page.locator('#problem .versus > .vs')).toHaveCount(2);
     await expect(page.locator('#problem .versus .ctxbox')).toHaveCount(3);
     await expect(page.locator('#how .steps > li')).toHaveCount(3);
-    for (const gone of ['.stats', '.stat', '.pill', '.strip', '[role="tab"]', '[role="tabpanel"]', '#why']) {
+    await expect(page.locator('#commit .graph')).toBeVisible();
+    for (const gone of [
+      '.stats',
+      '.stat',
+      '.pill',
+      '.strip',
+      '[role="tab"]',
+      '[role="tabpanel"]',
+      '#why',
+      '#differs',
+      'table',
+      '#invariants',
+      '.inv-grid',
+      '.plist',
+      '.final',
+    ]) {
       await expect(page.locator(gone), gone).toHaveCount(0);
     }
-    const spec = new RegExp(`/spec/${p.spec.replaceAll('.', '\\.')}#.+$`);
-    await expect(page.locator('#problem a.more')).toHaveAttribute('href', spec);
+    await expect(page.locator('#problem a.more')).toHaveAttribute('href', specLink(p.spec));
     const links = page.locator('#how a.more');
     await expect(links).toHaveCount(2);
-    for (const link of await links.all()) await expect(link).toHaveAttribute('href', spec);
+    for (const link of await links.all()) await expect(link).toHaveAttribute('href', specLink(p.spec));
+  });
+
+  // The page shows no sentence of either specification file, cut by the
+  // copied-sentence guard's rule: not in its text, nor in its title, its
+  // description or a label read aloud. The guard reads the source; this case
+  // reads what the build made of it.
+  test(`${p.path} shows no sentence of the specification`, async ({ page }) => {
+    await page.goto(p.path);
+    const text = await page.evaluate(() => {
+      const body = document.body.cloneNode(true) as HTMLElement;
+      body.querySelectorAll('script, style').forEach((el) => el.remove());
+      const labels = [...document.querySelectorAll('[aria-label], [alt], [title]')].flatMap((el) =>
+        ['aria-label', 'alt', 'title'].map((a) => el.getAttribute(a) ?? ''),
+      );
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+      return [document.title, description, ...labels, body.textContent ?? ''].join('\n');
+    });
+    expect(text).toContain(ui[p.lang as Lang].hero.heading[0].trim());
+    expect(specSentences.length).toBeGreaterThan(100);
+    expect(copies([{ path: p.path, text }], specSentences)).toEqual([]);
   });
 
   // The hero's h1 is the message, in two tones, at least the size of the
@@ -138,7 +199,7 @@ for (const p of pages) {
     await expect(h1.locator('.soft')).toHaveText(t.heading[1]);
     const size = (selector: string) => page.locator(selector).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     const weight = (selector: string) => page.locator(selector).evaluate((el) => Number(getComputedStyle(el).fontWeight));
-    for (const other of ['#problem-heading', '#how-heading']) {
+    for (const other of ['#problem-heading', '#how-heading', '#commit-heading', '#your-part-heading', '#products-heading', '#faq-heading']) {
       expect(await size('#hero-heading')).toBeGreaterThanOrEqual(await size(other));
       expect(await weight('#hero-heading')).toBeGreaterThan(await weight(other));
     }
@@ -161,45 +222,56 @@ for (const p of pages) {
     await expect(button).toHaveAttribute('href', `https://github.com/MichaelYcJo/iadd-workflows/blob/main/spec/${p.spec}`);
   });
 
-  // The final call to action's heading is the outcome line in its two tones.
-  test(`the final call on ${p.path} draws the outcome line in two tones`, async ({ page }) => {
-    await page.goto(p.path);
-    const t = ui[p.lang as Lang];
-    const final = page.locator('#final-heading');
-    await expect(final).toHaveText(t.headline[0] + t.headline[1]);
-    await expect(final.locator('.soft')).toHaveText(t.headline[1]);
-  });
-
   // A heading in two tones balances its lines, so at phone width none of
   // them ends on one word alone.
   test(`every two-tone heading on ${p.path} balances its lines`, async ({ page }) => {
     await page.goto(p.path);
     const headings = page.locator(':is(h1, h2, h3):has(> .soft)');
-    expect(await headings.count()).toBeGreaterThan(1);
+    expect(await headings.count()).toBeGreaterThan(0);
     const unbalanced = await headings.evaluateAll((all) =>
       all.filter((h) => getComputedStyle(h).textWrapStyle !== 'balance').map((h) => h.id),
     );
     expect(unbalanced).toEqual([]);
   });
 
-  // Your part is a section of its own, directly after How it works, at the
-  // weight of the other main sections. The navigation links it after How it
-  // works, and the FAQ's answer on what is left for the person links it in
-  // place of restating it.
-  test(`Your part on ${p.path} follows How it works at its weight, is linked from the navigation after How it works, and from the FAQ`, async ({
+  // The certified section says what a certificate covers, and its note what
+  // it does not promise, linking the specification's sub-section on it. A
+  // second link leads to the definitions of the states, and the timeline's
+  // buttons name the states in the site's own words.
+  test(`the certified section on ${p.path} says what a certificate covers, and links what it leaves out and the states`, async ({
+    page,
+  }) => {
+    await page.goto(p.path);
+    const t = ui[p.lang as Lang].commit;
+    await expect(page.locator('#commit-heading')).toHaveText(t.heading);
+    await expect(page.locator('#commit .commit-head .sub')).toHaveText(t.text);
+    const note = page.locator('#commit .commit-note');
+    await expect(note).toHaveText(t.note.before + t.note.link + t.note.after);
+    await expect(note.locator('a')).toHaveText(t.note.link);
+    await expect(note.locator('a')).toHaveAttribute('href', specLink(p.spec));
+    await expect(page.locator('#commit a.more')).toHaveAttribute('href', specLink(p.spec));
+    const promises = await note.locator('a').getAttribute('href');
+    const states = await page.locator('#commit a.more').getAttribute('href');
+    expect(promises).not.toBe(states);
+    await showCommit(page);
+    const buttons = stateButtons(page);
+    await expect(buttons).toHaveCount(t.states.length);
+    for (const [k, s] of t.states.entries()) {
+      await expect(buttons.nth(k).locator('b')).toHaveText(s.name);
+      await expect(buttons.nth(k).locator('.def')).toHaveText(s.line);
+    }
+  });
+
+  // Your part is a section of its own, at the weight of the other main
+  // sections, and links what the specification asks of the person.
+  test(`Your part on ${p.path} stands at the weight of the problem, says its text, and links what the specification asks of the person`, async ({
     page,
   }) => {
     await page.goto(p.path);
     const t = ui[p.lang as Lang].yourPart;
-    const order = await page.locator('main > section[id]').evaluateAll((all) => all.map((s) => s.id));
-    expect(order.slice(order.indexOf('how'), order.indexOf('how') + 2)).toEqual(['how', 'your-part']);
-    const nav = await page.locator('.nav-links a').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
-    const how = nav.indexOf('#how');
-    expect(nav.slice(how, how + 2)).toEqual(['#how', '#your-part']);
     await expect(page.locator('.nav-links a[href="#your-part"]')).toHaveText(t.nav);
-    const heading = page.locator('#your-part-heading');
-    await expect(heading).toHaveText(t.heading.join(''));
-    await expect(heading.locator('.soft')).toHaveText(t.heading[1]);
+    await expect(page.locator('#your-part-heading')).toHaveText(t.heading);
+    await expect(page.locator('#your-part .sub')).toHaveText(t.text);
     const style = (selector: string) =>
       page.locator(selector).evaluate((el) => {
         const s = getComputedStyle(el);
@@ -207,18 +279,31 @@ for (const p of pages) {
       });
     expect(await style('#your-part')).toEqual(await style('#problem'));
     expect(await style('#your-part-heading')).toEqual(await style('#problem-heading'));
-    const parts = page.locator('#your-part .yours li');
-    await expect(parts).toHaveCount(t.body.parts.length);
-    for (const [k, part] of t.body.parts.entries()) {
-      await expect(parts.nth(k).locator('h3')).toHaveText(part.title);
-      await expect(parts.nth(k).locator('p')).toHaveText(part.text);
+    await expect(page.locator('#your-part .more')).toHaveAttribute('href', specLink(p.spec));
+  });
+
+  // The products section names each product of `products.ts`, in its order,
+  // linked to its repository, with its own line, and the footer links each
+  // too. The FAQ holds each question of the copy, and the footer's line
+  // names the method as the title does.
+  test(`the products, the FAQ and the footer on ${p.path} hold the copy, and the products' links`, async ({ page }) => {
+    await page.goto(p.path);
+    const t = ui[p.lang as Lang];
+    const cards = page.locator('#products .prod');
+    await expect(cards).toHaveCount(products.length);
+    for (const [k, product] of products.entries()) {
+      await expect(cards.nth(k).locator('h3 a')).toHaveText(product.name);
+      await expect(cards.nth(k).locator('h3 a')).toHaveAttribute('href', product.href);
+      await expect(cards.nth(k).locator('p')).toHaveText(t.products.lines[product.name]);
     }
-    await expect(page.locator('#your-part .grows')).toHaveText(`${t.body.grows.lead} ${t.body.grows.text}`);
-    await expect(page.locator('#your-part .more')).toHaveAttribute(
-      'href',
-      p.lang === 'ko' ? /\/spec\/iadd\.ko\.md#.+$/ : /\/spec\/iadd\.md#.+$/,
+    await expect(page.locator('#products .prod-note')).toContainText(acronymOf(p.spec));
+    await expect(page.locator('#faq details')).toHaveCount(t.faq.items.length);
+    await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
+    const footerProducts = await page.locator('.footer .cols > div:nth-child(3) a').evaluateAll((all) =>
+      all.map((a) => [a.textContent, a.getAttribute('href')]),
     );
-    await expect(page.locator('#faq a[href="#your-part"]')).toHaveCount(1);
+    expect(footerProducts).toEqual(products.map((product) => [product.name, product.href]));
+    await expect(page.locator('.footer .footer-line')).toContainText(acronymOf(p.spec));
   });
 
   // From the width where the navigation shows its links up to the one where
@@ -286,35 +371,6 @@ for (const p of pages) {
     await expect(buttons.nth(1)).toHaveAttribute('aria-pressed', 'true');
   });
 
-  // At 900px and below §3's table is labelled rows, each cell showing its
-  // column's header before it.
-  test(`§3's table on ${p.path} is labelled rows at 390px and 480px, and a table at 1280px`, async ({ page }) => {
-    const cells = page.locator('#differs td');
-    for (const width of [390, 480]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(p.path);
-      await expect(page.locator('#differs thead')).toBeHidden();
-      const shown = await cells.evaluateAll((all) =>
-        all.map((td) => [
-          getComputedStyle(td).display,
-          getComputedStyle(td, '::before').content,
-          td.getAttribute('data-label'),
-          (td as HTMLTableCellElement).cellIndex,
-        ]),
-      );
-      expect(shown.length).toBeGreaterThan(4);
-      for (const [display, before, label, index] of shown) {
-        expect(display).toBe('block');
-        // The first cell names the row and stands as its heading.
-        if (index !== 0) expect(before).toBe(JSON.stringify(label));
-      }
-    }
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(p.path);
-    await expect(page.locator('#differs thead')).toBeVisible();
-    expect([...new Set(await cells.evaluateAll((all) => all.map((td) => getComputedStyle(td).display)))]).toEqual(['table-cell']);
-  });
-
   // At 900px and below each part drawn in two columns stands in one: each
   // of its pieces starts at the left edge of the one before, and below it.
   test(`at 390px each two-column part of ${p.path} stacks`, async ({ page }) => {
@@ -325,8 +381,7 @@ for (const p of pages) {
       '#problem .pair > .ctxbox',
       '#how .steps > li',
       '#commit .commit-head, #commit .states, #commit .graph',
-      '#invariants .inv-grid > li',
-      '#invariants .plist > li',
+      '#your-part .head > *',
       '#products .prods > li',
       '#faq .faq > *',
     ]) {
@@ -337,19 +392,6 @@ for (const p of pages) {
         expect(b.top, parts).toBeGreaterThanOrEqual(a.bottom - 1);
       }
     }
-  });
-
-  test(`at 390px ${p.path} leaves out the principles' sentences, and shows them at 1280px`, async ({ page }) => {
-    const parts = ['#invariants .plist .first'];
-    await page.setViewportSize({ width: 390, height: 900 });
-    await page.goto(p.path);
-    for (const part of parts) {
-      expect(await page.locator(part).count()).toBeGreaterThan(1);
-      for (const el of await page.locator(part).all()) await expect(el).toBeHidden();
-    }
-    await expect(page.locator('#invariants .plist b').first()).toBeVisible();
-    await page.setViewportSize({ width: 1280, height: 900 });
-    for (const part of parts) for (const el of await page.locator(part).all()) await expect(el).toBeVisible();
   });
 
   test(`the merge button on ${p.path} rings three times and stops`, async ({ page }) => {
