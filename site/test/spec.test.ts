@@ -6,8 +6,6 @@ import {
   findSection,
   inline,
   itemsOf,
-  leadOf,
-  lineOf,
   parseSpec,
   plain,
   productsOf,
@@ -17,33 +15,28 @@ import {
   specHref,
   specOf,
   statesOf,
-  stationsOf,
-  stepsOf,
   tableOf,
   titleOf,
-  tonesOf,
   type Lang,
 } from '../src/lib/spec';
 import {
   asksPart,
   differsPart,
   headings,
-  howPart,
-  invariantCount,
   invariantsPart,
   linePart,
+  linkTo,
   meta,
   namePart,
   principlesPart,
   productsPart,
   promisesPart,
   rows,
-  stations,
+  spans,
   statesPart,
-  tones,
-  whyPart,
 } from '../src/content/page';
-import { count, listSeparator, ui } from '../src/i18n/ui';
+import { products } from '../src/content/products';
+import { count, ui, type Phrase } from '../src/i18n/ui';
 
 const sources: Record<Lang, string> = { en: enSource, ko: koSource };
 const files: Record<Lang, string> = { en: 'spec/iadd.md', ko: 'spec/iadd.ko.md' };
@@ -183,37 +176,10 @@ describe('render', () => {
 });
 
 describe('the line', () => {
-  const fixture = (line: string) => parseSpec(`# T\n\n## P\n\n**Lead.** ${line}\n\nMore.\n`, 'spec/iadd.md');
-
-  it('cuts the italic line of the first paragraph at its first colon', () => {
-    const spec = fixture('*A name: the claim here: and on.*');
-    expect(lineOf(findSection(spec, 'P').nodes, spec.file)).toEqual({ name: 'A name', claim: 'the claim here: and on.' });
-  });
-
-  it('throws where the first paragraph holds no italic line, naming the file', () => {
-    const spec = fixture('No italic here.');
-    expect(() => lineOf(findSection(spec, 'P').nodes, spec.file)).toThrow(
-      'spec/iadd.md: the section’s first paragraph holds no italic line',
-    );
-  });
-
-  it('throws where the italic line holds no colon, or nothing on one side of it', () => {
-    const none = fixture('*A name and a claim.*');
-    expect(() => lineOf(findSection(none, 'P').nodes, none.file)).toThrow(
-      'spec/iadd.md: the italic line “A name and a claim.” holds no colon',
-    );
-    const empty = fixture('*A name:*');
-    expect(() => lineOf(findSection(empty, 'P').nodes, empty.file)).toThrow(
-      'spec/iadd.md: the italic line “A name:” is not cut into a name and a claim at its colon',
-    );
-  });
-
   for (const lang of langs) {
-    it(`reads the ${lang} line: its paragraph as plain text, its lead, and the name before its colon`, () => {
+    it(`reads the ${lang} line: its paragraph as plain text, and its lead`, () => {
       const line = linePart(lang);
-      expect(line.name.length).toBeGreaterThan(0);
-      expect(line.name).not.toContain(':');
-      expect(line.text).toContain(`${line.name}: `);
+      expect(line.lead.length).toBeGreaterThan(0);
       expect(line.text.startsWith(line.lead)).toBe(true);
       expect(line.text).not.toMatch(/[*_<>]/);
       expect(line.section).toEqual(section(lang, headings.line[lang]));
@@ -227,41 +193,7 @@ describe('the line', () => {
   });
 });
 
-describe('the two tones', () => {
-  it('cuts a line where its declared words begin', () => {
-    expect(tonesOf('one two three', 'two three', 'spec/iadd.md', 'p')).toEqual(['one ', 'two three']);
-  });
-
-  it('throws where the line does not hold the words, naming the file, the part and the words', () => {
-    expect(() => tonesOf('one two', 'three', 'spec/iadd.md', 'line')).toThrow(
-      'spec/iadd.md: the part "line" splits its line at “three”, which the line holds 0 times, and exactly once is needed',
-    );
-  });
-
-  it('throws where the line holds the words twice', () => {
-    expect(() => tonesOf('a b a b', 'a b', 'spec/iadd.ko.md', 'line')).toThrow(
-      'spec/iadd.ko.md: the part "line" splits its line at “a b”, which the line holds 2 times, and exactly once is needed',
-    );
-  });
-});
-
 describe('the counts', () => {
-  for (const lang of langs) {
-    it(`counts the ${lang} invariants as the length of their list`, () => {
-      const items = itemsOf(section(lang, headings.invariants[lang]).nodes, files[lang]);
-      expect(invariantCount(lang)).toBe(items.length);
-      expect(items.length).toBeGreaterThan(1);
-    });
-  }
-
-  it('follows the list when an item goes', () => {
-    const heading = headings.invariants.en;
-    const spec = parseSpec(`# T\n\n## 5. ${heading}\n\n1. **One.** a\n2. **Two.** b\n3. **Three.** c\n`, 'spec/iadd.md');
-    expect(invariantCount('en', spec)).toBe(3);
-    const fewer = parseSpec(`# T\n\n## 5. ${heading}\n\n1. **One.** a\n2. **Two.** b\n`, 'spec/iadd.md');
-    expect(invariantCount('en', fewer)).toBe(2);
-  });
-
   it('writes a number as each language writes it in a phrase', () => {
     expect([2, 7, 11].map((n) => count('en', n))).toEqual(['two', 'seven', 'eleven']);
     expect([2, 7, 11].map((n) => count('ko', n))).toEqual(['두', '일곱', '열한']);
@@ -269,13 +201,6 @@ describe('the counts', () => {
     expect(count('ko', 40)).toBe('40');
   });
 
-  it('joins a list as each language joins it', () => {
-    const joined = (lang: Lang, items: string[]) => items.map((x, i) => x + listSeparator(lang, i, items.length)).join('');
-    expect(joined('en', ['a', 'b'])).toBe('a and b');
-    expect(joined('en', ['a', 'b', 'c'])).toBe('a, b and c');
-    expect(joined('ko', ['a', 'b', 'c'])).toBe('a, b, c');
-    expect(joined('en', ['a'])).toBe('a');
-  });
 });
 
 describe('the products', () => {
@@ -320,106 +245,6 @@ describe('the products', () => {
       expect(p.harness.length).toBeGreaterThan(0);
       expect(p.definition.length).toBeGreaterThan(0);
     }
-  });
-});
-
-describe('the diagram’s steps', () => {
-  const diagram = '# T\n\n## P\n\n```\na ─▶ b c ─▶ d\n     ▲\n     └─ a caption\n```\n\nAfter.\n';
-
-  it('splits the diagram’s first line at each arrow', () => {
-    const spec = parseSpec(diagram, 'spec/iadd.md');
-    expect(stepsOf(findSection(spec, 'P').nodes, spec.file)).toEqual(['a', 'b c', 'd']);
-  });
-
-  it('throws where the first line yields fewer than two steps, naming the file and the count', () => {
-    const spec = parseSpec(diagram.replace('a ─▶ b c ─▶ d', 'a alone'), 'spec/iadd.md');
-    expect(() => stepsOf(findSection(spec, 'P').nodes, spec.file)).toThrow(
-      'spec/iadd.md: the diagram’s first line yields 1 step, and at least two are needed',
-    );
-  });
-
-  it('throws where the section holds no diagram', () => {
-    const spec = parseSpec('# T\n\n## P\n\nNo diagram.\n', 'spec/iadd.md');
-    expect(() => stepsOf(findSection(spec, 'P').nodes, spec.file)).toThrow('spec/iadd.md: the section holds no diagram');
-  });
-});
-
-describe('the stations', () => {
-  const steps = ['a', 'b', 'c', 'd'];
-  const station = (...s: string[]) => ({ steps: s });
-
-  it('returns the stations where their steps, joined in order, are the diagram’s', () => {
-    const stations = [station('a', 'b'), station('c'), station('d')];
-    expect(stationsOf(stations, steps, 'spec/iadd.md')).toBe(stations);
-  });
-
-  it('throws on a renamed step, naming the file and the step', () => {
-    expect(() => stationsOf([station('a', 'b'), station('x'), station('d')], steps, 'spec/iadd.md')).toThrow(
-      'spec/iadd.md: the diagram’s step 3 reads “c”, and the stations name “x” there',
-    );
-  });
-
-  it('throws on a step the diagram adds, naming the file and the step', () => {
-    expect(() => stationsOf([station('a', 'b'), station('c')], steps, 'spec/iadd.ko.md')).toThrow(
-      'spec/iadd.ko.md: the diagram’s step 4 reads “d”, and no station names it',
-    );
-  });
-
-  it('throws on a step the diagram drops, naming the step', () => {
-    expect(() => stationsOf([station('a', 'b'), station('c', 'd', 'e')], steps, 'spec/iadd.md')).toThrow(
-      'spec/iadd.md: the stations name “e” after the diagram’s last step',
-    );
-  });
-
-  it('throws on steps in another order', () => {
-    expect(() => stationsOf([station('b', 'a'), station('c', 'd')], steps, 'spec/iadd.md')).toThrow(
-      'spec/iadd.md: the diagram’s step 1 reads “a”, and the stations name “b” there',
-    );
-  });
-
-  it('throws on a station that stands for no step, naming the station', () => {
-    expect(() => stationsOf([station('a', 'b'), station(), station('c', 'd')], steps, 'spec/iadd.md')).toThrow(
-      'spec/iadd.md: station 2 stands for no step of the diagram',
-    );
-  });
-
-  for (const lang of langs) {
-    it(`reads the ${lang} diagram, and its stations name its steps in order`, () => {
-      const how = howPart(lang);
-      const diagram = stepsOf(section(lang, headings.how[lang]).nodes, files[lang]);
-      expect(diagram.length).toBeGreaterThan(how.stations.length);
-      expect(how.stations.flatMap((s) => s.steps)).toEqual(diagram);
-      expect(how.section).toEqual(section(lang, headings.how[lang]));
-      // The heading is the diagram's own, so the section's link leads to the
-      // diagram and not to a section that holds it under a sub-heading.
-      const types = how.section.nodes.map((n) => n.type);
-      expect(types).toContain('code');
-      expect(types.slice(0, types.indexOf('code'))).not.toContain('heading');
-    });
-
-    it(`fails the ${lang} part where a step of the diagram is renamed or added`, () => {
-      const [first] = stations[lang][0].steps;
-      const renamed = sources[lang].replace(`${first} ─▶`, `${first}s ─▶`);
-      expect(renamed).not.toBe(sources[lang]);
-      expect(() => howPart(lang, parseSpec(renamed, files[lang]))).toThrow(
-        `${files[lang]}: the diagram’s step 1 reads “${first}s”, and the stations name “${first}” there`,
-      );
-      const last = stations[lang].at(-1)!.steps.at(-1)!;
-      const added = sources[lang].replace(`─▶ ${last}`, `─▶ ${last} ─▶ more`);
-      expect(added).not.toBe(sources[lang]);
-      expect(() => howPart(lang, parseSpec(added, files[lang]))).toThrow('and no station names it');
-    });
-
-    it(`gives each ${lang} station its own copy and its own panel`, () => {
-      expect(ui[lang].how.stations).toHaveLength(stations[lang].length);
-      expect(ui[lang].how.panels).toHaveLength(stations[lang].length);
-    });
-  }
-
-  it('throws where the section holds no diagram, naming the file', () => {
-    const heading = headings.how.en;
-    const spec = parseSpec(`# T\n\n## 1. A\n\n### ${heading}\n\nNo diagram.\n`, 'spec/iadd.md');
-    expect(() => howPart('en', spec)).toThrow('spec/iadd.md: the section holds no diagram');
   });
 });
 
@@ -526,54 +351,6 @@ describe('the first sentence of an item', () => {
   });
 });
 
-describe('Why', () => {
-  const fixture = (first: string) => parseSpec(`# T\n\n## P\n\n${first}\n\nMore.\n`, 'spec/iadd.md');
-
-  it('reads the bold lead that opens the section’s first paragraph', () => {
-    const spec = fixture('**A lead of `three` words.** And a body.');
-    expect(leadOf(findSection(spec, 'P').nodes, spec.file)).toBe('A lead of three words.');
-  });
-
-  it('throws where the first paragraph opens with no bold lead, naming the file', () => {
-    const spec = fixture('No lead. **Bold later.**');
-    expect(() => leadOf(findSection(spec, 'P').nodes, spec.file)).toThrow(
-      'spec/iadd.md: the section’s first paragraph opens with no bold lead',
-    );
-  });
-
-  for (const lang of langs) {
-    it(`reads the ${lang} heading in two tones and the reasons under it`, () => {
-      const why = whyPart(lang);
-      expect(why.section).toEqual(section(lang, headings.why[lang]));
-      expect(why.heading[1]).toBe(tones.why[lang]);
-      expect(why.heading[0].length).toBeGreaterThan(0);
-      expect(why.heading.join('')).toBe(leadOf(why.section.nodes, files[lang]));
-      expect(why.reasons).toEqual(itemsOf(section(lang, headings.reasons[lang]).nodes, files[lang]));
-      expect(why.reasons.length).toBeGreaterThan(1);
-    });
-
-    it(`reads the ${lang} reasons from the sub-section, not from a list that stands before it`, () => {
-      const { reasons } = whyPart(lang);
-      const lead = whyPart(lang).heading.join('');
-      const before = sources[lang].replace(`**${lead}**`, `**${lead}**\n\n1. **An earlier list.** Its body.\n\nAfter the list.`);
-      expect(before).not.toBe(sources[lang]);
-      const read = whyPart(lang, parseSpec(before, files[lang])).reasons;
-      expect(read.map((r) => plain(r.body))).toEqual(reasons.map((r) => plain(r.body)));
-    });
-
-    it(`fails the ${lang} heading where the specification drops or repeats its declared words`, () => {
-      const lead = whyPart(lang).heading.join('');
-      const dropped = sources[lang].replace(`**${lead}**`, `**${whyPart(lang).heading[0]}reworded.**`);
-      expect(dropped).not.toBe(sources[lang]);
-      expect(() => whyPart(lang, parseSpec(dropped, files[lang]))).toThrow(
-        `${files[lang]}: the part "why" splits its line at “${tones.why[lang]}”, which the line holds 0 times`,
-      );
-      const twice = sources[lang].replace(`**${lead}**`, `**${lead} ${tones.why[lang]}**`);
-      expect(() => whyPart(lang, parseSpec(twice, files[lang]))).toThrow('which the line holds 2 times');
-    });
-  }
-});
-
 describe('the title', () => {
   const fixture = (source: string) => parseSpec(source, 'spec/iadd.md');
 
@@ -618,6 +395,69 @@ describe('the title', () => {
       expect(words.map((w) => w.initial).join('')).toBe(acronym);
     });
   }
+});
+
+describe('the method’s name and the products in a line of copy', () => {
+  const line: Phrase = ['Read ', { method: 'acronym' }, ' (', { method: 'name' }, '), run by ', { product: 'Owlery' }, '.'];
+
+  for (const lang of langs) {
+    it(`fills the ${lang} line with the acronym and the name of the title, and links each product`, () => {
+      const { acronym, name } = titleOf(specOf(lang));
+      expect(spans(lang, line)).toEqual([
+        { text: 'Read ' },
+        { text: acronym },
+        { text: ' (' },
+        { text: name },
+        { text: '), run by ' },
+        { text: 'Owlery', href: 'https://github.com/MichaelYcJo/owlery' },
+        { text: '.' },
+      ]);
+    });
+  }
+
+  it('takes a renamed method from the title, with no edit of the line', () => {
+    const renamed = parseSpec(enSource.replace(/^# .*$/m, '# ABCD: Another Bright Coding Discipline'), 'spec/iadd.md');
+    expect(spans('en', line, renamed).slice(1, 4).map((s) => s.text)).toEqual(['ABCD', ' (', 'Another Bright Coding Discipline']);
+  });
+
+  it('fails a line where the title’s initials do not spell its acronym, naming both spellings', () => {
+    const wrong = parseSpec(enSource.replace(/^# .*$/m, '# ABCD: Independent AI-Driven Development'), 'spec/iadd.md');
+    expect(() => spans('en', line, wrong)).toThrow(
+      'spec/iadd.md: the initials “IADD” of the title’s name do not spell its acronym “ABCD”',
+    );
+  });
+
+  for (const lang of langs) {
+    it(`names each product once in the ${lang} hero’s line under the buttons, linked to its repository`, () => {
+      const named = spans(lang, ui[lang].hero.under).filter((s) => s.href);
+      expect(named).toEqual(products.map((p) => ({ text: p.name, href: p.href })));
+    });
+
+    it(`names the method in the ${lang} hero’s text by the title’s acronym and name`, () => {
+      const pieces = ui[lang].hero.text.filter((p) => typeof p !== 'string');
+      expect(pieces).toEqual([{ method: 'acronym' }, { method: 'name' }]);
+    });
+  }
+});
+
+describe('the links the problem and How it works carry', () => {
+  for (const lang of langs) {
+    for (const part of ['differs', 'principles', 'invariants'] as const) {
+      it(`links ${part} in the ${lang} file at the anchor of its heading`, () => {
+        const found = section(lang, headings[part][lang]);
+        expect(anchors(lang).has(found.anchor)).toBe(true);
+        expect(linkTo(lang, part)).toBe(`${base}${files[lang].replace('spec/', '')}#${found.anchor}`);
+      });
+    }
+  }
+
+  it('fails a link whose heading is renamed, naming the file and the heading', () => {
+    const heading = headings.differs.en;
+    const renamed = withHeading(enSource, heading, (line) => `${line} again`);
+    expect(() => linkTo('en', 'differs', parseSpec(renamed, 'spec/iadd.md'))).toThrow(
+      `spec/iadd.md: the heading "${heading}" matched 0 headings, and exactly one must match`,
+    );
+  });
 });
 
 describe('Your part', () => {
@@ -767,7 +607,6 @@ describe('the headings that state a count', () => {
         expect(heading(n).join('').toLowerCase()).toContain(count(lang, n));
         expect(heading(n + 1).join('').toLowerCase()).toContain(count(lang, n + 1));
       }
-      expect(invariantCount(lang)).toBe(invariantsPart(lang).items.length);
     });
   }
 });
@@ -785,7 +624,7 @@ describe('the Korean copy', () => {
       else if (value && typeof value === 'object') Object.values(value).forEach(walk);
     };
     walk(ui.ko);
-    expect(strings.length).toBeGreaterThan(300);
+    expect(strings.length).toBeGreaterThan(150);
     expect(strings.filter((s) => s.includes('당신'))).toEqual([]);
   });
 });

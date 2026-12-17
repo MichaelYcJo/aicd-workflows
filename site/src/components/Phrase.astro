@@ -1,0 +1,17 @@
+---
+// A line of copy whose pieces name the method or a product: the method's
+// acronym and name filled from the specification's title, and each product's
+// name linked to its repository (`spans`).
+import { spans } from '../content/page';
+import type { Phrase } from '../i18n/ui';
+import type { Lang } from '../lib/spec';
+
+interface Props {
+  lang: Lang;
+  phrase: Phrase;
+}
+
+const { lang, phrase } = Astro.props;
+---
+
+{spans(lang, phrase).map((s) => (s.href ? <a href={s.href}>{s.text}</a> : s.text))}

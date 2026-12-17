@@ -1,8 +1,8 @@
 ---
-// A home page, in one language: the navigation, the hero, the product strip,
-// How it works, Your part, Why, One commit, How IADD differs, the invariants
-// and the principles, the products, the FAQ, the final call to action and
-// the footer.
+// A home page, in one language: the navigation, the hero, the problem, How
+// it works, Your part, One commit, How IADD differs, the invariants and the
+// principles, the products, the FAQ, the final call to action and the
+// footer.
 import Base from '../layouts/Base.astro';
 import { meta } from '../content/page';
 import { ui } from '../i18n/ui';
@@ -16,9 +16,8 @@ import Footer from './Footer.astro';
 import Header, { type NavLink } from './Header.astro';
 import Hero from './Hero.astro';
 import How from './How.astro';
+import Problem from './Problem.astro';
 import Products from './Products.astro';
-import Strip from './Strip.astro';
-import Why from './Why.astro';
 import YourPart from './YourPart.astro';
 
 interface Props {
@@ -30,13 +29,12 @@ const { title, description } = meta(lang);
 const t = ui[lang];
 
 // The sections the navigation links, in the page's order, each with its
-// label. The hero's second button leads to the first of them. *How IADD
-// differs* stands between One commit and the invariants, unlinked, as the
-// mockup's navigation leaves it out.
+// label. The hero's second button leads to the first of them. The problem,
+// which follows the hero, and *How IADD differs*, which stands between One
+// commit and the invariants, are left unlinked.
 const sections: NavLink[] = [
   { id: 'how', label: t.how.nav },
   { id: 'your-part', label: t.yourPart.nav },
-  { id: 'why', label: t.why.nav },
   { id: 'commit', label: t.commit.nav },
   { id: 'invariants', label: t.invariants.nav },
   { id: 'products', label: t.products.nav },
@@ -48,10 +46,9 @@ const sections: NavLink[] = [
   <Header lang={lang} sections={sections} current={lang} logoHref="#top" />
   <main id="main">
     <Hero lang={lang} next={sections[0]} />
-    <Strip lang={lang} />
+    <Problem lang={lang} />
     <How lang={lang} />
     <YourPart lang={lang} />
-    <Why lang={lang} />
     <Commit lang={lang} />
     <Differs lang={lang} />
     <Contract lang={lang} />

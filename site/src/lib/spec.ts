@@ -3,13 +3,10 @@
 // cannot see `../spec/` fails with the path named rather than rendering
 // an empty page.
 import type {
-  Code,
-  Emphasis,
   Heading,
   InlineCode,
   Link,
   List,
-  Paragraph,
   PhrasingContent,
   Root,
   RootContent,
@@ -113,46 +110,6 @@ export function specOf(lang: Lang): Spec {
   return specs[lang];
 }
 
-// The steps of the first diagram among the nodes: its first line split at
-// each `─▶`.
-export function stepsOf(nodes: readonly RootContent[], file: string): string[] {
-  const diagram = nodes.find((n): n is Code => n.type === 'code');
-  if (!diagram) throw new Error(`${file}: the section holds no diagram`);
-  const [first] = diagram.value.split('\n');
-  const steps = first
-    .split('─▶')
-    .map((part) => part.trim())
-    .filter(Boolean);
-  if (steps.length < 2) {
-    const count = `${steps.length} step${steps.length === 1 ? '' : 's'}`;
-    throw new Error(`${file}: the diagram’s first line yields ${count}, and at least two are needed`);
-  }
-  return steps;
-}
-
-// Stations that each stand for one or more of the diagram's steps, returned
-// as given where their steps, joined in order, are the diagram's steps in
-// order. Otherwise it throws, naming the file and the first step that
-// differs, so a step renamed, added, dropped or moved in the specification
-// fails the build until the stations follow it.
-export function stationsOf<S extends { steps: readonly string[] }>(
-  stations: S[],
-  steps: readonly string[],
-  file: string,
-): S[] {
-  stations.forEach((s, k) => {
-    if (s.steps.length === 0) throw new Error(`${file}: station ${k + 1} stands for no step of the diagram`);
-  });
-  const named = stations.flatMap((s) => s.steps);
-  const differs = steps.findIndex((step, i) => named[i] !== step);
-  const at = differs >= 0 ? differs : named.length > steps.length ? steps.length : -1;
-  if (at < 0) return stations;
-  const [want, got] = [steps[at], named[at]];
-  if (want === undefined) throw new Error(`${file}: the stations name “${got}” after the diagram’s last step`);
-  if (got === undefined) throw new Error(`${file}: the diagram’s step ${at + 1} reads “${want}”, and no station names it`);
-  throw new Error(`${file}: the diagram’s step ${at + 1} reads “${want}”, and the stations name “${got}” there`);
-}
-
 export interface TitleWord {
   // The word's first letter, and the rest of it.
   initial: string;
@@ -196,41 +153,6 @@ export function titleOf(spec: Spec): Title {
     throw new Error(`${spec.file}: the initials “${initials}” of the title’s name do not spell its acronym “${acronym}”`);
   }
   return { acronym, name, words };
-}
-
-export interface Line {
-  // The words before the first colon of the italic line.
-  name: string;
-  // The words after it.
-  claim: string;
-}
-
-// The italic line of the section's first paragraph, cut at its first colon.
-export function lineOf(nodes: readonly RootContent[], file: string): Line {
-  const paragraph = nodes.find((n): n is Paragraph => n.type === 'paragraph');
-  const italic = paragraph?.children.find((n): n is Emphasis => n.type === 'emphasis');
-  if (!italic) throw new Error(`${file}: the section’s first paragraph holds no italic line`);
-  const text = toString(italic).replace(/\s+/g, ' ').trim();
-  const colon = text.indexOf(':');
-  if (colon < 0) throw new Error(`${file}: the italic line “${text}” holds no colon`);
-  const name = text.slice(0, colon).trim();
-  const claim = text.slice(colon + 1).trim();
-  if (!name || !claim) throw new Error(`${file}: the italic line “${text}” is not cut into a name and a claim at its colon`);
-  return { name, claim };
-}
-
-// A line cut where `words` begins, for the two tones the page draws it in.
-// The line must hold `words` exactly once, so a reworded line fails the
-// build, naming the part and the words, rather than shading other words.
-export function tonesOf(text: string, words: string, file: string, part: string): [string, string] {
-  const at = text.indexOf(words);
-  const times = at < 0 ? 0 : text.split(words).length - 1;
-  if (times !== 1) {
-    throw new Error(
-      `${file}: the part "${part}" splits its line at “${words}”, which the line holds ${times} times, and exactly once is needed`,
-    );
-  }
-  return [text.slice(0, at), text.slice(at)];
 }
 
 export interface Product {
@@ -318,14 +240,6 @@ export function itemsOf(nodes: readonly RootContent[], file: string): Item[] {
     const paragraph = body[0]?.type === 'paragraph' ? body[0] : undefined;
     return { n, lead: strong.children, body, first: paragraph ? firstSentence(paragraph.children) : [] };
   });
-}
-
-// The bold lead that opens the section's first paragraph, as plain text.
-export function leadOf(nodes: readonly RootContent[], file: string): string {
-  const paragraph = nodes.find((n): n is Paragraph => n.type === 'paragraph');
-  const strong = paragraph?.children[0];
-  if (strong?.type !== 'strong') throw new Error(`${file}: the section’s first paragraph opens with no bold lead`);
-  return toString(strong).replace(/\s+/g, ' ').trim();
 }
 
 export interface TableOf {

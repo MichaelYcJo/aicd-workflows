@@ -1,11 +1,11 @@
 ---
-// The hero: the line's name as a pill, the method's name read from the
-// specification's title as the h1, the own lede, which opens with the outcome
-// line, the buttons, the stat row, and the pull request an illustrative
-// run ends in, drawn as one image.
-import { invariantCount, linePart, namePart, productsPart } from '../content/page';
-import { listSeparator, ui } from '../i18n/ui';
+// The hero: the message as the h1, in two tones, the text that says what the
+// method is, with its name filled from the specification's title, the
+// buttons, the line that names the products, and the pull request an
+// illustrative run ends in, drawn as one image.
+import { ui } from '../i18n/ui';
 import { specHref, type Lang } from '../lib/spec';
+import Phrase from './Phrase.astro';
 
 interface Props {
   lang: Lang;
@@ -14,25 +14,18 @@ interface Props {
 }
 
 const { lang, next } = Astro.props;
-const t = ui[lang];
+const t = ui[lang].hero;
 const c = t.card;
-const line = linePart(lang);
-const { words } = namePart(lang);
-const { products } = productsPart(lang);
-const stats = [...t.stats, { value: String(invariantCount(lang)), label: t.invariantsLabel }];
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-heading">
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="intro">
-      <a class="pill" href={line.section.href} hreflang={lang}
-        ><b>{line.name}</b> {t.pillTag} <span class="arrow" aria-hidden="true">→</span></a
-      >
-      <h1 id="hero-heading" lang={lang === 'ko' ? 'en' : undefined}>{words.map((w) => (<><span class="initial">{w.initial}</span><span class="rest">{w.rest}</span>{w.sep}</>))}</h1>
-      <p class="lede">{t.headline[0]}{t.headline[1]} {t.lede.before}<strong>{t.lede.strong}</strong>{t.lede.after}</p>
+      <h1 id="hero-heading">{t.heading[0]}<span class="soft">{t.heading[1]}</span></h1>
+      <p class="lede"><Phrase lang={lang} phrase={t.text} /></p>
       <div class="cta">
-        <a class="btn btn-primary" href={specHref(lang)} hreflang={lang}>{t.readSpec}</a>
+        <a class="btn btn-primary" href={specHref(lang)} hreflang={lang}>{ui[lang].readSpec}</a>
         {
           next && (
             <a class="btn btn-ghost" href={`#${next.id}`}>
@@ -41,27 +34,8 @@ const stats = [...t.stats, { value: String(invariantCount(lang)), label: t.invar
           )
         }
       </div>
-      <p class="under">
-        {t.under.before}{
-          products.map((p, i) => (
-            <>
-              <a href={p.href}>{p.name}</a>
-              {listSeparator(lang, i, products.length)}
-            </>
-          ))
-        }{t.under.after}
-      </p>
+      <p class="under"><Phrase lang={lang} phrase={t.under} /></p>
     </div>
-    <ul class="stats">
-      {
-        stats.map((s) => (
-          <li class="stat">
-            <span class="v">{s.value}</span>
-            <span class="k">{s.label}</span>
-          </li>
-        ))
-      }
-    </ul>
     <div class="pr" role="img" aria-label={c.alt}>
       <div class="pr-top">
         <span class="dots"><i></i><i></i><i></i></span><span>{c.top}</span><span class="r">{c.branch}</span>

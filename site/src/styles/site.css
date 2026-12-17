@@ -3,13 +3,11 @@
  * shadow and motion duration comes from `tokens.css`; line widths, the sizes
  * and offsets of drawn marks, column tracks, line heights, letter spacing and
  * the breakpoints stand here. The breakpoints are 1080px, at and below which
- * the hero stacks and How it works draws its stations as a list; 900px, at
- * and below which every two-column part stacks, §3's table becomes labelled
- * rows, and the navigation keeps only the logo, the language switch and its
- * button; and 560px, at and below which the navigation's button, the hero's
- * stat row, the less needed lines of its card, the reasons' bodies and the
- * principles' sentences are not shown, and a station's record stands under
- * its title.
+ * the hero stacks; 900px, at and below which every two-column part and How
+ * it works' steps stack, §3's table becomes labelled rows, and the
+ * navigation keeps only the logo, the language switch and its button; and
+ * 560px, at and below which the navigation's button, the less needed lines
+ * of the hero's card and the principles' sentences are not shown.
  */
 *,
 *::before,
@@ -287,64 +285,17 @@ a:hover > .arrow {
   align-items: center;
 }
 
-.hero .intro {
-  align-self: end;
-}
-
-.hero .stats {
-  align-self: start;
-}
-
-.hero .pr {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2-5);
-  padding: var(--space-1) var(--space-3-5) var(--space-1) var(--space-1-5);
-  border: 1px solid var(--color-line-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.pill b {
-  padding: var(--space-0-5) var(--space-2-5);
-  border-radius: var(--radius-pill);
-  background: var(--color-accent-tint);
-  color: var(--color-accent);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.pill:hover {
-  color: var(--color-text);
-}
-
 .hero h1 {
-  margin: var(--space-6-5) 0;
-  font-size: var(--text-display);
+  margin: 0 0 var(--space-6-5);
+  font-size: var(--text-heading);
   font-weight: var(--weight-bold);
-  line-height: 0.98;
-  letter-spacing: -0.05em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
 
-/* The name's two tones: each word's initial in the first, the rest of it in
- * the second. The spans add no space, so the heading reads as the name. */
-.hero h1 .initial {
-  color: var(--color-text);
-}
-
-.hero h1 .rest {
-  color: var(--color-dim);
-}
-
+/* The hero's heading and the final call's each set their second tone on a
+ * line of its own. */
+.hero h1 .soft,
 .final h2 .soft {
   display: block;
 }
@@ -364,11 +315,6 @@ a:hover > .arrow {
   font-size: var(--text-xl);
   line-height: 1.55;
   color: var(--color-muted);
-}
-
-.lede strong {
-  color: var(--color-text);
-  font-weight: var(--weight-medium);
 }
 
 .cta {
@@ -396,29 +342,6 @@ a:hover > .arrow {
 
 .under a:hover {
   color: var(--color-text);
-}
-
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-11);
-  margin-top: var(--space-13);
-}
-
-.stat .v {
-  display: block;
-  font-size: var(--text-stat);
-  font-weight: var(--weight-regular);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-feature-settings: 'tnum';
-}
-
-.stat .k {
-  display: block;
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-dim);
 }
 
 /* The hero's card: the pull request an illustrative run ends in */
@@ -725,44 +648,6 @@ a:hover > .arrow {
   }
 }
 
-/* The product strip */
-.strip {
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-  background: var(--color-bg-2);
-}
-
-.strip .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-7);
-  min-height: 64px;
-  padding-block: var(--space-3-5);
-  font-size: var(--text-md);
-  color: var(--color-dim);
-}
-
-.strip a {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2-5);
-  color: var(--color-muted);
-}
-
-.strip a:hover {
-  color: var(--color-text);
-}
-
-.strip a b {
-  color: var(--color-text);
-  font-weight: var(--weight-medium);
-}
-
-.strip .sp {
-  margin-left: auto;
-}
-
 /* A section of the page: its eyebrow, its heading in two tones, and the
  * sub-line beside it. */
 .section {
@@ -827,510 +712,45 @@ a:hover > .arrow {
   color: var(--color-accent);
 }
 
-/* How it works */
-.how-section {
-  padding-top: var(--space-24);
+/* How it works: its links beside the heading, and the three steps side by
+ * side, each numbered. */
+.head .links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-/* The rail: the person's lane, the orchestrator's lane, the stations, their
- * arrows and the records they leave, each a row of seven columns. */
-.lane-you,
-.tabs,
-.io-row,
-.rec-row {
+.steps {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-2-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-10);
 }
 
-.lane-you {
-  position: relative;
-  align-items: center;
-  min-height: 40px;
+.steps li {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line-2);
 }
 
-.lane-you::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 7%;
-  right: 7%;
-  border-top: 1px dashed var(--color-amber-line);
-}
-
-.ynode {
-  position: relative;
-  justify-self: center;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--color-amber-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-amber-3);
-  font-size: var(--text-xs-plus);
-  font-weight: var(--weight-medium);
-  color: var(--color-amber);
-  white-space: nowrap;
-}
-
-.ynode.first {
-  grid-column: 1;
-}
-
-.ynode.last {
-  grid-column: 7;
-}
-
-.stepin {
-  position: relative;
-  grid-column: 2 / 7;
-  grid-row: 1;
-  justify-self: center;
-  padding: 0 var(--space-3-5);
-  background: var(--color-bg);
+.steps .n {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  line-height: 1.5;
-  text-align: center;
-  color: var(--color-amber);
-}
-
-.lane-orch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2-5);
-  min-height: 32px;
-  margin: var(--space-3-5) 0;
-  padding: 0 var(--space-3);
-  overflow: hidden;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
-  background: repeating-linear-gradient(135deg, var(--color-hatch-tint) 0 8px, transparent 8px 16px);
-  font-size: var(--text-xs-plus);
-  color: var(--color-muted);
-  text-align: center;
-}
-
-.lane-orch b {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  color: var(--color-text);
-}
-
-.tabs .card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  min-width: 0;
-  padding: var(--space-3-5) var(--space-3-5) var(--space-4);
-  overflow: hidden;
-  border: 1px solid var(--color-line-2);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  opacity: 0.72;
-  transition:
-    opacity var(--duration-select),
-    background var(--duration-select),
-    box-shadow var(--duration-select),
-    transform var(--duration-select);
-}
-
-.tabs .card:hover {
-  opacity: 1;
-}
-
-.tabs .card.ai {
-  border-color: var(--color-accent-line);
-}
-
-.tabs .card.you {
-  border-color: var(--color-amber-line);
-  background: var(--color-surface-amber);
-}
-
-.tabs .card[aria-selected='true'] {
-  opacity: 1;
-  background: var(--color-surface-accent);
-  box-shadow: var(--shadow-station);
-  transform: translateY(-2px);
-}
-
-.tabs .card.you[aria-selected='true'] {
-  background: var(--color-surface-amber-2);
-  box-shadow: var(--shadow-station-you);
-}
-
-.tabs .card.script[aria-selected='true'] {
-  background: var(--color-surface-2);
-  box-shadow: var(--shadow-station-script);
-}
-
-.card .role {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--color-muted);
-}
-
-.card.ai .role {
   color: var(--color-accent);
 }
 
-.card.you .role {
-  color: var(--color-amber);
-}
-
-.card .role::before {
-  content: '';
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.card.script .role::before {
-  border-radius: 2px;
-}
-
-.card .title {
-  margin: var(--space-2-5) 0 var(--space-1-5);
-  font-size: var(--text-base);
+.steps h3 {
+  margin: var(--space-2-5) 0 var(--space-2);
+  font-size: var(--text-xl);
   font-weight: var(--weight-medium);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--color-text);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
-.card .line {
-  font-size: var(--text-sm);
-  line-height: 1.5;
+.steps p {
+  font-size: var(--text-md-plus);
   color: var(--color-muted);
 }
 
-/* The record a station leaves, inside the tab, where the rail is a list. */
-.card .rec-inline {
-  display: none;
-}
-
-/* While the run plays, the selected tab's bar fills over the step's
- * duration, and the island selects the next station when it ends. */
-.card .bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.card.you .bar {
-  background: var(--color-amber);
-}
-
-.card.script .bar {
-  background: var(--color-muted);
-}
-
-.how-rail.playing .card[aria-selected='true'] .bar {
-  animation: step-fill var(--duration-step) linear forwards;
-}
-
-.how-rail.playing.paused .card .bar {
-  animation-play-state: paused;
-}
-
-@keyframes step-fill {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.io {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-4);
-  height: 50px;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  color: var(--color-dim);
-}
-
-.io span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  line-height: 1.2;
-}
-
-.io svg {
-  width: 10px;
-  height: 18px;
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.8;
-}
-
-.io.sel {
-  color: var(--color-muted);
-}
-
-.rec-row {
-  position: relative;
-}
-
-.rec-row::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--color-accent-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-accent-tint);
-}
-
-.rec {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 0 var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.25;
-  text-align: center;
-  color: var(--color-accent);
-}
-
-.rec + .rec::before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: 11px;
-  bottom: 11px;
-  border-left: 1px solid var(--color-accent-line);
-}
-
-.rec.sel {
-  background: var(--color-accent-tint);
-  color: var(--color-accent-bright);
-}
-
-.rail-cap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-3);
-  font-size: var(--text-sm-plus);
-  color: var(--color-dim);
-}
-
-.rail-cap b {
-  font-weight: var(--weight-medium);
-  color: var(--color-accent);
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-5);
-}
-
-.legend > span {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.legend i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
-
-.legend i.you {
-  background: var(--color-amber);
-}
-
-.legend i.script {
-  border-radius: 2px;
-  background: var(--color-muted);
-}
-
-/* The window onto the run at the selected station. */
-.window {
-  display: grid;
-  grid-template-columns: 228px minmax(0, 1fr);
-  margin-top: var(--space-9);
-  overflow: hidden;
-  border: 1px solid var(--color-line-2);
-  border-radius: var(--radius-window);
-  background: var(--color-bg-2);
-  box-shadow: var(--shadow-window);
-}
-
-.win-top {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: center;
-  gap: var(--space-3-5);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border-bottom: 1px solid var(--color-line);
-  background: var(--color-surface);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.win-top .path {
-  min-width: 0;
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.win-top .branch {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-dim);
-  white-space: nowrap;
-}
-
-.side {
-  padding: var(--space-4) var(--space-2-5);
-  border-right: 1px solid var(--color-line);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs-plus);
-  line-height: 2;
-  color: var(--color-dim);
-}
-
-.side .ph {
-  margin-bottom: var(--space-2);
-  padding: 0 var(--space-2);
-  font-family: var(--font-sans);
-  font-size: var(--text-3xs);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.side .f {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-sm);
-  transition:
-    color var(--duration-mark),
-    background var(--duration-mark);
-}
-
-.side .f.was {
-  color: var(--color-muted);
-}
-
-.side .f.on {
-  background: var(--color-surface-3);
-  color: var(--color-text);
-}
-
-.side .f .new {
-  font-size: var(--text-4xs);
-  color: var(--color-accent);
-  opacity: 0;
-}
-
-.side .f.on .new {
-  opacity: 1;
-}
-
-.side .f.you.on .new {
-  color: var(--color-amber);
-}
-
-.window .main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.ctx {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4-5);
-  min-height: 50px;
-  padding: var(--space-3) var(--space-5-5);
-  border-bottom: 1px solid var(--color-line);
-  background: var(--color-wash-tint);
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-.ctx .who {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--color-accent);
-}
-
-.ctx .who::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.ctx.you .who {
-  color: var(--color-amber);
-}
-
-.ctx.script .who {
-  color: var(--color-muted);
-}
-
-.ctx .kv {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.ctx .kv > i {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-dim);
-}
-
+/* A chip: a short label in a box, in the tone of what it says. */
 .chip {
   display: inline-block;
   padding: 0 var(--space-2);
@@ -1361,157 +781,8 @@ a:hover > .arrow {
   color: var(--color-red);
 }
 
-.panes {
-  min-height: 330px;
-  padding: var(--space-5-5) var(--space-6) var(--space-6-5);
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm-plus);
-  line-height: 1.8;
-  color: var(--color-code);
-}
-
-.pane:focus-visible {
-  outline-offset: var(--space-1);
-}
-
-/* Each line of the selected panel rises in after the one before it. */
-.pane .l {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  opacity: 0;
-  transform: translateY(4px);
-  animation: rise var(--duration-line) ease forwards;
-  animation-delay: calc(var(--i, 0) * var(--duration-line-stagger));
-}
-
-.c-dim {
-  color: var(--color-dim);
-}
-
-.c-mut {
-  color: var(--color-muted);
-}
-
-.c-acc {
-  color: var(--color-accent);
-}
-
-.c-amb {
-  color: var(--color-amber);
-}
-
-.c-red {
-  color: var(--color-red);
-}
-
-.c-blu {
-  color: var(--color-blue);
-}
-
-.c-txt {
-  color: var(--color-text);
-}
-
-.prmini {
-  max-width: 560px;
-  padding: var(--space-4) var(--space-4-5);
-  border: 1px solid var(--color-line-2);
-  border-radius: var(--radius-xl);
-  background: var(--color-surface);
-  font-family: var(--font-sans);
-}
-
-.pane .prmini {
-  white-space: normal;
-}
-
-.prmini .t {
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  color: var(--color-text);
-}
-
-.prmini-sub {
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs-plus);
-  color: var(--color-muted);
-}
-
-.prmini .checks {
-  margin-top: var(--space-3-5);
-}
-
-/* The pull request of the last panel does not ring: the hero's does. */
-.merge .mbtn.still {
-  animation: none;
-}
-
-.pane .prmini + .l {
-  margin-top: var(--space-3-5);
-}
-
-.caption {
-  margin-top: var(--space-5-5);
-  font-size: var(--text-md);
-  text-align: center;
-  color: var(--color-dim);
-}
-
-.caption b {
-  font-weight: var(--weight-medium);
-  color: var(--color-muted);
-}
-
-.how-play {
-  margin-left: var(--space-3);
-  padding: var(--space-0-5) var(--space-3);
-  border: 1px solid var(--color-line-2);
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-muted);
-  font: inherit;
-  cursor: pointer;
-}
-
-.how-play:hover {
-  color: var(--color-text);
-  border-color: var(--color-line-3);
-}
-
-/* The block on principle 1: its lead and an own line, beside two own
- * paragraphs. */
-.undo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-14);
-  align-items: center;
-  margin-top: var(--space-18);
-}
-
-.undo blockquote {
-  font-size: var(--text-quote);
-  font-weight: var(--weight-medium);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-}
-
-.undo p {
-  font-size: var(--text-base-plus);
-  color: var(--color-muted);
-}
-
-.undo p + p {
-  margin-top: var(--space-3);
-}
-
-.undo p b {
-  font-weight: var(--weight-medium);
-  color: var(--color-text);
-}
-
-/* Why: one session beside independent sessions, and the reasons. */
+/* The problem: one agent that reviews its own work beside a second agent
+ * that reviews it. */
 .versus {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1693,38 +964,6 @@ a:hover > .arrow {
   color: var(--color-text);
 }
 
-.reasons {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-10);
-  margin-top: var(--space-14);
-}
-
-.reasons li {
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-line-2);
-}
-
-.reasons .n {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-accent);
-}
-
-.reasons h3 {
-  margin: var(--space-2-5) 0 var(--space-2);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-medium);
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
-.reasons .body {
-  font-size: var(--text-md-plus);
-  color: var(--color-muted);
-}
-
-.reasons .body a,
 .cmp-note a,
 .qa details p a {
   color: var(--color-text);
@@ -2683,99 +1922,7 @@ a:hover > .arrow {
   }
 
   .hero .pr {
-    grid-column: 1;
-    grid-row: auto;
     max-width: 640px;
-  }
-
-  .hero .stats {
-    margin-top: 0;
-  }
-
-  /* The rail becomes a list: one station a row, each with its record, the
-   * lanes as lines of text, and no arrows or record row. */
-  .how-rail {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1-5);
-  }
-
-  .tabs {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1-5);
-  }
-
-  .lane-you {
-    display: block;
-    order: 99;
-    min-height: 0;
-  }
-
-  .lane-you::before,
-  .ynode,
-  .io-row,
-  .rec-row,
-  .card .line,
-  .rail-cap .legend,
-  .win-top .branch,
-  .side {
-    display: none;
-  }
-
-  .stepin {
-    justify-self: stretch;
-    padding: var(--space-0-5) var(--space-0-5) 0;
-    background: none;
-    font-size: var(--text-2xs-plus);
-    text-align: left;
-  }
-
-  .lane-orch {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: var(--space-0-5) var(--space-2-5);
-    margin: 0;
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--text-xs);
-    text-align: left;
-  }
-
-  .tabs .card {
-    display: grid;
-    grid-template-columns: 88px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-2-5);
-    padding: var(--space-2-5) var(--space-3-5);
-  }
-
-  .tabs .card[aria-selected='true'] {
-    transform: none;
-  }
-
-  .card .title {
-    margin: 0;
-    font-size: var(--text-md-plus);
-  }
-
-  .card .rec-inline {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs-plus);
-    color: var(--color-accent);
-    white-space: nowrap;
-  }
-
-  .card.you .rec-inline {
-    color: var(--color-amber);
-  }
-
-  .card.script .rec-inline {
-    color: var(--color-muted);
-  }
-
-  .window {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: var(--space-5);
   }
 }
 
@@ -2812,13 +1959,9 @@ a:hover > .arrow {
     grid-template-columns: 1fr 1fr;
   }
   /* The two-column parts stack. */
-  .undo,
   .faq {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-10);
-  }
-  .undo {
-    gap: var(--space-6);
   }
   .commit {
     grid-template-columns: minmax(0, 1fr);
@@ -2836,7 +1979,7 @@ a:hover > .arrow {
   .inv-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .reasons {
+  .steps {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-7);
   }
@@ -2939,7 +2082,7 @@ a:hover > .arrow {
   }
 
   .hero h1 {
-    margin: var(--space-5-5) 0 var(--space-5);
+    margin: 0 0 var(--space-5);
   }
 
   .lede {
@@ -2948,10 +2091,6 @@ a:hover > .arrow {
 
   .cta .btn {
     flex: 1 1 auto;
-  }
-
-  .hero .stats {
-    display: none;
   }
 
   /* The card keeps its title, the four sessions in one row, the checks and
@@ -3017,10 +2156,6 @@ a:hover > .arrow {
     font-size: var(--text-2xs);
   }
 
-  .strip .sp {
-    margin-left: 0;
-  }
-
   .final {
     padding: var(--space-20) 0 var(--space-18);
   }
@@ -3029,8 +2164,7 @@ a:hover > .arrow {
     display: none;
   }
 
-  .section,
-  .how-section {
+  .section {
     padding: var(--space-15) 0;
   }
 
@@ -3042,32 +2176,13 @@ a:hover > .arrow {
     font-size: var(--text-base-plus);
   }
 
-  .panes {
-    min-height: 340px;
-    padding: var(--space-4) var(--space-3-5) var(--space-5);
-    font-size: var(--text-xs-plus);
+  .steps {
+    gap: var(--space-5);
   }
-
-  .ctx {
-    padding: var(--space-2-5) var(--space-3-5);
+  .steps h3 {
+    font-size: var(--text-base-plus);
   }
-
-  /* A station keeps its role, its title and its record whole at 320px: the
-   * role is set in the narrower sans face, and the record stands under the
-   * title. */
-  .card .role {
-    grid-row: span 2;
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-  }
-
-  .card .rec-inline {
-    grid-column: 2;
-  }
-  .undo {
-    margin-top: var(--space-11);
-  }
-  /* Why's boxes stand one above the other, the records between them. */
+  /* The problem's boxes stand one above the other, the notes between them. */
   .vs {
     padding: var(--space-4-5) var(--space-4) var(--space-5);
   }
@@ -3090,24 +2205,6 @@ a:hover > .arrow {
   .gap .no {
     max-width: none;
     padding: var(--space-0-5) var(--space-1-5);
-  }
-  /* The reasons keep their leads, and not their bodies. */
-  .reasons {
-    gap: 0;
-    margin-top: var(--space-9);
-  }
-  .reasons li {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr);
-    align-items: baseline;
-    padding: var(--space-3-5) 0;
-  }
-  .reasons h3 {
-    margin: 0;
-    font-size: var(--text-base-plus);
-  }
-  .reasons .body {
-    display: none;
   }
   /* Your part keeps every part's text: the section is what the page asks
    * every reader to take in. */
@@ -3205,17 +2302,15 @@ a:hover > .arrow {
 }
 
 /* Under reduced motion `tokens.css` sets every motion duration to 0, so the
- * merge button does not ring. The card's parts and a panel's lines do not
- * enter, and no part waits to be revealed: each stands in its final state,
- * with no animation left filling it there. The page does not scroll
- * smoothly either. How it works does not play, so no bar fills. */
+ * merge button does not ring. The card's parts do not enter, and no part
+ * waits to be revealed: each stands in its final state, with no animation
+ * left filling it there. The page does not scroll smoothly either. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .stage,
-  .pane .l,
   .js .rv {
     animation: none;
     opacity: 1;

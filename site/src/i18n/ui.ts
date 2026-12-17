@@ -1,22 +1,27 @@
 // Every string the site writes itself, one object per language: the labels,
 // the own copy around what the page reads from `spec/`, and what the page
-// draws as illustration: the hero's pull request, How it works' run, Why's
-// two panels and One commit's graph. A line that says what IADD is or does
+// draws as illustration: the hero's pull request, the problem's two panels
+// and One commit's graph. A line that says what IADD is or does
 // restates the specification as merged into this branch and copies no
 // sentence of it. Nor is it a near copy of one: a line that shares two or
 // more of a sentence's content words neither keeps them in the sentence's
 // clause and word order with no more than two content words changed, nor
 // repeats one of its clauses of five words or more. It says the thing in a
-// structure of its own.
+// structure of its own. `copy.md` states how the copy is written.
+// A line that names the method or a product is a `Phrase`, whose pieces
+// name it, so the page fills the method's name from the specification's
+// title and each product's link from `products.ts`.
 // No string states how many items the specification holds: the page counts
 // them and writes the number through `count`. No string names a version.
 // The Korean object is written as Korean is written, and keeps record
 // names, commands and commit hashes as the English object has them. It
 // addresses the reader without a pronoun, or as 사람 as the specification
 // does, and never as 당신.
+import type { ProductName } from '../content/products';
 import type { Lang } from '../lib/spec';
 
-// One session of the hero's card: its agent, what it did, and what it did not.
+// One agent of the hero's card: its role, what it did, what it did not, and
+// its label.
 export interface Session {
   role: string;
   did: string;
@@ -35,44 +40,11 @@ export interface Strings {
   readSpecShort: string;
   readSpec: string;
   viewOnGithub: string;
-  // The outcome line, in two tones: the final call to action's heading, and
-  // the opening of the hero's lede, joined as plain text. The hero's own
-  // heading is the method's name, which the page reads from the
-  // specification's title.
+  // The outcome line, in two tones, which heads the final call to action.
   headline: [string, string];
-  pillTag: string;
-  // The rest of the hero's lede, which follows the outcome line and says
-  // nothing it says.
-  lede: { before: string; strong: string; after: string };
-  // The line under the hero's buttons: `under.before`, each product's name
-  // followed by `listSeparator`, then `under.after`.
-  under: { before: string; after: string };
-  // The stat row's own items; the number of the invariants follows them.
-  stats: { value: string; label: string }[];
-  invariantsLabel: string;
-  card: {
-    alt: string;
-    top: string;
-    branch: string;
-    title: string;
-    number: string;
-    sub: string;
-    outsetHead: string;
-    you: string;
-    outset: string;
-    outsetAfter: string;
-    sessionsHead: string;
-    sessions: Session[];
-    checksHead: string;
-    checks: { name: string; state: string; key?: boolean }[];
-    merge: string;
-    mine: string;
-  };
-  // The product strip.
-  stripLead: (products: number) => string;
-  stripSpec: string;
+  hero: Hero;
+  problem: Problem;
   how: How;
-  why: Why;
   // Your part, after How it works: an own heading in two tones, and a body that says
   // what the person's part becomes: a line beside the heading, each part
   // with its title, and how the part grows.
@@ -105,97 +77,53 @@ export interface Strings {
   notFoundHome: string;
 }
 
-// The colour a piece of a window's line is drawn in.
-export type Tone = 'dim' | 'mut' | 'acc' | 'amb' | 'red' | 'blu' | 'txt';
+// A piece of a line of copy: words of its own, the method's acronym or its
+// name as the specification's title writes them, or a product's name, which
+// the page links to the product's repository.
+export type Piece = string | { method: 'acronym' | 'name' } | { product: ProductName };
 
-// A piece of a line of How it works' window: plain text, text in a tone, a
-// chip, or a mark drawn for the eye. A mark is hidden from assistive
-// technology, and `says` gives the word it stands for in its place.
-export type Piece =
-  | string
-  | { tone: Tone; text: string }
-  | { chip: string; tone?: 'ok' | 'warn' }
-  | { mark: string; tone?: Tone; says?: string };
+// A line of copy, its pieces in order.
+export type Phrase = Piece[];
 
-// A line of a panel: its pieces, in order. An empty line keeps its height.
-export type PanelLine = Piece[];
-
-// The pull request the last panel shows.
-export interface MiniPr {
-  title: string;
-  number: string;
-  sub: string;
-  checks: { name: string; state: string; key?: boolean }[];
-  merge: string;
-  mine: string;
+// The hero: the message as its heading, in two tones, the text that says
+// what the method is, the line under its buttons, and the pull request an
+// illustrative run ends in, drawn as one image.
+export interface Hero {
+  heading: [string, string];
+  text: Phrase;
+  under: Phrase;
+  card: {
+    alt: string;
+    top: string;
+    branch: string;
+    title: string;
+    number: string;
+    sub: string;
+    outsetHead: string;
+    you: string;
+    outset: string;
+    outsetAfter: string;
+    sessionsHead: string;
+    sessions: Session[];
+    checksHead: string;
+    checks: { name: string; state: string; key?: boolean }[];
+    merge: string;
+    mine: string;
+  };
 }
 
-// One panel of the window: the record it opens, who works at its station,
-// what that party reads and writes, and its lines.
-export interface Panel {
-  path: string;
-  who: string;
-  reads: string[];
-  writes: string[];
-  pr?: MiniPr;
-  lines: PanelLine[];
-}
-
-// One station's own copy. A title written as two parts joins them with a
-// `⇄` drawn for the eye, and gives assistive technology the two parts
-// joined by `how.and` in its place.
-export interface StationCopy {
-  role: string;
-  title: string | [string, string];
-  line: string;
-  // The record the station leaves, as its label under the rail.
-  record: string;
-  // The arrows under the station, in order.
-  io: ('reads' | 'readsAll' | 'writes')[];
-}
-
-// How it works, the own copy around the island and inside it.
+// How it works: its heading, the three steps, each its title and its text,
+// and the labels of its links to the principles and to the invariants.
 export interface How {
   nav: string;
   eyebrow: string;
-  heading: [string, string];
-  sub: string;
-  specLink: string;
-  railLabel: string;
-  // The person's lane: its node over the first and over the last station,
-  // and its line.
-  youFirst: string;
-  youLast: string;
-  youLine: string;
-  // The orchestrator's lane.
-  orchName: string;
-  orchLine: string;
-  stations: StationCopy[];
-  and: string;
-  io: { reads: string; readsAll: string; writes: string };
-  recordsName: string;
-  recordsLine: string;
-  legend: { you: string; ai: string; script: string };
-  branch: string;
-  // The run's records in the window's sidebar, each with the station that
-  // writes it.
-  side: { name: string; at: number }[];
-  sideNew: string;
-  sideYou: string;
-  ctxReads: string;
-  ctxWrites: string;
-  panels: Panel[];
-  captionLead: string;
-  caption: string;
-  pause: string;
-  play: string;
-  // The block on principle 1 after the island: the own line that follows
-  // principle 1's lead, which the page reads, and two paragraphs, each with
-  // its lead.
-  undo: { after: string; paragraphs: { lead: string; text: string }[] };
+  heading: string;
+  steps: { title: string; text: string }[];
+  principlesLink: string;
+  invariantsLink: string;
 }
 
-// A line of one of Why's boxes: text, with a piece set as code where it has
+// A line of one of the problem's boxes: text, with a piece set as code where it has
 // one, and drawn brighter where it is the step the box ends on.
 export interface BoxItem {
   before: string;
@@ -204,7 +132,7 @@ export interface BoxItem {
   hot?: boolean;
 }
 
-// One of Why's boxes of context: its caption, its lines, and what it ends in.
+// One of the problem's boxes of context: its caption, its lines, and what it ends in.
 export interface Box {
   cap: string[];
   items: BoxItem[];
@@ -212,7 +140,7 @@ export interface Box {
   outTone: 'ok' | 'warn' | 'bad';
 }
 
-// One of Why's two panels: its title, its chip, and the line under it.
+// One of the problem's two panels: its title, its chip, and the line under it.
 export interface VersusPanel {
   title: string;
   chip: string;
@@ -221,12 +149,13 @@ export interface VersusPanel {
   foot: string;
 }
 
-// Why, the own copy around the heading and the reasons it reads. Its two
-// panels are illustrative.
-export interface Why {
-  nav: string;
+// The problem: its heading, its text, the label of its link to *How IADD
+// differs*, and its two panels, which set one agent that reviews its own
+// work beside a second agent that reviews it. The panels are illustrative.
+export interface Problem {
   eyebrow: string;
-  sub: string;
+  heading: string;
+  text: string;
   specLink: string;
   one: VersusPanel;
   many: VersusPanel;
@@ -308,26 +237,12 @@ export interface Faq {
 
 // The illustrative run's commit. It names no commit of this repository.
 const hash = 'b81d07a';
-// The commit the run is based on, and the commit round 1 read, as invented.
-const base = '4d2a90c';
+// The commit round 1 read, as invented.
 const roundOne = '3f9c2e1';
 // One commit's graph: a commit after the inspected one that touches the
 // closing records alone, and one that touches code. Both invented.
 const closing = 'e02a9c4';
 const later = '7d1f3b0';
-
-// The pieces a panel's lines are written with.
-const dim = (text: string): Piece => ({ tone: 'dim', text });
-const mut = (text: string): Piece => ({ tone: 'mut', text });
-const acc = (text: string): Piece => ({ tone: 'acc', text });
-const amb = (text: string): Piece => ({ tone: 'amb', text });
-const red = (text: string): Piece => ({ tone: 'red', text });
-const blu = (text: string): Piece => ({ tone: 'blu', text });
-const txt = (text: string): Piece => ({ tone: 'txt', text });
-const chip = (text: string, tone?: 'ok' | 'warn'): Piece => ({ chip: text, tone });
-const arrow: Piece = { mark: '→', tone: 'dim' };
-const passed = (says: string): Piece => ({ mark: '✓', tone: 'acc', says });
-const failed = (says: string): Piece => ({ mark: '✗', tone: 'red', says });
 
 const sentenceStart = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
 
@@ -340,15 +255,6 @@ const koreanNumbers = ['', '한', '두', '세', '네', '다섯', '여섯', '일�
 export function count(lang: Lang, n: number): string {
   const words = lang === 'en' ? englishNumbers : koreanNumbers;
   return words[n] || String(n);
-}
-
-// What stands after the item at `index` of `length` in a list written out
-// in a line: `a, b and c` in English, and `a, b, c` in Korean, where the
-// particle after the last item belongs to the sentence.
-export function listSeparator(lang: Lang, index: number, length: number): string {
-  if (index >= length - 1) return '';
-  if (lang === 'en') return index === length - 2 ? ' and ' : ', ';
-  return ', ';
 }
 
 export const ui: Record<Lang, Strings> = {
@@ -364,319 +270,108 @@ export const ui: Record<Lang, Strings> = {
     readSpec: 'Read the specification',
     viewOnGithub: 'View on GitHub',
     headline: ['Hand it over. ', 'Separate AI sessions take it to a PR.'],
-    pillTag: 'the one rule under all of it',
-    lede: {
-      before: 'You answer what only you can, once, at the start. ',
-      strong: 'Every stage, from framing to inspection, is checked by someone who didn’t do it',
-      after: ', and nothing stalls on a question. The release merge is yours.',
-    },
-    under: { before: 'Runs today in ', after: '' },
-    stats: [
-      { value: '0', label: 'self-approvals' },
-      { value: '1', label: 'batch of questions' },
-      { value: '1', label: 'commit per inspection' },
-    ],
-    invariantsLabel: 'invariants',
-    card: {
-      alt: `A pull request at the end of an IADD run. You answered three questions at the outset. Four separate sessions framed, built, reviewed and inspected the change. The inspection check is cleared at commit ${hash}. The merge is yours.`,
-      top: 'pull request #43',
-      branch: 'feat/42-add-rate-limit → main',
-      title: 'feat: rate-limit the public API per key',
-      number: '#43',
-      sub: 'Closes #42 · 3 phases · 2 review rounds',
-      outsetHead: 'At the outset',
-      you: 'you',
-      outset: 'Answered 3 questions, in one batch',
-      outsetAfter: 'no question waited after that',
-      sessionsHead: 'Four sessions, no shared context',
-      sessions: [
-        { role: 'framer', did: 'Drew the frame', not: 'built none of it', id: 'session 1' },
-        { role: 'crafter', did: 'Built to the frame', not: 'cleared none of it', id: 'session 2' },
-        { role: 'proofer', did: 'Reviewed the diff, 2 rounds', not: 'edited none of it', id: 'session 3' },
-        { role: 'inspector', did: 'Inspected one commit', not: 'built none of it', id: 'session 4' },
+    hero: {
+      heading: ['Hand over an issue. ', 'Get back a pull request you don’t have to reread.'],
+      text: [
+        { method: 'acronym' },
+        ' (',
+        { method: 'name' },
+        ') is a way of running AI coding agents. One AI builds the change. A different AI, one that wrote none of it, checks it against the issue and certifies a single commit. You read the result and decide whether to merge.',
       ],
-      checksHead: 'Checks',
-      checks: [
-        { name: 'test & build', state: `passed @ ${hash}` },
-        { name: 'inspection', state: `cleared @ ${hash}`, key: true },
-      ],
-      merge: 'Merge pull request',
-      mine: 'The agents stop here. This button is yours.',
-    },
-    stripLead: (n) => `Built on IADD today: ${count('en', n)} ${n === 1 ? 'product' : 'products'}`,
-    stripSpec: 'The full spec is open on GitHub',
-    how: {
-      nav: 'How it works',
-      eyebrow: 'How it works',
-      heading: ['Issue in. PR out. ', 'No session checks its own step.'],
-      sub: 'Sessions never share context. Each one leaves a record, and the next starts cold, from the records. Pick a step to see what it reads and what it writes.',
-      specLink: 'The steps in the specification',
-      railLabel: 'The steps of an IADD run, in order',
-      youFirst: 'You answer once',
-      youLast: 'You merge or delegate',
-      youLine: 'watch any time, step in any time · what you say goes on record, and the work follows it',
-      orchName: 'orchestrator session',
-      orchLine: 'puts your questions to you first · checks each agent’s hand-back · takes the work to the pull request',
-      stations: [
-        {
-          role: 'you',
-          title: 'The outset',
-          line: 'Pick the route and answer what only you can. One sitting, and the work is under way.',
-          record: 'the answers',
-          io: ['writes'],
-        },
-        {
-          role: 'framer',
-          title: 'Frame',
-          line: 'Decides what gets built, and in which phases. Builds none of it.',
-          record: 'the frame',
-          io: ['reads', 'writes'],
-        },
-        {
-          role: 'crafter',
-          title: 'Build',
-          line: 'Turns the frame into commits, phase by phase, and makes the fixes a review asks for.',
-          record: 'commits + claims',
-          io: ['reads', 'writes'],
-        },
-        {
-          role: 'proofer',
-          title: ['Review', 'fixes'],
-          line: 'Reads the diff in rounds: does it match the frame, then is it good. Changes nothing.',
-          record: 'round records',
-          io: ['reads', 'writes'],
-        },
-        {
-          role: 'scripts',
-          title: 'Checks',
-          line: 'Tests, lint and the merge check, run as scripts. They answer with an exit code.',
-          record: 'passing runs',
-          io: ['writes'],
-        },
-        {
-          role: 'inspector',
-          title: 'Inspection',
-          line: 'The final call. Holds every record up to the issue and the tree at a single commit. Built none of it.',
-          record: 'the inspection',
-          io: ['readsAll', 'writes'],
-        },
-        {
-          role: 'you',
-          title: 'Pull request',
-          line: "A check on the pull request carries the inspection's verdict. Merging, or delegating the merge, is yours.",
-          record: 'the check',
-          io: ['reads'],
-        },
-      ],
-      and: ' and ',
-      io: { reads: 'reads', readsAll: 'reads all', writes: 'writes' },
-      recordsName: 'The thread’s records',
-      recordsLine: ' · the issue, its branch and its pull request share them. Each step reads them and adds to them.',
-      legend: { you: 'you', ai: 'an independent AI session', script: 'a script' },
-      branch: 'feat/42-add-rate-limit',
-      side: [
-        { name: 'the answers', at: 0 },
-        { name: 'the frame', at: 1 },
-        { name: 'phase 2', at: 2 },
-        { name: 'round 1', at: 3 },
-        { name: 'round 2', at: 3 },
-        { name: 'passing runs', at: 4 },
-        { name: 'the inspection', at: 5 },
-      ],
-      sideNew: 'new',
-      sideYou: 'you',
-      ctxReads: 'reads',
-      ctxWrites: 'writes',
-      panels: [
-        {
-          path: 'add-rate-limit · the answers',
-          who: 'you',
-          reads: [],
-          writes: ['the answers, one batch'],
-          lines: [
-            [dim('# Asked together, as you hand the issue over')],
-            [amb('Q1'), ' Limit per user or per API key?   ', arrow, ' ', txt('per key')],
-            [amb('Q2'), ' What happens over the limit?     ', arrow, ' ', txt('429 + Retry-After')],
-            [amb('Q3'), ' Where do the counters live?      ', arrow, ' ', txt('Redis, the existing cluster')],
-            [],
-            [dim('# Came up later: decided, recorded, never waited on')],
-            [blu('Q4'), ' Window size?  ', arrow, ' ', dim('default:'), ' ', txt('60 s sliding'), '  ', dim('why: docs/api/limits.md §2')],
-            ['   ', chip('read it any time'), ' ', chip('answer otherwise and it is undone')],
-            [],
-            [acc('The work starts. From here on, it doesn’t stop to ask.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · the frame',
-          who: 'framer · a fresh session',
-          reads: ['issue #42', 'the answers', 'the tree'],
-          writes: ['the frame'],
-          lines: [
-            [dim('# the frame: scope and phases, settled before the build')],
-            [txt('Scope')],
-            ['  1. middleware ', blu('rateLimit()'), ' on every ', txt('/api'), ' route, not ', txt('/health')],
-            ['  2. counter in Redis, key ', amb('rl:{apiKey}:{window}')],
-            ['  3. 429 with ', txt('Retry-After'), ', per Q2'],
-            [],
-            [txt('Phases'), '   ', chip('1 counter'), ' ', chip('2 middleware'), ' ', chip('3 headers')],
-            [txt('Grounds'), '  ', mut('docs/api/errors.md §4 · src/server.ts:31')],
-            [],
-            [dim('The framer stops here. Another session builds to its frame.')],
-          ],
-        },
-        {
-          path: 'src/middleware/rate-limit.ts',
-          who: 'crafter · a fresh session',
-          reads: ['the frame'],
-          writes: ['commits', 'phase 2'],
-          lines: [
-            [dim('# phase 2 of 3: built against the frame')],
-            [mut('$'), ' pnpm test rate-limit'],
-            ['  ', failed('failed'), ' returns 429 after the 101st request  ', dim('red first')],
-            [mut('edit'), ' src/middleware/rate-limit.ts  ', acc('+48'), ' ', red('−2')],
-            [mut('$'), ' pnpm test rate-limit'],
-            ['  ', passed('passed'), ' returns 429 after the 101st request'],
-            ['  ', passed('passed'), ' sets Retry-After to the window’s remainder'],
-            [],
-            [txt('Claims'), '  ', chip('executed 2', 'ok'), ' ', chip('read 1'), ' ', chip('unverified 0', 'warn')],
-            [dim('The crafter says “built”. Saying “right” is another session’s job.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · round 2',
-          who: 'proofer · a fresh session',
-          reads: ['the frame', 'the diff'],
-          writes: ['round 2'],
-          lines: [
-            [dim('# The proofer reads the diff against the frame, not against the builder’s reasons')],
-            [txt('round 1'), ' ', dim(`@ ${roundOne}`), '  ', chip('2 findings', 'warn')],
-            ['  ', amb('F1'), ' counter key ignores the window: limits never reset'],
-            ['  ', amb('F2'), ' /health is rate-limited; the frame leaves it out'],
-            [mut('fix pass'), ' ', arrow, ' ', dim('back to the crafter'), '  ', acc('+12'), ' ', red('−4')],
-            [txt('round 2'), ' ', dim(`@ ${hash}`), '  ', chip('0 findings', 'ok')],
-            [],
-            [dim('The proofer edits nothing. It adds its record, and the crafter makes the fixes.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · passing runs',
-          who: 'scripts · no session',
-          reads: [`the tree @ ${hash}`],
-          writes: ['passing runs'],
-          lines: [
-            [dim('# Exact questions go to scripts, and the run reads their exit codes')],
-            [mut('$'), ' pnpm lint         ', acc('exit 0')],
-            [mut('$'), ' pnpm typecheck    ', acc('exit 0')],
-            [mut('$'), ' pnpm test         ', acc('214 passed')],
-            [mut('$'), ' pnpm build        ', acc('exit 0')],
-            [],
-            [txt('Recorded'), '  ', chip(`passing runs @ ${hash}`, 'ok')],
-            [],
-            [dim('No session judges anything here. Judgment is saved for questions of meaning.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · the inspection',
-          who: 'inspector · a fresh session',
-          reads: ['every record', 'issue #42', `the tree @ ${hash}`],
-          writes: ['the inspection'],
-          lines: [
-            [dim('# the inspection, by a session that took no part in the build')],
-            [blu('commit:'), '  ', txt(hash), '     ', blu('base:'), ` ${base}`],
-            [blu('Verdict:'), ' ', acc('clear')],
-            [],
-            [passed('done'), ` issue #42, line by line, against the tree at ${hash}`],
-            [passed('done'), ' every party’s record read as a claim, not as a verdict'],
-            [passed('done'), ` the checks the run declares: passing at ${hash}`],
-            [passed('done'), ' nothing edited but this record'],
-            [],
-            [dim('Clearing is not the only verdict: a withheld verdict carries its reason, and an undecided one its open question.')],
-          ],
-        },
-        {
-          path: 'pull request #43',
-          who: 'you',
-          reads: ['the check', 'the records, if you choose'],
-          writes: ['the merge'],
-          pr: {
-            title: 'feat: rate-limit the public API per key',
-            number: '#43',
-            sub: 'feat/42-add-rate-limit → main · Closes #42',
-            checks: [
-              { name: 'test & build', state: '214 passed' },
-              { name: 'inspection', state: `cleared @ ${hash}`, key: true },
-            ],
-            merge: 'Merge pull request',
-            mine: 'Yours to press.',
-          },
-          lines: [
-            [dim('The pull request opens only once the inspection is cleared. One more code commit, and the inspection lapses.')],
-          ],
-        },
-      ],
-      captionLead: 'An illustrative run.',
-      caption: ' Its record names are generic: every product chooses its own, and where to keep them.',
-      pause: 'Pause',
-      play: 'Play',
-      undo: {
-        after: 'Undoing a wrong call is cheaper than waiting for the right one.',
-        paragraphs: [
-          {
-            lead: 'A later question is decided, not parked.',
-            text: ' The AI settles it from the code and the policy, writes down the question, its choice and the reason, and keeps going. Read it whenever you like; answer differently and the choice is reversed.',
-          },
-          {
-            lead: 'Nothing stops. One kind of action waits.',
-            text: ' Even a call that’s hard to undo gets made: the AI picks the most reversible option and flags it for you to read before you merge. What waits for you is anything that leaves your machine: deploying, publishing, writing to an outside service, sending a message, pushing to a branch you merge. The AI gets each one ready and hands it to you, and the run keeps moving toward its pull request.',
-          },
+      under: ['Used today in ', { product: 'agentic' }, ', a plugin for Claude Code, and ', { product: 'Owlery' }, ', a desktop app.'],
+      card: {
+        alt: `A pull request at the end of a run. You answered three questions at the start. Four agents that share no context planned, built, reviewed and checked the change. The check certifies commit ${hash}. The merge button is yours to press.`,
+        top: 'pull request #43',
+        branch: 'feat/42-add-rate-limit → main',
+        title: 'feat: rate-limit the public API per key',
+        number: '#43',
+        sub: 'Closes #42 · 2 review rounds',
+        outsetHead: 'At the start',
+        you: 'you',
+        outset: 'Answered 3 questions, in one batch',
+        outsetAfter: 'no question waited after that',
+        sessionsHead: 'Four agents, no shared context',
+        sessions: [
+          { role: 'plans', did: 'Planned the change', not: 'built none of it', id: 'agent 1' },
+          { role: 'builds', did: 'Built to the plan', not: 'approved none of it', id: 'agent 2' },
+          { role: 'reviews', did: 'Reviewed the diff, 2 rounds', not: 'edited none of it', id: 'agent 3' },
+          { role: 'certifies', did: 'Checked one commit', not: 'built none of it', id: 'agent 4' },
         ],
+        checksHead: 'Checks',
+        checks: [
+          { name: 'test & build', state: `passed at ${hash}` },
+          { name: 'independent check', state: `certified at ${hash}`, key: true },
+        ],
+        merge: 'Merge pull request',
+        mine: 'Yours to press.',
       },
     },
-    why: {
-      nav: 'Why',
-      eyebrow: 'Why',
-      sub: 'If you have to re-check every step, the AI saved you nothing. The fix isn’t a smarter model. It’s a second session that never saw the first one’s reasoning.',
-      specLink: 'Why, in the specification',
+    problem: {
+      eyebrow: 'The problem',
+      heading: 'An agent that reviews its own work agrees with itself.',
+      text: 'Coding agents are fast, but someone still reads every pull request they open. Asking the same agent to review its work doesn’t help. It judges the result with the reasoning that produced it, so its own mistake is the one it can’t see.',
+      specLink: 'How this differs from other ways of working',
       one: {
-        title: 'One session',
-        chip: 'self-approved',
+        title: 'The same agent reviews',
+        chip: 'approves itself',
         boxes: [
           {
-            cap: ['one context', 'grows every step'],
+            cap: ['one context', 'it wrote the code'],
             items: [
               { before: 'chose the key ', code: 'rl:{apiKey}' },
               { before: 'wrote rate-limit.ts' },
-              { before: 'holds the reason for every choice' },
-              { before: 're-reads its own result…', hot: true },
+              { before: 'remembers why it wrote each line' },
+              { before: 'rereads its own result…', hot: true },
             ],
-            out: '“Looks good to me. Done.”',
+            out: '“Looks good. Done.”',
             outTone: 'bad',
           },
         ],
-        footLead: 'It grades the result with the same reasons that produced it.',
-        foot: ' The limits never reset, and no one is in a position to notice.',
+        footLead: 'The rate limit never resets,',
+        foot: ' and nothing flags it.',
       },
       many: {
-        title: 'Independent sessions',
+        title: 'A second agent reviews',
         chip: 'checked by another',
         boxes: [
           {
-            cap: ['crafter'],
+            cap: ['builds'],
             items: [{ before: 'chose the key ', code: 'rl:{apiKey}' }, { before: 'wrote rate-limit.ts' }],
-            out: 'hands back a claim',
+            out: 'hands over the code and its notes',
             outTone: 'ok',
           },
           {
-            cap: ['proofer'],
-            items: [{ before: 'opens the frame and the diff' }, { before: 'has none of the builder’s reasons' }],
-            out: 'F1: limits never reset',
+            cap: ['reviews'],
+            items: [{ before: 'reads the issue, the code and the notes' }, { before: 'never saw why the first agent chose' }],
+            out: 'Finding 1: the limit never resets.',
             outTone: 'warn',
           },
         ],
-        footLead: 'The proofer has only the records and the tree to go on.',
-        foot: ' So the reset the builder never questioned is the first thing it finds.',
+        footLead: 'It has only the code and the notes.',
+        foot: ' So the reset the first agent never questioned is the first thing it finds.',
       },
-      gap: ['no shared context', 'records', 'the tree at a commit'],
+      gap: ['no shared context', 'notes', 'the code at one commit'],
+    },
+    how: {
+      nav: 'How it works',
+      eyebrow: 'How it works',
+      heading: 'From issue to pull request in three steps.',
+      steps: [
+        {
+          title: 'You answer once.',
+          text: 'Before any code is written, the agents gather every question only you can answer and ask them together. After that they don’t stop to ask. A smaller call is made, written down with its reason, and you can overturn it later.',
+        },
+        {
+          title: 'One AI builds, and others check.',
+          text: 'Separate agents plan, build and review the change. Each starts fresh from the notes the step before it left, so no agent approves its own work. Tests and lint run as ordinary scripts.',
+        },
+        {
+          title: 'A different AI certifies one commit.',
+          text: 'An agent that built none of the change checks every note against the issue and the code at a single commit. Its result shows as a check on the pull request.',
+        },
+      ],
+      principlesLink: 'The principles behind the steps',
+      invariantsLink: 'The rules every run keeps',
     },
     yourPart: {
       nav: 'Your part',
@@ -839,317 +534,108 @@ export const ui: Record<Lang, Strings> = {
     readSpec: '명세 읽기',
     viewOnGithub: 'GitHub에서 보기',
     headline: ['이슈를 맡기면, ', '서로 독립된 AI가 PR까지 완주합니다.'],
-    pillTag: '이 모든 것을 받치는 규칙 하나',
-    lede: {
-      before: '처음에 한 번, 사람만 답할 수 있는 질문에 답하면 됩니다. ',
-      strong: '설계부터 검수까지 모든 단계는 그 일을 하지 않은 쪽이 확인하고',
-      after: ' 질문 때문에 작업이 멈추지 않습니다. 릴리스 머지는 사람의 몫입니다.',
-    },
-    under: { before: '지금 ', after: '에서 쓸 수 있습니다' },
-    stats: [
-      { value: '0', label: '셀프 승인' },
-      { value: '1', label: '질문은 처음 한 번' },
-      { value: '1', label: '검수가 묶이는 커밋' },
-    ],
-    invariantsLabel: '불변식',
-    card: {
-      alt: `IADD로 PR까지 온 작업입니다. 처음에 질문 세 개에 답했고, 서로 독립된 네 세션이 설계, 구현, 리뷰, 검수를 나눠 맡았습니다. 검수 검사는 커밋 ${hash}에서 합격입니다. 머지는 사람이 합니다.`,
-      top: 'pull request #43',
-      branch: 'feat/42-add-rate-limit → main',
-      title: 'feat: rate-limit the public API per key',
-      number: '#43',
-      sub: 'Closes #42 · 단계 3개 · 리뷰 2라운드',
-      outsetHead: '시작할 때',
-      you: '사람',
-      outset: '질문 3개에 한 번에 답함',
-      outsetAfter: '그 뒤로 기다린 질문 없음',
-      sessionsHead: '세션 넷, 맥락은 각자',
-      sessions: [
-        { role: 'framer', did: '설계함', not: '구현은 안 함', id: '세션 1' },
-        { role: 'crafter', did: '설계대로 구현', not: '합격 판정은 안 함', id: '세션 2' },
-        { role: 'proofer', did: 'diff 리뷰 2라운드', not: '코드는 안 고침', id: '세션 3' },
-        { role: 'inspector', did: '커밋 하나를 검수', not: '만든 코드 없음', id: '세션 4' },
+    hero: {
+      heading: ['이슈를 맡기면, ', '다시 읽지 않아도 되는 PR이 돌아옵니다.'],
+      text: [
+        { method: 'acronym' },
+        '(',
+        { method: 'name' },
+        ')는 AI 코딩 에이전트를 운영하는 방법입니다. 한 AI가 변경을 만들면, 그 코드를 한 줄도 쓰지 않은 다른 AI가 이슈와 대조해 확인하고 커밋 하나를 인증합니다. 사람은 그 결과를 보고 머지할지 정합니다.',
       ],
-      checksHead: '검사',
-      checks: [
-        { name: 'test & build', state: `통과 @ ${hash}` },
-        { name: '검수', state: `합격 @ ${hash}`, key: true },
-      ],
-      merge: 'Merge pull request',
-      mine: '에이전트는 여기까지입니다. 이 버튼은 사람이 누릅니다.',
-    },
-    stripLead: (n) => `IADD 위에서 이미 돌아가는 제품 ${count('ko', n)} 가지`,
-    stripSpec: '명세 전문은 GitHub에 열려 있습니다',
-    how: {
-      nav: '작동 방식',
-      eyebrow: '작동 방식',
-      heading: ['이슈를 넣으면, 검수에 합격한 PR이 나옵니다. ', '단계마다 만든 세션과 보는 세션이 다릅니다.'],
-      sub: '세션끼리는 맥락을 주고받지 않습니다. 각자 기록을 남기고, 다음 세션은 그 기록에서 새로 시작합니다. 단계를 눌러 무엇을 읽고 무엇을 남기는지 확인해 보세요.',
-      specLink: '명세에서 단계 보기',
-      railLabel: 'IADD 실행의 단계, 순서대로',
-      youFirst: '처음 한 번만 답함',
-      youLast: '머지 또는 위임',
-      youLine: '보고 싶을 때 보고, 필요하면 끼어듦 · 한 말은 기록에 남고 작업은 그 말을 따라감',
-      orchName: 'orchestrator 세션',
-      orchLine: '처음에 질문을 모아 묻고 · 에이전트가 넘긴 것을 확인하고 · PR까지 작업을 끌고 감',
-      stations: [
-        {
-          role: '사람',
-          title: '시작',
-          line: '라우팅을 정하고, 직접 답해야 하는 질문을 한자리에서 끝냅니다. 그러면 작업이 출발합니다.',
-          record: '답',
-          io: ['writes'],
-        },
-        {
-          role: 'framer',
-          title: '설계',
-          line: '무엇을 어떤 단계로 만들지 정합니다. 구현에는 손대지 않습니다.',
-          record: '설계',
-          io: ['reads', 'writes'],
-        },
-        {
-          role: 'crafter',
-          title: '구현',
-          line: '설계를 단계별 커밋으로 옮기고, 리뷰에서 나온 지적을 고칩니다.',
-          record: '커밋 + 주장',
-          io: ['reads', 'writes'],
-        },
-        {
-          role: 'proofer',
-          title: ['리뷰', '수정'],
-          line: '라운드를 돌며 diff를 읽습니다. 설계대로인지가 먼저, 품질은 그다음입니다. 코드는 한 줄도 고치지 않습니다.',
-          record: '라운드 기록',
-          io: ['reads', 'writes'],
-        },
-        {
-          role: '스크립트',
-          title: '검사',
-          line: '테스트, 린트, 머지 검사는 스크립트가 돌립니다. 답은 종료 코드입니다.',
-          record: '통과한 실행',
-          io: ['writes'],
-        },
-        {
-          role: 'inspector',
-          title: '검수',
-          line: '최종 판정입니다. 커밋 하나를 놓고 모든 기록을 이슈와 트리에 대조합니다. 만든 코드는 한 줄도 없습니다.',
-          record: '검수',
-          io: ['readsAll', 'writes'],
-        },
-        {
-          role: '사람',
-          title: 'PR',
-          line: 'PR에 뜬 검사 하나가 검수 결과를 알려 줍니다. 머지는 사람이 하거나 미리 위임합니다.',
-          record: 'PR 검사',
-          io: ['reads'],
-        },
-      ],
-      and: '와 ',
-      io: { reads: '읽음', readsAll: '모두 읽음', writes: '씀' },
-      recordsName: 'thread의 기록',
-      recordsLine: ' · 이슈와 브랜치, PR이 함께 쓰는 기록입니다. 단계마다 이것을 읽고 덧붙입니다.',
-      legend: { you: '사람', ai: '독립된 AI 세션', script: '스크립트' },
-      branch: 'feat/42-add-rate-limit',
-      side: [
-        { name: '답', at: 0 },
-        { name: '설계', at: 1 },
-        { name: '단계 2', at: 2 },
-        { name: '라운드 1', at: 3 },
-        { name: '라운드 2', at: 3 },
-        { name: '통과한 실행', at: 4 },
-        { name: '검수', at: 5 },
-      ],
-      sideNew: '신규',
-      sideYou: '사람',
-      ctxReads: '읽음',
-      ctxWrites: '씀',
-      panels: [
-        {
-          path: 'add-rate-limit · 답',
-          who: '사람',
-          reads: [],
-          writes: ['답, 한 묶음'],
-          lines: [
-            [dim('# 이슈를 맡기면서 한 번에 받은 질문')],
-            [amb('Q1'), ' 사용자별로 제한할까, API 키별로 제한할까?  ', arrow, ' ', txt('API 키별')],
-            [amb('Q2'), ' 한도를 넘으면 어떻게 할까?               ', arrow, ' ', txt('429 + Retry-After')],
-            [amb('Q3'), ' 카운터는 어디에 둘까?                    ', arrow, ' ', txt('Redis, 지금 쓰는 클러스터')],
-            [],
-            [dim('# 나중에 생긴 질문: 정하고, 기록하고, 기다리지 않음')],
-            [blu('Q4'), ' 윈도 크기는?  ', arrow, ' ', dim('기본값:'), ' ', txt('60초 슬라이딩'), '  ', dim('근거: docs/api/limits.md §2')],
-            ['   ', chip('언제든 읽을 수 있음'), ' ', chip('다르게 답하면 되돌림')],
-            [],
-            [acc('작업 시작. 여기서부터는 물어보려고 멈추지 않습니다.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · 설계',
-          who: 'framer · 새 세션',
-          reads: ['이슈 #42', '답', '트리'],
-          writes: ['설계'],
-          lines: [
-            [dim('# 설계: 짓기 전에 정해 둔 범위와 단계')],
-            [txt('범위')],
-            ['  1. 모든 ', txt('/api'), ' 라우트에 미들웨어 ', blu('rateLimit()'), ', ', txt('/health'), '는 빼고'],
-            ['  2. Redis에 카운터, 키는 ', amb('rl:{apiKey}:{window}')],
-            ['  3. Q2에 따라 ', txt('Retry-After'), '를 붙인 429'],
-            [],
-            [txt('단계'), '   ', chip('1 카운터'), ' ', chip('2 미들웨어'), ' ', chip('3 헤더')],
-            [txt('근거'), '   ', mut('docs/api/errors.md §4 · src/server.ts:31')],
-            [],
-            [dim('framer는 여기서 멈춥니다. 이 설계대로 짓는 것은 다른 세션입니다.')],
-          ],
-        },
-        {
-          path: 'src/middleware/rate-limit.ts',
-          who: 'crafter · 새 세션',
-          reads: ['설계'],
-          writes: ['커밋', '단계 2'],
-          lines: [
-            [dim('# 세 단계 가운데 2단계: 설계대로 지음')],
-            [mut('$'), ' pnpm test rate-limit'],
-            ['  ', failed('실패'), ' 101번째 요청부터 429를 돌려준다  ', dim('먼저 실패를 봄')],
-            [mut('수정'), ' src/middleware/rate-limit.ts  ', acc('+48'), ' ', red('−2')],
-            [mut('$'), ' pnpm test rate-limit'],
-            ['  ', passed('통과'), ' 101번째 요청부터 429를 돌려준다'],
-            ['  ', passed('통과'), ' Retry-After를 윈도의 남은 시간으로 둔다'],
-            [],
-            [txt('주장'), '  ', chip('executed 2', 'ok'), ' ', chip('read 1'), ' ', chip('unverified 0', 'warn')],
-            [dim('crafter가 하는 말은 “다 지었다”까지입니다. “맞게 지었다”는 다른 세션이 말합니다.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · 라운드 2',
-          who: 'proofer · 새 세션',
-          reads: ['설계', 'diff'],
-          writes: ['라운드 2'],
-          lines: [
-            [dim('# proofer는 만든 쪽의 이유가 아니라 설계에 비춰 diff를 읽음')],
-            [txt('라운드 1'), ' ', dim(`@ ${roundOne}`), '  ', chip('지적 2건', 'warn')],
-            ['  ', amb('F1'), ' 카운터 키가 윈도를 보지 않아 한도가 초기화되지 않음'],
-            ['  ', amb('F2'), ' /health에도 제한이 걸림. 설계는 이것을 뺐음'],
-            [mut('수정 패스'), ' ', arrow, ' ', dim('crafter에게 돌아감'), '  ', acc('+12'), ' ', red('−4')],
-            [txt('라운드 2'), ' ', dim(`@ ${hash}`), '  ', chip('지적 0건', 'ok')],
-            [],
-            [dim('proofer는 아무것도 고치지 않습니다. 자기 기록을 더할 뿐이고, 수정은 crafter가 합니다.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · 통과한 실행',
-          who: '스크립트 · 세션 없음',
-          reads: [`트리 @ ${hash}`],
-          writes: ['통과한 실행'],
-          lines: [
-            [dim('# 답이 정확히 나오는 질문은 스크립트에 맡기고, 종료 코드를 읽음')],
-            [mut('$'), ' pnpm lint         ', acc('exit 0')],
-            [mut('$'), ' pnpm typecheck    ', acc('exit 0')],
-            [mut('$'), ' pnpm test         ', acc('214 passed')],
-            [mut('$'), ' pnpm build        ', acc('exit 0')],
-            [],
-            [txt('기록'), '  ', chip(`통과한 실행 @ ${hash}`, 'ok')],
-            [],
-            [dim('여기서는 어떤 세션도 판단하지 않습니다. 판단은 뜻을 따져야 하는 질문에 아껴 씁니다.')],
-          ],
-        },
-        {
-          path: 'add-rate-limit · 검수',
-          who: 'inspector · 새 세션',
-          reads: ['모든 기록', '이슈 #42', `트리 @ ${hash}`],
-          writes: ['검수'],
-          lines: [
-            [dim('# 검수: 만드는 데 끼지 않은 세션이 씀')],
-            [blu('commit:'), '  ', txt(hash), '     ', blu('base:'), ` ${base}`],
-            [blu('Verdict:'), ' ', acc('clear')],
-            [],
-            [passed('확인'), ` 이슈 #42를 한 줄씩, ${hash}의 트리에 비춰 봄`],
-            [passed('확인'), ' 모든 기록을 판정으로 믿지 않고 주장으로 확인함'],
-            [passed('확인'), ` 이 실행이 정한 검사가 ${hash}에서 통과함`],
-            [passed('확인'), ' 이 기록 말고는 아무것도 고치지 않음'],
-            [],
-            [dim('판정에는 합격만 있는 것이 아닙니다. 보류에는 까닭이, 정하지 못함에는 열린 질문이 함께 적힙니다.')],
-          ],
-        },
-        {
-          path: 'pull request #43',
-          who: '사람',
-          reads: ['검사', '원하면 기록도'],
-          writes: ['머지'],
-          pr: {
-            title: 'feat: rate-limit the public API per key',
-            number: '#43',
-            sub: 'feat/42-add-rate-limit → main · Closes #42',
-            checks: [
-              { name: 'test & build', state: '214개 통과' },
-              { name: '검수', state: `합격 @ ${hash}`, key: true },
-            ],
-            merge: 'Merge pull request',
-            mine: '누르는 것은 사람입니다.',
-          },
-          lines: [[dim('검수가 합격이어야 PR이 열립니다. 코드 커밋을 하나 더 올리면 검수는 효력을 잃습니다.')]],
-        },
-      ],
-      captionLead: '예시 실행입니다.',
-      caption: ' 여기 쓴 기록 이름은 설명을 위한 것이고, 기록을 부르는 이름과 두는 곳은 제품마다 다릅니다.',
-      pause: '멈춤',
-      play: '재생',
-      undo: {
-        after: '틀리면 되돌리면 됩니다. 기다리는 쪽이 더 비쌉니다.',
-        paragraphs: [
-          {
-            lead: '나중에 생긴 질문은 쌓아 두지 않고 바로 정합니다.',
-            text: ' AI가 코드와 정책을 근거로 정하고, 질문과 고른 답과 그 이유를 적어 둔 뒤 하던 일을 이어 갑니다. 기록은 원할 때 읽으면 되고, 다르게 답하면 그 결정은 뒤집힙니다.',
-          },
-          {
-            lead: '작업은 멈추지 않습니다. 기다리는 것은 한 종류의 행동뿐입니다.',
-            text: ' 되돌리기 어려운 결정이라도 미루지 않습니다. 가장 쉽게 되돌릴 수 있는 쪽을 고르고, 머지 전에 눈에 띄게 표시해 둡니다. 배포하기, 공개하기, 외부 서비스에 쓰기, 메시지 보내기, 사람이 머지할 브랜치로 push하기처럼 머신 바깥에 닿는 행동만 사람을 기다립니다. 이런 일은 사람이 직접 하도록 준비만 해 두고, 나머지 작업은 멈추지 않고 PR까지 이어집니다.',
-          },
+      under: ['지금 Claude Code용 플러그인 ', { product: 'agentic' }, '과 데스크톱 앱 ', { product: 'Owlery' }, '에서 쓸 수 있습니다.'],
+      card: {
+        alt: `작업이 끝나고 열린 PR입니다. 처음에 질문 세 개에 한 번에 답했고, 맥락을 나누지 않는 에이전트 넷이 설계, 구현, 리뷰, 확인을 나눠 맡았습니다. 확인 검사가 커밋 ${hash}를 인증했습니다. 머지 버튼은 사람이 누릅니다.`,
+        top: 'pull request #43',
+        branch: 'feat/42-add-rate-limit → main',
+        title: 'feat: rate-limit the public API per key',
+        number: '#43',
+        sub: 'Closes #42 · 리뷰 2라운드',
+        outsetHead: '시작할 때',
+        you: '사람',
+        outset: '질문 3개에 한 번에 답함',
+        outsetAfter: '그 뒤로 기다린 질문 없음',
+        sessionsHead: '에이전트 넷, 맥락은 각자',
+        sessions: [
+          { role: '설계', did: '변경을 설계함', not: '구현은 안 함', id: '에이전트 1' },
+          { role: '구현', did: '설계대로 구현함', not: '통과시킨 것 없음', id: '에이전트 2' },
+          { role: '리뷰', did: 'diff 리뷰 2라운드', not: '코드는 안 고침', id: '에이전트 3' },
+          { role: '인증', did: '커밋 하나를 확인함', not: '만든 코드 없음', id: '에이전트 4' },
         ],
+        checksHead: '검사',
+        checks: [
+          { name: 'test & build', state: `${hash}에서 통과` },
+          { name: '독립 확인', state: `${hash}에서 인증`, key: true },
+        ],
+        merge: 'Merge pull request',
+        mine: '누르는 것은 사람입니다.',
       },
     },
-    why: {
-      nav: '왜',
-      eyebrow: '왜',
-      sub: '단계마다 직접 다시 들여다봐야 한다면 AI에게 맡긴 보람이 없습니다. 답은 더 똑똑한 모델이 아니라, 첫 세션의 이유를 본 적 없는 두 번째 세션입니다.',
-      specLink: '명세에서 이유 보기',
+    problem: {
+      eyebrow: '문제',
+      heading: '자기 작업을 자기가 검토하면, 자기 실수는 보이지 않습니다.',
+      text: '코딩 에이전트는 빠르지만, 에이전트가 연 PR은 결국 누군가 다 읽어야 합니다. 같은 에이전트에게 검토를 맡겨도 달라지지 않습니다. 결과를 만든 바로 그 생각으로 결과를 판단하기 때문입니다.',
+      specLink: '다른 방식과 무엇이 다른지 명세에서 보기',
       one: {
-        title: '세션 하나',
-        chip: '셀프 승인',
+        title: '같은 에이전트가 검토',
+        chip: '스스로 통과',
         boxes: [
           {
-            cap: ['맥락 하나', '단계마다 커짐'],
+            cap: ['맥락 하나', '코드를 쓴 쪽'],
             items: [
               { before: '키를 ', code: 'rl:{apiKey}', after: '로 정함' },
               { before: 'rate-limit.ts를 씀' },
-              { before: '선택마다 그 이유를 쥐고 있음' },
+              { before: '줄마다 왜 그렇게 썼는지 기억함' },
               { before: '자기 결과를 다시 읽음…', hot: true },
             ],
             out: '“문제없어 보입니다. 완료.”',
             outTone: 'bad',
           },
         ],
-        footLead: '결과를 만든 바로 그 이유로 결과를 채점합니다.',
-        foot: ' 한도가 초기화되지 않는데도, 알아챌 자리에 아무도 없습니다.',
+        footLead: '한도는 초기화되지 않는데,',
+        foot: ' 아무도 짚어 내지 않습니다.',
       },
       many: {
-        title: '서로 독립된 세션',
-        chip: '다른 세션이 검증',
+        title: '다른 에이전트가 검토',
+        chip: '다른 쪽이 확인',
         boxes: [
           {
-            cap: ['crafter'],
+            cap: ['만드는 쪽'],
             items: [{ before: '키를 ', code: 'rl:{apiKey}', after: '로 정함' }, { before: 'rate-limit.ts를 씀' }],
-            out: '주장을 넘김',
+            out: '코드와 기록을 넘김',
             outTone: 'ok',
           },
           {
-            cap: ['proofer'],
-            items: [{ before: '설계와 diff를 엶' }, { before: '만든 쪽의 이유는 하나도 모름' }],
-            out: 'F1: 한도가 초기화되지 않음',
+            cap: ['검토하는 쪽'],
+            items: [{ before: '이슈와 코드, 기록을 읽음' }, { before: '앞 에이전트가 왜 그렇게 했는지는 모름' }],
+            out: '발견 1: 한도가 초기화되지 않음',
             outTone: 'warn',
           },
         ],
-        footLead: 'proofer에게는 기록과 트리밖에 없습니다.',
-        foot: ' 그래서 만든 쪽이 의심하지 않은 초기화 문제를 가장 먼저 찾아냅니다.',
+        footLead: '가진 것은 코드와 기록뿐입니다.',
+        foot: ' 그래서 만든 쪽이 의심하지 않은 초기화 문제를 가장 먼저 찾습니다.',
       },
-      gap: ['맥락 공유 없음', '기록', '커밋 하나의 트리'],
+      gap: ['맥락 공유 없음', '기록', '커밋 하나의 코드'],
+    },
+    how: {
+      nav: '작동 방식',
+      eyebrow: '작동 방식',
+      heading: '이슈에서 PR까지 세 단계',
+      steps: [
+        {
+          title: '처음에 한 번만 답합니다.',
+          text: '코드를 쓰기 전에, 사람만 답할 수 있는 질문을 모아 한 번에 묻습니다. 그 뒤에 생기는 작은 결정은 에이전트가 이유와 함께 적어 두고 진행합니다. 나중에 보고 다르게 정하면 그대로 바뀝니다.',
+        },
+        {
+          title: '만드는 AI와 확인하는 AI가 다릅니다.',
+          text: '설계, 구현, 리뷰를 서로 다른 에이전트가 맡습니다. 각자 앞 단계가 남긴 기록만 보고 새로 시작하므로, 어떤 에이전트도 자기 작업을 스스로 통과시키지 못합니다. 테스트와 린트는 평범한 스크립트로 돌립니다.',
+        },
+        {
+          title: '만들지 않은 AI가 커밋 하나를 인증합니다.',
+          text: '작업에 참여하지 않은 에이전트가 커밋 하나를 놓고 모든 기록을 이슈와 코드에 대조합니다. 결과는 PR의 검사 항목으로 표시됩니다.',
+        },
+      ],
+      principlesLink: '단계 뒤에 있는 원칙',
+      invariantsLink: '어떤 실행도 지키는 규칙',
     },
     yourPart: {
       nav: '사람의 몫',
