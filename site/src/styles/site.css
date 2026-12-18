@@ -320,6 +320,10 @@ a:hover > .arrow {
   color: var(--color-muted);
 }
 
+.lede p + p {
+  margin-top: var(--space-3);
+}
+
 .cta {
   display: flex;
   flex-wrap: wrap;

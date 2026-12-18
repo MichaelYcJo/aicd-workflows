@@ -67,11 +67,11 @@ export type Piece = string | { method: 'acronym' | 'name' } | { product: Product
 export type Phrase = Piece[];
 
 // The hero: the text under its heading, which opens from the reader's
-// situation, the line under its buttons, and the pull request an
+// situation and stands one sentence to a paragraph, the line under its buttons, and the pull request an
 // illustrative run ends in, drawn as one image. Its heading is the method's
 // name, from the specification's title.
 export interface Hero {
-  text: Phrase;
+  text: Phrase[];
   under: Phrase;
   card: {
     alt: string;
@@ -234,13 +234,12 @@ export const ui: Record<Lang, Strings> = {
     meta: {
       title: [{ method: 'acronym' }, ': ', { method: 'name' }],
       description:
-        'Coding agents write code faster than people can review it. The agent that writes a change never approves it, and a separate agent checks it against the issue first.',
+        'AI writes more code than a person can review line by line. An agent that did not write the code checks it first, and the person gets only pull requests that passed.',
     },
     hero: {
       text: [
-        'Coding agents write code faster than people can review it. In ',
-        { method: 'acronym' },
-        ', the agent that writes a change never approves its own work. A separate agent checks it against the issue before the pull request reaches a person.',
+        ['AI writes more code than a person can review line by line.'],
+        ['In ', { method: 'acronym' }, ', an agent that did not write the code checks it first, and the person gets only pull requests that passed.'],
       ],
       under: ['Used today in ', { product: 'agentic' }, ' and ', { product: 'Owlery' }, '.'],
       card: {
@@ -273,7 +272,7 @@ export const ui: Record<Lang, Strings> = {
     problem: {
       eyebrow: 'The problem',
       heading: 'Agents are poor reviewers of their own work.',
-      text: 'The agent that wrote the code reviews it with the same context it wrote it in. So a bug it missed while writing, it misses again in review.',
+      text: 'An agent reviewing its own code sees it with the context it wrote it in, so it misses the same bugs twice.',
       specLink: 'How this differs from other ways of working',
       one: {
         title: 'The same agent reviews',
@@ -311,8 +310,8 @@ export const ui: Record<Lang, Strings> = {
             outTone: 'warn',
           },
         ],
-        footLead: 'It has only the code and the notes.',
-        foot: ' So the reset the first agent never questioned is the first thing it finds.',
+        footLead: 'It sees only the code and the notes,',
+        foot: ' so it finds the reset the builder missed.',
       },
       gap: ['no shared context', 'notes', 'the code at one commit'],
     },
@@ -323,15 +322,15 @@ export const ui: Record<Lang, Strings> = {
       steps: [
         {
           title: 'The person writes the issue.',
-          text: 'The issue is written as it would be for a colleague. Questions only the person can answer are asked up front, all at once. Smaller decisions are made by the agents and recorded with a reason, so they can be changed later.',
+          text: 'Write it as you would for a colleague. Before they start, the agents ask in one batch what only the person can decide. They make the smaller decisions themselves and record a reason for each, so the person can change any of them later.',
         },
         {
           title: 'Separate agents plan, build and review.',
-          text: 'Each starts fresh from the notes the previous step left, so no agent reviews its own work.',
+          text: 'Each starts fresh from the previous step’s notes, so no agent reviews its own work.',
         },
         {
           title: 'An agent that took no part checks the last commit.',
-          text: 'It compares the issue, the notes and the code, and its result appears as a check on the pull request.',
+          text: 'It reads the issue, the notes and the code together, and reports a check on the pull request.',
         },
       ],
       principlesLink: 'The principles behind the steps',
@@ -341,9 +340,9 @@ export const ui: Record<Lang, Strings> = {
       nav: 'One commit',
       eyebrow: 'One commit',
       heading: 'A check covers one commit.',
-      text: 'The result names the commit it checked. Anything pushed after that turns the check red again, so a passing check always refers to the code about to be merged.',
+      text: 'The final check covers one commit. Push another and the check turns red until a new check passes. So a passing check means the code about to be merged was checked.',
       note: {
-        before: 'It does not mean the code has no bugs. Tests catch only what they test, and ',
+        before: 'A passing check does not mean no bugs. Untested code can still hide them, and ',
         link: 'the specification',
         after: ' lists what the check does not cover.',
       },
@@ -399,16 +398,16 @@ export const ui: Record<Lang, Strings> = {
       nav: 'Your part',
       eyebrow: 'Your part',
       heading: 'Handing work over well is a skill.',
-      text: 'Handing work to agents does not leave the person with nothing to do. The person still writes the issue and the project’s rules at the start, and reads the result and merges at the end. The agents’ work is only as good as what they are given, so the person has to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to decide a merge. Releases always wait for the person.',
+      text: 'Handing work to agents does not leave the person with nothing to do. The person still writes the issue and the project’s rules, and makes the final call on whether to accept the result. The agents’ work is only as good as what they are given, so the person has to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to make that call. Releases always wait for the person.',
       specLink: 'More on the person’s part',
     },
     products: {
       nav: 'Products',
       eyebrow: 'Products',
-      heading: 'Where it runs today',
+      heading: 'Where it is used',
       lines: {
         agentic: 'A Claude Code plugin. Give a session an issue and it runs every step.',
-        Owlery: 'A desktop app. It runs the agents in the background and shows how far each issue has got in an inbox.',
+        Owlery: 'A desktop app. It runs the agents in the background and shows each issue’s progress in an inbox.',
       },
       note: 'Each product decides the details for itself.',
     },
@@ -425,7 +424,7 @@ export const ui: Record<Lang, Strings> = {
         },
         {
           q: ['Do I install ', { method: 'acronym' }, '?'],
-          a: ['No. It is a set of rules, and what gets installed is a product that follows them.'],
+          a: ['No. It is a methodology, and what gets installed is a product that follows it.'],
         },
       ],
     },
@@ -449,13 +448,12 @@ export const ui: Record<Lang, Strings> = {
     readSpec: '더 알아보기',
     meta: {
       title: [{ method: 'acronym' }, ': ', { method: 'name' }],
-      description: '코드를 쓴 에이전트는 자기 코드를 통과시키지 않습니다. 작업에 참여하지 않은 다른 에이전트가 이슈와 대조해 확인한 뒤에야 PR이 사람에게 갑니다.',
+      description: 'AI가 쓰는 코드를 사람이 하나하나 리뷰하기는 어렵습니다. 코드를 쓰지 않은 다른 에이전트가 먼저 확인하고, 사람은 통과한 PR만 받습니다.',
     },
     hero: {
       text: [
-        '코딩 에이전트가 코드를 쓰는 속도를 사람의 리뷰가 따라가기는 어렵습니다. ',
-        { method: 'acronym' },
-        '에서는 코드를 쓴 에이전트가 자기 코드를 통과시키지 않습니다. 작업에 참여하지 않은 다른 에이전트가 이슈와 대조해 확인한 뒤에야 PR이 사람에게 갑니다.',
+        ['AI가 쓰는 코드를 사람이 하나하나 리뷰하기는 어렵습니다.'],
+        [{ method: 'acronym' }, '에서는 코드를 쓰지 않은 다른 에이전트가 먼저 확인하고, 사람은 통과한 PR만 받습니다.'],
       ],
       under: ['현재 ', { product: 'agentic' }, '과 ', { product: 'Owlery' }, '에서 사용할 수 있습니다.'],
       card: {
@@ -488,7 +486,7 @@ export const ui: Record<Lang, Strings> = {
     problem: {
       eyebrow: '문제',
       heading: '스스로 하는 리뷰의 한계',
-      text: '코드를 쓴 에이전트는 리뷰할 때도 코드를 쓰던 컨텍스트를 그대로 가지고 판단합니다. 그래서 쓰면서 놓친 버그는 리뷰에서도 놓칩니다.',
+      text: 'AI는 자신의 코드를 리뷰할 때 이미 사용한 컨텍스트를 기반으로 판단하려 합니다. 그래서 쓰면서 놓친 버그는 리뷰에서도 놓칩니다.',
       specLink: '다른 방식과 무엇이 다른지 자세히 보기',
       one: {
         title: '같은 에이전트가 검토',
@@ -506,8 +504,8 @@ export const ui: Record<Lang, Strings> = {
             outTone: 'bad',
           },
         ],
-        footLead: '한도는 리셋되지 않는데,',
-        foot: ' 아무도 짚어 내지 못합니다.',
+        footLead: '한도가 리셋되지 않는데도',
+        foot: ' 아무도 못 찾습니다.',
       },
       many: {
         title: '다른 에이전트가 검토',
@@ -526,8 +524,8 @@ export const ui: Record<Lang, Strings> = {
             outTone: 'warn',
           },
         ],
-        footLead: '가진 것은 코드와 기록뿐입니다.',
-        foot: ' 그래서 만든 쪽이 의심하지 않은 리셋 문제를 가장 먼저 찾습니다.',
+        footLead: '코드와 기록만 보기 때문에',
+        foot: ' 만든 쪽이 놓친 리셋 문제를 찾아냅니다.',
       },
       gap: ['컨텍스트 공유 없음', '기록', '커밋 하나의 코드'],
     },
@@ -538,15 +536,15 @@ export const ui: Record<Lang, Strings> = {
       steps: [
         {
           title: '사람이 이슈를 씁니다.',
-          text: '동료에게 부탁하듯 원하는 것을 적습니다. 사람만 정할 수 있는 것은 시작하기 전에 한꺼번에 묻고, 작은 결정은 에이전트가 이유와 함께 기록해 두고 진행합니다. 기록된 결정은 나중에 바꿀 수 있습니다.',
+          text: '동료에게 부탁하듯 적으면 됩니다. 에이전트는 사람이 정해야 할 것만 시작 전에 한 번에 묻고, 작은 결정은 직접 내리고 이유를 기록해 둡니다. 사람은 그 결정을 나중에 바꿀 수 있습니다.',
         },
         {
           title: '설계, 구현, 리뷰를 서로 다른 에이전트가 맡습니다.',
-          text: '각 에이전트는 앞 단계가 남긴 기록만 가지고 새로 시작합니다. 그래서 자기가 만든 것을 자기가 리뷰하는 일이 없습니다.',
+          text: '각자 앞 단계의 기록만 받아 새로 시작하므로, 자기 작업을 자기가 리뷰하는 일이 없습니다.',
         },
         {
           title: '작업에 참여하지 않은 에이전트가 마지막 커밋을 확인합니다.',
-          text: '이슈와 기록, 코드를 대조하고, 그 결과는 PR의 체크로 표시됩니다.',
+          text: '이슈와 기록, 코드를 맞춰 보고, 결과를 PR의 체크로 남깁니다.',
         },
       ],
       principlesLink: '단계 뒤에 있는 원칙',
@@ -556,11 +554,11 @@ export const ui: Record<Lang, Strings> = {
       nav: '커밋 하나',
       eyebrow: '커밋 하나',
       heading: '커밋 하나에만 유효한 확인',
-      text: '결과에는 확인한 커밋이 적힙니다. 그 뒤에 커밋이 하나라도 올라오면 체크는 다시 실패합니다. 따라서 통과한 체크는 언제나 지금 머지하려는 코드에 대한 것입니다.',
+      text: '마지막 확인은 커밋 하나를 기준으로 합니다. 확인 뒤에 커밋이 더 올라오면 새로 확인을 받을 때까지 체크는 실패로 남습니다. 그래서 체크가 통과로 떠 있다면 지금 머지할 코드를 확인했다는 뜻입니다.',
       note: {
-        before: '버그가 없다는 뜻은 아닙니다. 테스트는 테스트한 것만 잡아내며, 확인이 다루지 않는 범위는 ',
+        before: '체크를 통과했다고 버그가 없는 것은 아닙니다. 테스트가 없는 곳의 버그는 잡지 못합니다. 확인하지 않는 범위는 ',
         link: '스펙',
-        after: '에 적혀 있습니다.',
+        after: '에 적어 두었습니다.',
       },
       specLink: '상태별 의미 자세히 보기',
       statesLabel: '확인의 상태',
@@ -595,7 +593,7 @@ export const ui: Record<Lang, Strings> = {
       verdicts: [
         {
           title: `확인 · ${hash}에서 통과`,
-          line: '브랜치 끝의 커밋, 곧 지금 머지하려는 코드를 확인했습니다.',
+          line: '지금 머지할 브랜치의 마지막 커밋을 확인했습니다.',
           gate: '머지할 수 있음',
         },
         {
@@ -614,18 +612,18 @@ export const ui: Record<Lang, Strings> = {
       nav: '사람의 몫',
       eyebrow: '사람의 몫',
       heading: '잘 맡기는 것도 실력',
-      text: '일을 맡긴다고 사람이 할 일이 없어지지는 않습니다. 처음에 이슈와 프로젝트 규칙을 쓰고, 끝에 결과를 읽고 머지하는 것은 여전히 사람입니다. 에이전트의 결과는 사람이 건넨 것만큼만 좋아집니다. 그래서 이슈를 더 분명하게 쓰는 법, 에이전트가 따를 수 있는 규칙을 다듬는 법, 실행이 남긴 기록을 읽고 머지를 판단하는 법을 계속 익혀야 합니다. 릴리스는 언제나 사람이 내보냅니다.',
+      text: '맡긴다고 사람의 일이 없어지지는 않습니다. 이슈와 프로젝트 규칙을 쓰고, 결과를 받아들일지 최종 결정하는 것은 여전히 사람의 몫입니다. 이슈와 규칙이 허술하면 결과도 허술합니다. 그래서 이슈를 분명하게 쓰고, 에이전트가 따를 수 있게 규칙을 다듬고, 남은 기록을 읽고 판단하는 법을 사람도 계속 익혀야 합니다. 릴리스는 언제나 사람이 합니다.',
       specLink: '사람의 몫 자세히 보기',
     },
     products: {
       nav: '제품',
       eyebrow: '제품',
-      heading: '사용할 수 있는 곳',
+      heading: '활용 사례',
       lines: {
         agentic: 'Claude Code에 설치하는 플러그인입니다. 세션에 이슈를 맡기면 모든 단계를 끝까지 진행합니다.',
-        Owlery: '데스크톱 앱입니다. 에이전트를 백그라운드에서 실행하고, 이슈마다 진행 상황을 인박스 형태로 보여 줍니다.',
+        Owlery: '데스크톱 앱입니다. 에이전트를 백그라운드에서 실행하고, 이슈별 진행 상황을 인박스로 보여 줍니다.',
       },
-      note: '세부 방식은 제품마다 정합니다.',
+      note: '세부 방식은 각 제품이 정합니다.',
     },
     faq: {
       nav: '자주 묻는 질문',
@@ -634,15 +632,15 @@ export const ui: Record<Lang, Strings> = {
       items: [
         {
           q: ['에이전트마다 다른 모델을 써야 하나요?'],
-          a: ['아닙니다. 서로의 컨텍스트 없이 새로 시작하는 것만으로 충분히 분리됩니다. 단계마다 다른 모델을 쓰면 더 좋지만, 꼭 필요하지는 않습니다.'],
+          a: ['아닙니다. 서로의 컨텍스트 없이 새로 시작하는 것으로 충분합니다. 다른 모델을 쓰면 더 좋지만 필수는 아닙니다.'],
         },
         {
           q: [{ method: 'acronym' }, '를 설치하나요?'],
-          a: ['아닙니다. 이것은 규칙이고, 설치하는 것은 이 규칙을 따르는 제품입니다.'],
+          a: ['아닙니다. ', { method: 'acronym' }, '는 방법론이고, 설치하는 것은 이 방법론을 따르는 제품입니다.'],
         },
       ],
     },
-    footerLine: ['이 페이지의 내용은 모두 ', { method: 'acronym' }, ' 스펙에서 왔습니다. 스펙은 영어와 한국어로 읽을 수 있습니다.'],
+    footerLine: ['이 페이지의 내용은 모두 ', { method: 'acronym' }, ' 스펙을 바탕으로 합니다. 스펙은 영어와 한국어로 읽을 수 있습니다.'],
     footerSpec: '스펙',
     footerProducts: '제품',
     footerRepository: '소스',

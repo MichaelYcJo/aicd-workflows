@@ -26,7 +26,7 @@ const { acronym, name } = namePart(lang);
   <div class="wrap">
     <div class="intro">
       <h1 id="hero-heading">{acronym}<span class="soft">{name}</span></h1>
-      <p class="lede"><Phrase lang={lang} phrase={t.text} /></p>
+      <div class="lede">{t.text.map((paragraph) => <p><Phrase lang={lang} phrase={paragraph} /></p>)}</div>
       <div class="cta">
         <a class="btn btn-primary" href={specHref(lang)} hreflang={lang}>{ui[lang].readSpec}</a>
         {

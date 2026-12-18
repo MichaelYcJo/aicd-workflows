@@ -209,6 +209,14 @@ for (const p of pages) {
       expect(await weight('#hero-heading')).toBeGreaterThan(await weight(other));
     }
     await expect(page.locator('.hero .lede')).toContainText(acronym);
+    // The hero's text stands one sentence to a paragraph (`copy.md`, row 1):
+    // each phrase of `ui.ts` is its own paragraph of `.lede`, in order.
+    const text = ui[p.lang as Lang].hero.text;
+    const paragraphs = page.locator('.hero .lede > p');
+    await expect(paragraphs).toHaveCount(text.length);
+    for (const [i, phrase] of text.entries()) {
+      for (const piece of phrase) if (typeof piece === 'string') await expect(paragraphs.nth(i)).toContainText(piece);
+    }
     await expect(page.locator('.nav .logo')).toHaveText(acronym);
     await expect(page.locator('.footer .logo')).toHaveText(acronym);
   });
