@@ -19,7 +19,7 @@ No choice is left to the build.
 
 | Phase | Stands on | Delivers | Verified by | Status |
 |---|---|---|---|---|
-| 1 | nothing | The rewritten lines of both editions, the hero's paragraphs and pattern 11; *Scope* items 1 to 9 | `pnpm --dir site install --frozen-lockfile && pnpm --dir site run verify`; *Scope* items 1 and 2 by the proofer's reading | |
+| 1 | nothing | The rewritten lines of both editions, the hero's paragraphs and pattern 11; *Scope* items 1 to 9 | `pnpm --dir site install --frozen-lockfile && pnpm --dir site run verify`; *Scope* items 1 and 2 by the proofer's reading | built at 66968b0, fixed at c7026d3, 8932bfa and 531bdcc |
 
 ## Overlap with the release
 
