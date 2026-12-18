@@ -61,7 +61,7 @@ A fact the landing states stands in the text of one section, the section this ta
 | An AI that built none of the change checks it at one commit, and its result shows as a check on the pull request | How it works, step 3 |
 | The result names one commit, and anything pushed after it turns the check red again | What a cleared inspection means at one commit |
 | What a cleared inspection does not promise | What a cleared inspection means at one commit, in its note |
-| The person merges, and a release always waits for the person | Your part |
+| The person makes the final call on whether to accept the result, and a release always waits for the person | Your part |
 | The person keeps learning to hand work over well, because the agents' work is only as good as what the person gives them | Your part |
 | Which products run the method, and what each does | The products |
 | Whether the agents need different models | The FAQ |
