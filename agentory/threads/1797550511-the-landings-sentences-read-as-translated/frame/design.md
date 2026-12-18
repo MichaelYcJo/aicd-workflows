@@ -29,9 +29,9 @@ In:
 
 5. **The hero's text stands one sentence to a paragraph.** `Hero.text` in `ui.ts` becomes a list of phrases, `Hero.astro` draws each as a paragraph inside `.lede`, `site.css` spaces them, and `site/copy.md`'s row for the hero says so.
 6. **The one-commit section says the final check is bound to one commit**, so a reader does not take every review as bound to a commit.
-7. **Your part names the final decision** as the person's, where it named the merge.
+7. **Your part names the final call on whether to accept the result** as the person's, where it named reading and merging the result; the final verdict stays the inspector's, as `spec/aicd.md` §1 gives it.
 8. **The products section is headed 활용 사례 and "Where it is used".**
-9. **The FAQ calls the method 방법론 and "a methodology"**, where it said 방식 and "a set of rules".
+9. **The FAQ calls the method 방법론 and "a methodology"**, where it said 규칙 and "a set of rules".
 
 Out: `spec/`; the hero's pull request mock, whose labels are noun phrases.
 

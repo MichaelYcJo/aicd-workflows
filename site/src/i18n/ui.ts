@@ -322,7 +322,7 @@ export const ui: Record<Lang, Strings> = {
       steps: [
         {
           title: 'The person writes the issue.',
-          text: 'Write it as you would for a colleague. The agents ask what only the person can decide up front, in one batch, and record a reason for each smaller decision, so it can be changed later.',
+          text: 'Write it as you would for a colleague. Before they start, the agents ask in one batch what only the person can decide. They make the smaller decisions themselves and record a reason for each, so the person can change any of them later.',
         },
         {
           title: 'Separate agents plan, build and review.',
@@ -398,7 +398,7 @@ export const ui: Record<Lang, Strings> = {
       nav: 'Your part',
       eyebrow: 'Your part',
       heading: 'Handing work over well is a skill.',
-      text: 'Handing work to agents does not leave the person with nothing to do. The person still writes the issue and the project’s rules, and makes the final decision. The agents’ work is only as good as what they are given, so the person has to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to make that decision. Releases always wait for the person.',
+      text: 'Handing work to agents does not leave the person with nothing to do. The person still writes the issue and the project’s rules, and makes the final call on whether to accept the result. The agents’ work is only as good as what they are given, so the person has to keep learning: writing clearer issues, shaping rules the agents can follow, and reading what a run left behind well enough to make that call. Releases always wait for the person.',
       specLink: 'More on the person’s part',
     },
     products: {
@@ -536,7 +536,7 @@ export const ui: Record<Lang, Strings> = {
       steps: [
         {
           title: '사람이 이슈를 씁니다.',
-          text: '동료에게 부탁하듯 적으면 됩니다. 사람이 정해야 할 것은 시작 전에 한 번에 묻고, 작은 결정은 에이전트가 이유를 남기고 정하므로 나중에 바꿀 수 있습니다.',
+          text: '동료에게 부탁하듯 적으면 됩니다. 에이전트는 사람이 정해야 할 것만 시작 전에 한 번에 묻고, 작은 결정은 이유를 남긴 채 직접 정합니다. 남긴 결정은 나중에 바꿀 수 있습니다.',
         },
         {
           title: '설계, 구현, 리뷰를 서로 다른 에이전트가 맡습니다.',
@@ -554,7 +554,7 @@ export const ui: Record<Lang, Strings> = {
       nav: '커밋 하나',
       eyebrow: '커밋 하나',
       heading: '커밋 하나에만 유효한 확인',
-      text: '마지막 확인은 커밋 하나를 기준으로 합니다. 확인 뒤에 커밋을 더 올리면 체크가 다시 실패하고, 확인을 새로 받아야 합니다. 그래서 체크가 통과로 떠 있다면 지금 머지할 코드를 확인했다는 뜻입니다.',
+      text: '마지막 확인은 커밋 하나를 기준으로 합니다. 확인 뒤에 커밋이 더 올라오면 새로 확인을 받을 때까지 체크는 실패로 남습니다. 그래서 체크가 통과로 떠 있다면 지금 머지할 코드를 확인했다는 뜻입니다.',
       note: {
         before: '체크를 통과했다고 버그가 없는 것은 아닙니다. 테스트가 없는 곳의 버그는 잡지 못합니다. 확인하지 않는 범위는 ',
         link: '스펙',
@@ -612,7 +612,7 @@ export const ui: Record<Lang, Strings> = {
       nav: '사람의 몫',
       eyebrow: '사람의 몫',
       heading: '잘 맡기는 것도 실력',
-      text: '맡긴다고 사람의 일이 없어지지는 않습니다. 이슈와 프로젝트 규칙을 쓰고, 최종 결정을 내리는 것은 여전히 사람의 몫입니다. 이슈와 규칙이 허술하면 결과도 허술합니다. 그래서 이슈를 분명하게 쓰고, 규칙을 다듬고, 남은 기록을 읽고 판단하는 법을 사람도 계속 익혀야 합니다. 릴리스는 언제나 사람이 합니다.',
+      text: '맡긴다고 사람의 일이 없어지지는 않습니다. 이슈와 프로젝트 규칙을 쓰고, 결과를 받아들일지 최종 결정하는 것은 여전히 사람의 몫입니다. 이슈와 규칙이 허술하면 결과도 허술합니다. 그래서 이슈를 분명하게 쓰고, 규칙을 다듬고, 남은 기록을 읽고 판단하는 법을 사람도 계속 익혀야 합니다. 릴리스는 언제나 사람이 합니다.',
       specLink: '사람의 몫 자세히 보기',
     },
     products: {
@@ -623,7 +623,7 @@ export const ui: Record<Lang, Strings> = {
         agentic: 'Claude Code에 설치하는 플러그인입니다. 세션에 이슈를 맡기면 모든 단계를 끝까지 진행합니다.',
         Owlery: '데스크톱 앱입니다. 에이전트를 백그라운드에서 실행하고, 이슈별 진행 상황을 인박스로 보여 줍니다.',
       },
-      note: '세부 방식은 제품마다 다릅니다.',
+      note: '세부 방식은 각 제품이 정합니다.',
     },
     faq: {
       nav: '자주 묻는 질문',
