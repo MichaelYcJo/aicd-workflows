@@ -33,6 +33,11 @@ text: '동료에게 부탁하듯 적으면 됩니다. 에이전트는 사람이 
 text: '마지막 확인은 커밋 하나를 기준으로 합니다. 확인 뒤에 커밋을 더 올리면 새 확인이 통과할 때까지 체크가 다시 실패합니다. 그래서 체크가 통과로 떠 있다면 지금 머지할 코드를 확인했다는 뜻입니다.',
 ```
 
+```iadd
+verdict: fixed c7026d3
+answer: The Korean first step names the agent once as the subject of both acts, and the one-commit text keeps the check as its one subject.
+```
+
 ### 2. The English first step keeps a passive and attaches "up front" to the wrong verb
 
 ```iadd
@@ -49,6 +54,11 @@ The list of strings comes from the diff's hunks of `ui.en`, which name every Eng
 ```ts
 // site/src/i18n/ui.ts, en, how.steps[0].text
 text: 'Write it as you would for a colleague. Up front, in one batch, the agents ask what only the person can decide. They record a reason for each smaller decision, so the person can change it later.',
+```
+
+```iadd
+verdict: fixed c7026d3
+answer: The English first step says the agents ask before they start, in the active voice, and that the person can change a decision later.
 ```
 
 ### 3. The hero and the page's description drop "against the issue" in both editions, and the Korean products note no longer says each product decides
@@ -88,6 +98,11 @@ note: '세부 방식은 제품마다 따로 정합니다.',
 The hero says it under the method's name, and opens from the reader's situation, that AI writes more code than a person can review line by line. It makes no promise and does not define the method. Every section serves this sentence. A section, a line or a picture that does not serve it leaves the landing, and the specification keeps what it said.
 ```
 
+```iadd
+verdict: fixed c7026d3
+answer: The hero keeps the short text the owner approved; site/copy.md The message now says the hero states the message in short and How it works says the check reads the issue, and the Korean products note says each product decides. The run's judgment is in frame/plan.md.
+```
+
 ### 4. Your part gives the person "the final decision", which reads against the final verdict the specification gives an AI, and `site/copy.md` still says the person merges
 
 ```iadd
@@ -119,6 +134,11 @@ Handing work over does not leave the person with nothing to do: the issue and th
 | The person makes the final decision, on the check, to take the work, and a release always waits for the person | Your part |
 ```
 
+```iadd
+verdict: fixed c7026d3
+answer: Your part keeps the owner's 최종 결정 and says what it decides, whether to accept the result, in both editions, and site/copy.md's row for Your part follows.
+```
+
 ### 5. No case holds that the hero draws each phrase as its own paragraph, and a hero that drops its first sentence passes every case
 
 ```iadd
@@ -143,6 +163,11 @@ test(`the hero's text on ${p.path} draws each phrase of the copy as its own para
     for (const piece of phrase) if (typeof piece === 'string') await expect(paragraphs.nth(i)).toContainText(piece);
   }
 });
+```
+
+```iadd
+verdict: fixed c7026d3
+answer: The hero's case in site/e2e/site.spec.ts asks that .lede hold one paragraph per phrase of ui.ts, each holding its phrase's text, in order.
 ```
 
 ## Confirmations
