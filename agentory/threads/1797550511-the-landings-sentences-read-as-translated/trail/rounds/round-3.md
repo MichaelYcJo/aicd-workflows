@@ -29,6 +29,11 @@ Why it matters: the unit is `how.steps[0].text` of `ui.ko`, which fix commit `89
 text: '동료에게 부탁하듯 적으면 됩니다. 에이전트는 사람이 정해야 할 것만 시작 전에 한 번에 묻고, 작은 결정은 직접 내리고 이유를 기록해 둡니다. 사람은 그 결정을 나중에 바꿀 수 있습니다.',
 ```
 
+```iadd
+verdict: fixed 531bdcc
+answer: The Korean first step ends its sentence on the agent's acts, and a sentence of its own says the person can change a decision later, as the English and principle 1 say.
+```
+
 ## Confirmations
 
 ```iadd
