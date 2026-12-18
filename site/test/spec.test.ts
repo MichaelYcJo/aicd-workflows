@@ -206,7 +206,7 @@ describe('the method’s name and the products in a line of copy', () => {
     });
 
     it(`names the method in the ${lang} hero’s text by the title’s acronym`, () => {
-      const pieces = ui[lang].hero.text.filter((p) => typeof p !== 'string');
+      const pieces = ui[lang].hero.text.flat().filter((p) => typeof p !== 'string');
       expect(pieces).toEqual([{ method: 'acronym' }]);
     });
 
