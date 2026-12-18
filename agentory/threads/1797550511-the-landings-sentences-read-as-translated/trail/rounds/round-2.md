@@ -31,6 +31,11 @@ Why it matters: the close of round 1 finding 3 does not hold for one item its gr
 그래서 이슈를 분명하게 쓰고, 에이전트가 따를 수 있게 규칙을 다듬고, 남은 기록을 읽고 판단하는 법을 사람도 계속 익혀야 합니다.
 ```
 
+```iadd
+verdict: fixed 8932bfa
+answer: The Korean Your part says 에이전트가 따를 수 있게 규칙을 다듬고, as the English and site/copy.md's row 5 do. The same commit makes the first step's smaller decisions read with the agent as their one subject, which the round's opening paragraph named.
+```
+
 ### 2. `site/copy.md`'s fact table still says Your part states that the person merges
 
 ```iadd
@@ -46,6 +51,11 @@ Why it matters: the close of round 1 finding 4 holds for the copy and for row 5 
 ```md
 <!-- site/copy.md:64, the fact table -->
 | The person makes the final call on whether to accept the result, and a release always waits for the person | Your part |
+```
+
+```iadd
+verdict: fixed 8932bfa
+answer: site/copy.md's fact row says the person makes the final call on whether to accept the result, as row 5 does; frame/plan.md cites invariant 7 in §5.
 ```
 
 ## Confirmations
