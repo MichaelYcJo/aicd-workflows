@@ -1,7 +1,8 @@
 ---
 // A home page, in one language: the navigation, then the sections in the
-// order `copy.md` gives, the hero, the problem, How it works, the certified
-// section, Your part, the products and the FAQ, and the footer.
+// order `copy.md` gives, the hero, the problem, How it works, the records
+// and the documents, the certified section, Your part, the products and the
+// FAQ, and the footer.
 import Base from '../layouts/Base.astro';
 import { meta } from '../content/page';
 import { ui } from '../i18n/ui';
@@ -14,6 +15,7 @@ import Hero from './Hero.astro';
 import How from './How.astro';
 import Problem from './Problem.astro';
 import Products from './Products.astro';
+import Records from './Records.astro';
 import YourPart from './YourPart.astro';
 
 interface Props {
@@ -29,6 +31,7 @@ const t = ui[lang];
 // which follows the hero, is left unlinked.
 const sections: NavLink[] = [
   { id: 'how', label: t.how.nav },
+  { id: 'records', label: t.records.nav },
   { id: 'commit', label: t.commit.nav },
   { id: 'your-part', label: t.yourPart.nav },
   { id: 'products', label: t.products.nav },
@@ -42,6 +45,7 @@ const sections: NavLink[] = [
     <Hero lang={lang} next={sections[0]} />
     <Problem lang={lang} />
     <How lang={lang} />
+    <Records lang={lang} />
     <Commit lang={lang} />
     <YourPart lang={lang} />
     <Products lang={lang} />

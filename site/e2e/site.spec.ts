@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { products } from '../src/content/products';
-import { ui } from '../src/i18n/ui';
+import { ui, type Phrase } from '../src/i18n/ui';
 import type { Lang } from '../src/lib/spec';
 import { copies, minWords, sentences } from '../test/copied';
 
@@ -23,6 +23,17 @@ function titleOf(file: string): { acronym: string; name: string } {
   return { acronym: title![1].trim(), name: title![2].trim() };
 }
 const acronymOf = (file: string) => titleOf(file).acronym;
+
+// A line of copy as the page draws its text, the method's name read from
+// the specification file's title.
+const drawn = (phrase: Phrase, file: string) =>
+  phrase
+    .map((piece) => {
+      if (typeof piece === 'string') return piece;
+      if ('method' in piece) return titleOf(file)[piece.method];
+      return 'code' in piece ? piece.code : piece.product;
+    })
+    .join('');
 
 // Every sentence of both specification files, cut by the copied-sentence
 // guard's own rule, less a run that holds fewer than its three words once a
@@ -124,9 +135,10 @@ for (const p of pages) {
   });
 
   // The page holds the sections of `copy.md` in its order, the hero, the
-  // problem, How it works, the certified section, Your part, the products
-  // and the FAQ, and the footer closes it. Its pictures are the pull
-  // request, the side-by-side and the timeline, and nothing of the parts the
+  // problem, How it works, the records and the documents, the certified
+  // section, Your part, the products and the FAQ, and the footer closes it.
+  // Its pictures are the pull request, the side-by-side, the two folders and
+  // the timeline, and nothing of the parts the
   // page dropped stands: no stat row, pill or product strip, no station of a
   // diagram, no comparison table, no invariant or principle card and no
   // final call.
@@ -135,7 +147,7 @@ for (const p of pages) {
   }) => {
     await page.goto(p.path);
     const order = await page.locator('main > section[id]').evaluateAll((all) => all.map((s) => s.id));
-    expect(order).toEqual(['top', 'problem', 'how', 'commit', 'your-part', 'products', 'faq']);
+    expect(order).toEqual(['top', 'problem', 'how', 'records', 'commit', 'your-part', 'products', 'faq']);
     for (const id of order.slice(1)) await expect(page.locator(`#${id} h2`), id).toHaveCount(1);
     // After the skip link and the navigation, the page is its main part and
     // the footer, in that order.
@@ -148,6 +160,7 @@ for (const p of pages) {
     await expect(page.locator('#problem .versus > .vs')).toHaveCount(2);
     await expect(page.locator('#problem .versus .ctxbox')).toHaveCount(3);
     await expect(page.locator('#how .steps > li')).toHaveCount(3);
+    await expect(page.locator('#records .places > .place')).toHaveCount(2);
     await expect(page.locator('#commit .graph')).toBeVisible();
     for (const gone of [
       '.stats',
@@ -210,7 +223,7 @@ for (const p of pages) {
     await expect(h1.locator('.soft')).toHaveCSS('display', 'block');
     const size = (selector: string) => page.locator(selector).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     const weight = (selector: string) => page.locator(selector).evaluate((el) => Number(getComputedStyle(el).fontWeight));
-    for (const other of ['#problem-heading', '#how-heading', '#commit-heading', '#your-part-heading', '#products-heading', '#faq-heading']) {
+    for (const other of ['#problem-heading', '#how-heading', '#records-heading', '#commit-heading', '#your-part-heading', '#products-heading', '#faq-heading']) {
       expect(await size('#hero-heading')).toBeGreaterThanOrEqual(await size(other));
       expect(await weight('#hero-heading')).toBeGreaterThan(await weight(other));
     }
@@ -314,6 +327,28 @@ for (const p of pages) {
       await expect(paragraphs).toHaveText(step.text);
       await expectLineBreaks(paragraphs, step.text);
     }
+  });
+
+  // The records and the documents: its text draws the line breaks its strings
+  // hold, its picture shows the folder AI reads, then the settle, then the
+  // folder people read, each folder with its rows, and its link leads to the
+  // specification.
+  test(`the records and the documents on ${p.path} show both folders with the settle between them`, async ({ page }) => {
+    await page.goto(p.path);
+    const t = ui[p.lang as Lang].records;
+    await expect(page.locator('.nav-links a[href="#records"]')).toHaveText(t.nav);
+    await expect(page.locator('#records-heading')).toHaveText(t.heading);
+    await expectLineBreaks(page.locator('#records .sub'), t.text.map((phrase) => drawn(phrase, p.spec)));
+    const parts = page.locator('#records .places > *');
+    await expect(parts).toHaveCount(3);
+    for (const [k, place] of [[0, t.ai], [2, t.people]] as const) {
+      await expect(parts.nth(k).locator('h3')).toHaveText(place.folder);
+      await expect(parts.nth(k).locator('dt')).toHaveText(place.rows.map((row) => row.label));
+      await expect(parts.nth(k).locator('dd')).toHaveText(place.rows.map((row) => row.value));
+    }
+    await expect(parts.nth(1)).toContainText(t.step);
+    await expect(page.locator('#records .places-note')).toHaveText(drawn(t.note, p.spec));
+    await expect(page.locator('#records .more')).toHaveAttribute('href', specLink(p.spec));
   });
 
   // The products section names each product of `products.ts`, in its order,
@@ -423,6 +458,7 @@ for (const p of pages) {
       '#problem .versus > *',
       '#problem .pair > .ctxbox',
       '#how .steps > li',
+      '#records .places > .place',
       '#commit .commit-head, #commit .states, #commit .graph',
       '#your-part .head > *',
       '#products .prods > li',

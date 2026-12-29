@@ -2,8 +2,8 @@
 // method's name, which the hero's heading, the logo and every line of copy
 // that names the method take from the specification's title (`namePart`,
 // `spans`), and the heading of each section the landing links (`linkTo`).
-// The headings, and the first cell of the row whose heading the landing
-// links for the states, stand here and nowhere else in the site's source. A renamed heading fails the build, naming it,
+// The headings, and the first cell of each row whose heading the landing
+// links, stand here and nowhere else in the site's source. A renamed heading fails the build, naming it,
 // until the text here is changed to match. So does a names row whose first
 // cell changed, and a title whose acronym and name disagree.
 import { ui, type Phrase } from '../i18n/ui';
@@ -34,6 +34,9 @@ export const rows = {
   // The certified section: the definitions of the states its timeline
   // shows, in the names table.
   states: { en: 'cleared, lapsed, not cleared', ko: '합격, 효력을 잃음, 합격 아님' },
+  // The records and the documents: the definition of the settle, in the
+  // same table.
+  settle: { en: 'the settle', ko: 'settle' },
 } satisfies Record<string, Text>;
 
 // A section of the specification the landing links.
@@ -47,10 +50,11 @@ export function namePart(lang: Lang, spec: Spec = specOf(lang)): Title {
 }
 
 // A piece of a line of copy, as the page draws it: its text, and the link
-// it carries where it names a product.
+// it carries where it names a product, or whether it is set as code.
 export interface Span {
   text: string;
   href?: string;
+  code?: boolean;
 }
 
 // A line of copy with each piece filled: the method's acronym or name from
@@ -63,6 +67,7 @@ export function spans(lang: Lang, phrase: Phrase, spec: Spec = specOf(lang)): Sp
   return phrase.map((piece) => {
     if (typeof piece === 'string') return { text: piece };
     if ('method' in piece) return { text: title[piece.method] };
+    if ('code' in piece) return { text: piece.code, code: true };
     const { name, href } = productOf(piece.product);
     return { text: name, href };
   });
