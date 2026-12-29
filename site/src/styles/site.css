@@ -705,6 +705,11 @@ a:hover > .arrow {
   font-size: var(--text-lg-plus);
   line-height: 1.55;
   color: var(--color-muted);
+  white-space: pre-line;
+}
+
+.sub + .sub {
+  margin-top: var(--space-3);
 }
 
 .more {
@@ -750,6 +755,11 @@ a:hover > .arrow {
 .steps p {
   font-size: var(--text-md-plus);
   color: var(--color-muted);
+  white-space: pre-line;
+}
+
+.steps p + p {
+  margin-top: var(--space-3);
 }
 
 /* A chip: a short label in a box, in the tone of what it says. */
@@ -997,7 +1007,7 @@ a:hover > .arrow {
   letter-spacing: -0.04em;
 }
 
-.commit .sub {
+.commit h2 + .sub {
   margin-top: var(--space-5);
 }
 

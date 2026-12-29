@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { products } from '../src/content/products';
 import { ui } from '../src/i18n/ui';
 import type { Lang } from '../src/lib/spec';
@@ -56,6 +56,12 @@ const stateButtons = (page: Page) => page.locator('#commit .sbtn');
 async function showCommit(page: Page) {
   await page.locator('#commit .graph').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => !document.querySelector('#commit astro-island[ssr]'));
+}
+
+// Each paragraph draws the line breaks its string holds. `toHaveText` reads
+// a line break as a space, so this reads the text as it is drawn.
+async function expectLineBreaks(paragraphs: Locator, text: string[]) {
+  expect(await paragraphs.evaluateAll((all) => all.map((p) => (p as HTMLElement).innerText))).toEqual(text);
 }
 
 // The parts of a section that the layout's script reveals as each scrolls
@@ -257,6 +263,7 @@ for (const p of pages) {
     const t = ui[p.lang as Lang].commit;
     await expect(page.locator('#commit-heading')).toHaveText(t.heading);
     await expect(page.locator('#commit .commit-head .sub')).toHaveText(t.text);
+    await expectLineBreaks(page.locator('#commit .commit-head .sub'), t.text);
     const note = page.locator('#commit .commit-note');
     await expect(note).toHaveText(t.note.before + t.note.link + t.note.after);
     await expect(note.locator('a')).toHaveText(t.note.link);
@@ -284,6 +291,7 @@ for (const p of pages) {
     await expect(page.locator('.nav-links a[href="#your-part"]')).toHaveText(t.nav);
     await expect(page.locator('#your-part-heading')).toHaveText(t.heading);
     await expect(page.locator('#your-part .sub')).toHaveText(t.text);
+    await expectLineBreaks(page.locator('#your-part .sub'), t.text);
     const style = (selector: string) =>
       page.locator(selector).evaluate((el) => {
         const s = getComputedStyle(el);
@@ -292,6 +300,20 @@ for (const p of pages) {
     expect(await style('#your-part')).toEqual(await style('#problem'));
     expect(await style('#your-part-heading')).toEqual(await style('#problem-heading'));
     await expect(page.locator('#your-part .more')).toHaveAttribute('href', specLink(p.spec));
+  });
+
+  // The problem's text and each step's text stand one paragraph to a string
+  // of `ui.ts`, with the line breaks the string holds.
+  test(`the problem and the steps on ${p.path} draw their paragraphs and line breaks`, async ({ page }) => {
+    await page.goto(p.path);
+    const t = ui[p.lang as Lang];
+    await expect(page.locator('#problem .sub')).toHaveText(t.problem.text);
+    await expectLineBreaks(page.locator('#problem .sub'), t.problem.text);
+    for (const [i, step] of t.how.steps.entries()) {
+      const paragraphs = page.locator('#how .steps > li').nth(i).locator('p');
+      await expect(paragraphs).toHaveText(step.text);
+      await expectLineBreaks(paragraphs, step.text);
+    }
   });
 
   // The products section names each product of `products.ts`, in its order,
