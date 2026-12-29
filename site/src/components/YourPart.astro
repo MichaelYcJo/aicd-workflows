@@ -22,7 +22,7 @@ const t = ui[lang].yourPart;
         <h2 id="your-part-heading">{t.heading}</h2>
       </div>
       <div>
-        <p class="sub">{t.text}</p>
+        {t.text.map((paragraph) => <p class="sub">{paragraph}</p>)}
         <a class="more" href={linkTo(lang, 'asks')} hreflang={lang}>{t.specLink} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>

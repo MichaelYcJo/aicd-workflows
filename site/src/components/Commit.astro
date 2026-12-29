@@ -23,7 +23,7 @@ const t = ui[lang].commit;
     <div class="commit-head rv">
       <p class="eyebrow">{t.eyebrow}</p>
       <h2 id="commit-heading">{t.heading}</h2>
-      <p class="sub">{t.text}</p>
+      {t.text.map((paragraph) => <p class="sub">{paragraph}</p>)}
       <p class="commit-note">
         {t.note.before}<a href={linkTo(lang, 'promises')} hreflang={lang}>{t.note.link}</a>{t.note.after}
       </p>
