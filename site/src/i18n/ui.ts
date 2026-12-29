@@ -1,7 +1,7 @@
 // Every string the site writes itself, one object per language: the labels,
 // the copy of each section, the page's title and description, and what the
 // page draws as illustration: the hero's pull request, the problem's two
-// panels and the certified section's timeline. The copy is written from the
+// panels, the two folders and the certified section's timeline. The copy is written from the
 // specification by `copy.md`, and copies no sentence of it. Nor is it a near
 // copy of one: a line that shares two or more of a sentence's content words
 // neither keeps them in the sentence's clause and word order with no more
@@ -44,6 +44,7 @@ export interface Strings {
   hero: Hero;
   problem: Problem;
   how: How;
+  records: Records;
   commit: Commit;
   yourPart: YourPart;
   products: Products;
@@ -59,9 +60,9 @@ export interface Strings {
 }
 
 // A piece of a line of copy: words of its own, the method's acronym or its
-// name as the specification's title writes them, or a product's name, which
-// the page links to the product's repository.
-export type Piece = string | { method: 'acronym' | 'name' } | { product: ProductName };
+// name as the specification's title writes them, a product's name, which the
+// page links to the product's repository, or a folder's name, set as code.
+export type Piece = string | { method: 'acronym' | 'name' } | { product: ProductName } | { code: string };
 
 // A section's `text` holds one string per paragraph, and a line break (`\n`)
 // inside a paragraph is drawn as one (`site.css`, `.sub` and `.steps p`).
@@ -105,6 +106,30 @@ export interface How {
   steps: { title: string; text: string[] }[];
   principlesLink: string;
   invariantsLink: string;
+}
+
+// One of the two places: its folder's name, and its rows, each a label and
+// what it says, in the same order in both places.
+export interface Place {
+  folder: string;
+  rows: { label: string; value: string }[];
+}
+
+// The records and the documents: the heading, the text, the label of its
+// link to the definition of the settle, and its picture, which sets the
+// folder AI reads beside the folder people read, with the step that leads
+// from one to the other between them. The folders are those `agentic` uses,
+// and the note under them says so.
+export interface Records {
+  nav: string;
+  eyebrow: string;
+  heading: string;
+  text: Phrase[];
+  specLink: string;
+  ai: Place;
+  step: string;
+  people: Place;
+  note: Phrase;
 }
 
 // A line of one of the problem's boxes: text, with a piece set as code where it has
@@ -348,6 +373,45 @@ export const ui: Record<Lang, Strings> = {
       principlesLink: 'The principles behind the steps',
       invariantsLink: 'The rules every run keeps',
     },
+    records: {
+      nav: 'Records',
+      eyebrow: 'Records and docs',
+      heading: 'Records for AI, documents for people.',
+      text: [
+        [{ method: 'acronym' }, ' separates the place AI reads from the place people read.'],
+        [
+          'While they work, the agents write what they pass on to each other in ',
+          { code: 'agentory/' },
+          '. People read the finished documents in ',
+          { code: 'docs/' },
+          '.',
+        ],
+        [
+          'After a release, a step called settle clears the records. Decisions worth keeping move to ',
+          { code: 'docs/' },
+          ', and the rest is deleted.',
+        ],
+      ],
+      specLink: 'More on the settle',
+      ai: {
+        folder: 'agentory/',
+        rows: [
+          { label: 'Read by', value: 'AI' },
+          { label: 'Holds', value: 'The design, build notes, review findings and the final check' },
+          { label: 'Kept', value: 'Until the settle' },
+        ],
+      },
+      step: 'settle',
+      people: {
+        folder: 'docs/',
+        rows: [
+          { label: 'Read by', value: 'People' },
+          { label: 'Holds', value: 'The rules and decisions in force now' },
+          { label: 'Kept', value: 'For good' },
+        ],
+      },
+      note: ['These are the folder names ', { product: 'agentic' }, ' uses. Other products may use different ones.'],
+    },
     commit: {
       nav: 'What a check covers',
       eyebrow: 'What a check covers',
@@ -577,6 +641,41 @@ export const ui: Record<Lang, Strings> = {
       ],
       principlesLink: '단계 뒤에 있는 원칙',
       invariantsLink: '어떤 실행도 지키는 규칙',
+    },
+    records: {
+      nav: '기록과 문서',
+      eyebrow: '기록과 문서',
+      heading: 'AI가 읽는 기록, 사람이 읽는 문서',
+      text: [
+        [{ method: 'acronym' }, '는 AI가 읽는 곳과 사람이 읽는 곳을 나눠서 개발합니다.'],
+        [
+          'AI는 작업하면서 주고받는 내용을 ',
+          { code: 'agentory/' },
+          '에 적습니다.\n사람은 ',
+          { code: 'docs/' },
+          '에 정리된 문서를 봅니다.',
+        ],
+        ['릴리스가 끝나면 settle로 기록을 정리합니다.\n남길 결정은 ', { code: 'docs/' }, '로 옮기고, 나머지는 지웁니다.'],
+      ],
+      specLink: 'settle 자세히 보기',
+      ai: {
+        folder: 'agentory/',
+        rows: [
+          { label: '읽는 쪽', value: 'AI' },
+          { label: '담는 것', value: '설계, 구현 메모, 리뷰 지적, 최종 확인' },
+          { label: '남는 기간', value: 'settle 때까지' },
+        ],
+      },
+      step: 'settle',
+      people: {
+        folder: 'docs/',
+        rows: [
+          { label: '읽는 쪽', value: '사람' },
+          { label: '담는 것', value: '지금 지키는 규칙과 결정' },
+          { label: '남는 기간', value: '계속' },
+        ],
+      },
+      note: [{ product: 'agentic' }, ' 기준 폴더 이름입니다. 제품마다 다를 수 있습니다.'],
     },
     commit: {
       nav: '체크의 범위',

@@ -976,6 +976,82 @@ a:hover > .arrow {
   color: var(--color-text);
 }
 
+.sub code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--color-text);
+}
+
+/* The records and the documents: the folder AI reads beside the folder
+ * people read, with the settle's arrow between them. The accent marks AI and
+ * the amber the person, as everywhere on the page. */
+.places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.place {
+  min-width: 0;
+  padding: var(--space-6-5) var(--space-6-5) var(--space-4);
+  border: 1px solid var(--color-accent-line);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-2);
+}
+
+.place.people {
+  border-color: var(--color-amber-line);
+}
+
+.place h3 {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+  color: var(--color-accent);
+}
+
+.place.people h3 {
+  color: var(--color-amber);
+}
+
+.place dl > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-md-plus);
+}
+
+.place dt {
+  color: var(--color-dim);
+}
+
+.places .step {
+  align-self: center;
+  padding: var(--space-1) var(--space-2-5);
+  border: 1px solid var(--color-line-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.places .to {
+  display: inline-block;
+}
+
+.places-note {
+  margin-top: var(--space-5);
+  font-size: var(--text-md);
+  text-align: center;
+  color: var(--color-dim);
+}
+
+.places-note a,
 .commit-note a,
 .qa details p a {
   color: var(--color-text);
@@ -1563,8 +1639,16 @@ a:hover > .arrow {
     margin-top: var(--space-10);
   }
   .versus,
+  .places,
   .prods {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* The settle leads down to the folder under it. */
+  .places .step {
+    justify-self: center;
+  }
+  .places .to {
+    transform: rotate(90deg);
   }
   .steps {
     grid-template-columns: minmax(0, 1fr);

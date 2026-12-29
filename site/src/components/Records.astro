@@ -1,0 +1,61 @@
+---
+// The records and the documents: the own heading and text, a link to the
+// definition of the settle, and the two folders side by side, the one AI
+// reads and the one people read, with the settle leading from the first to
+// the second.
+import { linkTo } from '../content/page';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/spec';
+import Phrase from './Phrase.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].records;
+const places = [
+  { place: t.ai, reader: 'ai' },
+  { place: t.people, reader: 'people' },
+];
+---
+
+<section class="section" id="records" aria-labelledby="records-heading">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 id="records-heading">{t.heading}</h2>
+      </div>
+      <div>
+        {t.text.map((phrase) => <p class="sub"><Phrase lang={lang} phrase={phrase} /></p>)}
+        <a class="more" href={linkTo(lang, 'settle')} hreflang={lang}>{t.specLink} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="places rv">
+      {
+        places.map(({ place, reader }, i) => (
+          <>
+            {i > 0 && (
+              <p class="step">
+                {t.step} <span class="to" aria-hidden="true">→</span>
+              </p>
+            )}
+            <div class:list={['place', reader]}>
+              <h3>{place.folder}</h3>
+              <dl>
+                {place.rows.map((row) => (
+                  <div>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </>
+        ))
+      }
+    </div>
+    <p class="places-note"><Phrase lang={lang} phrase={t.note} /></p>
+  </div>
+</section>

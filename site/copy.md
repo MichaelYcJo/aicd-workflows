@@ -30,13 +30,14 @@ The landing holds these sections in this order, and each says one thing. The nav
 | 1 | The hero | Its heading is the method's acronym with the method's name under it, both from the specification's title. Its text says the message, opening from the reader's situation, one sentence to a paragraph. Its primary button reads "Learn more" in English and "더 알아보기" in Korean, and opens the specification. A line under the buttons names the products that run the method. | The pull request mock | §1 | The whole specification file of the page's language, from the primary button, with no anchor |
 | 2 | The problem | An agent asked to review its own code reads it with the context it wrote it in, so it holds to what it first decided and passes over the mistakes in it. | The side-by-side of one session against separate sessions | §2 and §3 | §3, *How AICD differs* |
 | 3 | How it works | Three steps: the person asks for the work, and is asked up front, at once, what only the person can decide; different agents plan, build and review, each from the notes before it; an agent that took no part makes the final check. | None | §1 *The parts, in order*, §4 and §5 | §4, *The principles*, and §5, *The invariants of every workflow* |
-| 4 | What a cleared inspection means at one commit | The final check reads the code as it stands when the work is done, and a change after it turns the check red again, so a passing check is about the code the reader is about to merge. A note says what the result does not promise. | The commit timeline | §5, its invariant on one commit and its sub-section on what a cleared inspection promises, and the names table of §7 | *What a cleared inspection promises*, from the note; and the heading the names row stands under, for the definitions of the states the timeline shows |
-| 5 | Your part | The same AI gives different people different results, so the person keeps learning: to say clearly what they want, and to judge whether the result is right. The final decision and the release stay with the person. | None | §2 *What AICD asks of the person*, principle 1 and invariant 7 | *What AICD asks of the person* |
-| 6 | The products | Which products run the method, each in one line of what it is and what it does for the reader, and that each product decides its own details. | None | §8 | None |
-| 7 | A short FAQ | The few questions a first visit asks, each answered in two or three sentences. | None | The sections each answer restates | None |
-| 8 | The footer | The repository, the specification in each language, and each product's repository. | None | None | The whole specification file of each language |
+| 4 | The records and the documents | The method separates the place AI reads from the place people read: the agents write what they pass on in `agentory/`, people read `docs/`, and after a release the settle moves the decisions worth keeping to `docs/` and deletes the rest. A note says the folder names are those of `agentic`, because the specification leaves the names and places of the records to each product. It never says that AI does not read the documents, or that people may not read the records. | The two folders side by side, with the settle between them | §4, principle 11, and the rows of §7 on the thread's records and the settle | The heading the row on the settle stands under |
+| 5 | What a cleared inspection means at one commit | The final check reads the code as it stands when the work is done, and a change after it turns the check red again, so a passing check is about the code the reader is about to merge. A note says what the result does not promise. | The commit timeline | §5, its invariant on one commit and its sub-section on what a cleared inspection promises, and the names table of §7 | *What a cleared inspection promises*, from the note; and the heading the names row stands under, for the definitions of the states the timeline shows |
+| 6 | Your part | The same AI gives different people different results, so the person keeps learning: to say clearly what they want, and to judge whether the result is right. The final decision and the release stay with the person. | None | §2 *What AICD asks of the person*, principle 1 and invariant 7 | *What AICD asks of the person* |
+| 7 | The products | Which products run the method, each in one line of what it is and what it does for the reader, and that each product decides its own details. | None | §8 | None |
+| 8 | A short FAQ | The few questions a first visit asks, each answered in two or three sentences. | None | The sections each answer restates | None |
+| 9 | The footer | The repository, the specification in each language, and each product's repository. | None | None | The whole specification file of each language |
 
-The build finds the heading over the names row through the row's first cell, and not by its title, in both languages. In the Korean file at commit `b3088b9`, that heading's title belonged to two headings, so a lookup by title could not find it once.
+The build finds the heading over each names row the landing links through the row's first cell, and not by its title, in both languages. In the Korean file at commit `b3088b9`, that heading's title belonged to two headings, so a lookup by title could not find it once.
 
 ## What stays in the specification
 
@@ -59,6 +60,7 @@ A fact the landing states stands in the text of one section, the section this ta
 | What only the person can answer is asked once, together, before any code is written, and a later call is written down with its reason for the person to overturn | How it works, step 1 |
 | Separate agents plan, build and review, each from the notes the step before it left, and none approves its own work | How it works, step 2 |
 | An AI that built none of the change checks it at one commit, and its result shows as a check on the pull request | How it works, step 3 |
+| AI reads and people read in separate places, and the settle moves the decisions worth keeping from one to the other | The records and the documents |
 | The result names one commit, and anything pushed after it turns the check red again | What a cleared inspection means at one commit |
 | What a cleared inspection does not promise | What a cleared inspection means at one commit, in its note |
 | The person makes the final call on whether to accept the result, and a release always waits for the person | Your part |
@@ -70,7 +72,7 @@ A fact said in several places is one the reader meets again and again until it r
 
 ## A coined word appears once, where the reader needs it
 
-A word the method coined, or a word the specification uses in a sense of its own, appears only where a reader needs it to follow a section. It appears there once, and the same sentence says what the thing it names does. Everywhere else the copy uses the plain words: "an agent that reviews the change", not the name of that agent's role.
+A word the method coined, or a word the specification uses in a sense of its own, appears only where a reader needs it to follow a section. It appears there once, and the same sentence says what the thing it names does. Everywhere else the copy uses the plain words: "an agent that reviews the change", not the name of that agent's role. The settle is named in the section on the records and the documents, whose text says what it does, and the picture beside that text labels its arrow with the same word.
 
 The page's word for the result of the last agent's work is a check that passes, or goes red again, or does not pass, in Korean 확인, 통과, 다시 실패 and 체크, in every section and in the hero's mock. The page writes no other word for it, such as a certificate.
 
@@ -114,10 +116,10 @@ The Korean page is written for Korean readers, from the specification and this f
 
 A change to the specification reaches the landing in one of two ways.
 
-**A change to what the build reads fails the build.** The build reads the method's name from the title, finds each heading the landing links by its text, and finds the heading over the names row by the row's first cell. The build fails, with a message that names the specification file and what it missed, where one of these holds:
+**A change to what the build reads fails the build.** The build reads the method's name from the title, finds each heading the landing links by its text, and finds the heading over each names row it links by the row's first cell. The build fails, with a message that names the specification file and what it missed, where one of these holds:
 
 - a heading the landing links is renamed, or a second heading takes its title;
-- the first cell of the names row changes, or a second row reads the same;
+- the first cell of a names row the landing links changes, or a second row reads the same;
 - the title is no longer the acronym, a colon and the name, with the name's initials spelling the acronym.
 
 `src/content/page.ts` then changes to match, and the copy does not. Cloudflare Pages keeps serving the last deployment until a build passes. A title that renames the method, with its acronym and its name agreeing, renames it everywhere on the landing with no edit of the copy.

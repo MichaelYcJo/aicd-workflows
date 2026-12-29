@@ -1,7 +1,8 @@
 ---
-// A line of copy whose pieces name the method or a product: the method's
-// acronym and name filled from the specification's title, and each product's
-// name linked to its repository (`spans`).
+// A line of copy whose pieces name the method, a product or a folder: the
+// method's acronym and name filled from the specification's title, each
+// product's name linked to its repository, and a folder's name set as code
+// (`spans`).
 import { spans } from '../content/page';
 import type { Phrase } from '../i18n/ui';
 import type { Lang } from '../lib/spec';
@@ -14,4 +15,4 @@ interface Props {
 const { lang, phrase } = Astro.props;
 ---
 
-{spans(lang, phrase).map((s) => (s.href ? <a href={s.href}>{s.text}</a> : s.text))}
+{spans(lang, phrase).map((s) => (s.href ? <a href={s.href}>{s.text}</a> : s.code ? <code>{s.text}</code> : s.text))}

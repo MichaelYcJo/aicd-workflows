@@ -342,7 +342,7 @@ describe('the Korean copy', () => {
   // in Korean head their sections, so none ends in a full stop.
   it('heads each section with a noun phrase or a question', () => {
     const k = ui.ko;
-    const headings = [k.problem.heading, k.how.heading, k.commit.heading, k.yourPart.heading, k.products.heading, k.faq.heading];
+    const headings = [k.problem.heading, k.how.heading, k.records.heading, k.commit.heading, k.yourPart.heading, k.products.heading, k.faq.heading];
     expect(headings.filter((h) => /[.다요]$/.test(h))).toEqual([]);
   });
 
